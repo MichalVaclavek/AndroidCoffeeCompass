@@ -105,7 +105,7 @@ public abstract class CoffeeSiteWithUserAccountService extends Service
     protected LoggedInUser currentUser;
 
     protected static UserAccountService userAccountService;
-    private static UserAccountServiceConnector userAccountServiceConnector;
+    private UserAccountServiceConnector userAccountServiceConnector;
 
     protected String operationResult = "";
     protected String operationError = "";
@@ -122,6 +122,9 @@ public abstract class CoffeeSiteWithUserAccountService extends Service
     @Override
     public void onUserAccountServiceConnected() {
         Log.i(TAG, "onUserLoginServiceConnected()");
+        if (userAccountServiceConnector == null) {
+            return;
+        }
         userAccountService = userAccountServiceConnector.getUserLoginService();
         if (userAccountService != null && userAccountService.isUserLoggedIn()) {
             currentUser = userAccountService.getLoggedInUser();
@@ -137,7 +140,7 @@ public abstract class CoffeeSiteWithUserAccountService extends Service
         if (userAccountService == null) {
             userAccountServiceConnector = new UserAccountServiceConnector(this);
             Intent intent = new Intent(this, UserAccountService.class);
-            if (mShouldBindUserLoginService)
+            if (mShouldBindUserLoginService) {
                 if (bindService(intent, userAccountServiceConnector, Context.BIND_AUTO_CREATE)) {
                     mShouldUnbindUserLoginService = true;
                     mShouldBindUserLoginService = false;
@@ -145,16 +148,22 @@ public abstract class CoffeeSiteWithUserAccountService extends Service
                     Log.e(TAG, "Error: The requested 'UserAccountService' service doesn't " +
                             "exist, or this client isn't allowed access to it.");
                 }
+            }
         }
     }
 
     private void doUnbindUserAccountService() {
-        if (mShouldUnbindUserLoginService) {
+        if (mShouldUnbindUserLoginService && userAccountServiceConnector != null) {
             // Release information about the service's state.
             userAccountServiceConnector.removeUserAccountServiceConnectionListener(this);
-            unbindService(userAccountServiceConnector);
+            try {
+                unbindService(userAccountServiceConnector);
+            } catch (IllegalArgumentException ex) {
+                Log.e(TAG, "UserAccountService was not registered for unbind.", ex);
+            }
             mShouldUnbindUserLoginService = false;
             mShouldBindUserLoginService = true;
+            userAccountServiceConnector = null;
         }
     }
 

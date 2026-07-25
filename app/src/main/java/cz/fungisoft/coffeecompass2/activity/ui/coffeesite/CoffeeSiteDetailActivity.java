@@ -122,6 +122,9 @@ public class CoffeeSiteDetailActivity extends ActivityWithLocationService
 
     private String coffeeSiteURL = "";
 
+    private String pendingCoffeeSiteIdToLoad = "";
+    private String pendingCoffeeSiteURLToLoad = "";
+
     // Calling activity can request to show image fragment first
     private boolean showImageFirstRequest = false;
 
@@ -315,12 +318,30 @@ public class CoffeeSiteDetailActivity extends ActivityWithLocationService
     }
 
     public void startCoffeeSiteLoadById(String coffeeSiteId) {
+        if (coffeeSiteId == null || coffeeSiteId.isEmpty()) {
+            return;
+        }
         showProgressbar();
+        if (coffeeSiteLoadOperationsService == null) {
+            pendingCoffeeSiteIdToLoad = coffeeSiteId;
+            pendingCoffeeSiteURLToLoad = "";
+            return;
+        }
+        pendingCoffeeSiteIdToLoad = "";
         coffeeSiteLoadOperationsService.findCoffeeSiteById(coffeeSiteId);
     }
 
     public void startCoffeeSiteLoad(String coffeeSiteURL) {
+        if (coffeeSiteURL == null || coffeeSiteURL.isEmpty()) {
+            return;
+        }
         showProgressbar();
+        if (coffeeSiteLoadOperationsService == null) {
+            pendingCoffeeSiteURLToLoad = coffeeSiteURL;
+            pendingCoffeeSiteIdToLoad = "";
+            return;
+        }
+        pendingCoffeeSiteURLToLoad = "";
         coffeeSiteLoadOperationsService.findCoffeeSiteByURL(coffeeSiteURL);
     }
 
@@ -381,7 +402,7 @@ public class CoffeeSiteDetailActivity extends ActivityWithLocationService
         // When returning from CreateCoffeeSiteActivity the parameter onActivityResult(int requestCode
         // has the wrong, unassigned value. Therefore we pass the requestCode using Extras
         if (data != null) {
-            int requestC = data.getExtras().getInt("requestCode");
+            int requestC = data.getIntExtra("requestCode", requestCode);
             if (requestC == EDIT_COFFEESITE_REQUEST) {
                 requestCode = EDIT_COFFEESITE_REQUEST;
             }
@@ -597,6 +618,14 @@ public class CoffeeSiteDetailActivity extends ActivityWithLocationService
                 && coffeeSiteLoadOperationsServiceConnector.getCoffeeSiteService() != null) {
             coffeeSiteLoadOperationsService = coffeeSiteLoadOperationsServiceConnector.getCoffeeSiteService();
             coffeeSiteLoadOperationsService.addLoadOperationsListener(this);
+            if (!pendingCoffeeSiteIdToLoad.isEmpty()) {
+                startCoffeeSiteLoadById(pendingCoffeeSiteIdToLoad);
+                return;
+            }
+            if (!pendingCoffeeSiteURLToLoad.isEmpty()) {
+                startCoffeeSiteLoad(pendingCoffeeSiteURLToLoad);
+                return;
+            }
             // refresh CoffeeSite after start if possible
             if (Utils.isOnline(getApplicationContext())) {
                 if (coffeeSite != null && coffeeSite.isStatusZaznamuAvailable()) {
