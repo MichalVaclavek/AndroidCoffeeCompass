@@ -2107,16 +2107,22 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
 
         if (addresses != null && !addresses.isEmpty()) {
             Log.d(TAG, "Address found");
+            Address address = addresses.get(0);
             // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
-            String[] adresa = addresses.get(0).getAddressLine(0).split(",");
-            String street = adresa[0]; // getAddressLine(0) obvykle ve tvaru: ulice s CP, PSC Mesto, Stat
+            String addressLine = address.getAddressLine(0);
+            String[] adresa = addressLine != null ? addressLine.split(",") : new String[0];
+            String street = adresa.length > 0 ? adresa[0].trim() : ""; // getAddressLine(0) obvykle ve tvaru: ulice s CP, PSC Mesto, Stat
             // Street nemuze zacinat cislem nebo slovy "Unnamed" ...
             if (street != null && (street.startsWith("Unnamed") || street.matches("^\\d.*"))) {
                 street = "";
             }
-            // Derive mesto from addressline without PSC number (getAddressLine(0) obvykle ve tvaru: ulice s CP, PSC Mesto, Stat)
-            String mesto = adresa[1].trim().replaceFirst("^\\d{3}\\s\\d{2}\\s+", "");
-            mesto = normalizeCityNameFromAddressLine(mesto);
+
+            String mesto = address.getLocality();
+            if (mesto == null || mesto.trim().isEmpty()) {
+                // Fallback: derive mesto from addressline without PSC number (getAddressLine(0) obvykle ve tvaru: ulice s CP, PSC Mesto, Stat)
+                mesto = adresa.length > 1 ? adresa[1].trim().replaceFirst("^\\d{3}\\s\\d{2}\\s+", "") : "";
+            }
+            mesto = normalizeCityName(mesto);
 
             cityEditText.setTag("cityChangedProgrammatically");
             streetEditText.setTag("streetChangedProgrammatically");
@@ -2127,18 +2133,27 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
         }
     }
 
-    private String normalizeCityNameFromAddressLine(String cityName) {
+    private String normalizeCityName(String cityName) {
         if (cityName == null) {
             return "";
         }
 
-        String normalizedCityName = cityName.trim();
-        // Check if the city name starts with any of the towns with hyphen and return the town name if it does
-        return TOWNS_WITH_HYPHEN.stream()
-                .filter(town -> town.startsWith(normalizedCityName + "-"))
-                .findFirst()
-                .map(town -> town.replaceFirst("-.*\\d+$", "").trim())
-                .orElse(normalizedCityName);
+        String normalizedCityName = cityName.trim().replaceFirst("\\s+\\d+$", "");
+        return removeRepeatedHyphenatedCityName(normalizedCityName);
+    }
+
+    private String removeRepeatedHyphenatedCityName(String cityName) {
+        int hyphenIndex = cityName.indexOf('-');
+        while (hyphenIndex >= 0) {
+            String firstPart = cityName.substring(0, hyphenIndex).trim();
+            String secondPart = cityName.substring(hyphenIndex + 1).trim();
+            if (!firstPart.isEmpty() && firstPart.equals(secondPart)) {
+                return firstPart;
+            }
+            hyphenIndex = cityName.indexOf('-', hyphenIndex + 1);
+        }
+
+        return cityName;
     }
 
     private void showCoffeeSiteCreateFailure(String error) {
