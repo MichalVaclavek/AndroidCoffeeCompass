@@ -148,25 +148,17 @@ public class NewsSubscriptionActivity extends BaseActivity
 
         subscribeButton.setEnabled(false);
 
-        subscribeButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (Utils.isOnline(getApplicationContext())) {
-                    subscribeButton.setEnabled(false);
-                    unSubscribeAllButton.setEnabled(false);
-                    startSubscriptionAsyncTask();
-                } else {
-                    Utils.showNoInternetToast(getApplicationContext());
-                }
+        subscribeButton.setOnClickListener(v -> {
+            if (Utils.isOnline(getApplicationContext())) {
+                subscribeButton.setEnabled(false);
+                unSubscribeAllButton.setEnabled(false);
+                startSubscriptionAsyncTask();
+            } else {
+                Utils.showNoInternetToast(getApplicationContext());
             }
         });
 
-        unSubscribeAllButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showConfirmCancelSubscriptionsDialog();
-            }
-        });
+        unSubscribeAllButton.setOnClickListener(v -> showConfirmCancelSubscriptionsDialog());
 
         editTownsCardView.setVisibility(View.GONE);
 
@@ -188,57 +180,51 @@ public class NewsSubscriptionActivity extends BaseActivity
             fillInCurrentSubscriptionsCardView(notificationSubscriptionPreferencesHelper);
         }
 
-        closeEditTownsIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // hide card view to edit towns
-                editTownsCardView.setVisibility(View.GONE);
-                // enable edit button
-                editButton.setEnabled(true);
-                selectedTownsCardView.setEnabled(true);
-                hideKeyboardForTownNameInput();
-            }
+        closeEditTownsIcon.setOnClickListener(v -> {
+            // hide card view to edit towns
+            editTownsCardView.setVisibility(View.GONE);
+            // enable edit button
+            editButton.setEnabled(true);
+            selectedTownsCardView.setEnabled(true);
+            hideKeyboardForTownNameInput();
         });
 
 
-        notificationSubscriptionViewModel.getNotificationSubscriptionFormState().observe(this, new Observer<NotificationSubscriptionFormValidationState>() {
-            @Override
-            public void onChanged(@Nullable NotificationSubscriptionFormValidationState notificationSubscriptionFormState) {
-                if (notificationSubscriptionFormState == null) {
+        notificationSubscriptionViewModel.getNotificationSubscriptionFormState().observe(this, notificationSubscriptionFormState -> {
+            if (notificationSubscriptionFormState == null) {
+                return;
+            }
+            subscribeButton.setEnabled(notificationSubscriptionFormState.isDataValid());
+
+            townNameEditTextDropDown.setError(null); // clears error icon and text
+
+            if (notificationSubscriptionFormState.getTownNameError() != null) {
+                townNameEditTextDropDown.setError(getString(notificationSubscriptionFormState.getTownNameError()));
+                return;
+            }
+            if (notificationSubscriptionFormState.getNameAlreadyUsedError() != null) { // name already used
+                townNameEditTextDropDown.setError(getString(notificationSubscriptionFormState.getNameAlreadyUsedError()));
+                return;
+            }
+
+            if (notificationSubscriptionFormState.isDataValid()) {
+                if (!notificationSubscriptionViewModel.getValidatedTownName().isEmpty()) { // only one new townName was added
+                    showTownName(notificationSubscriptionViewModel.getValidatedTownName());
                     return;
                 }
-                subscribeButton.setEnabled(notificationSubscriptionFormState.isDataValid());
-
-                townNameEditTextDropDown.setError(null); // clears error icon and text
-
-                if (notificationSubscriptionFormState.getTownNameError() != null) {
-                    townNameEditTextDropDown.setError(getString(notificationSubscriptionFormState.getTownNameError()));
-                    return;
-                }
-                if (notificationSubscriptionFormState.getNameAlreadyUsedError() != null) { // name already used
-                    townNameEditTextDropDown.setError(getString(notificationSubscriptionFormState.getNameAlreadyUsedError()));
-                    return;
-                }
-
-                if (notificationSubscriptionFormState.isDataValid()) {
-                    if (!notificationSubscriptionViewModel.getValidatedTownName().isEmpty()) { // only one new townName was added
-                        showTownName(notificationSubscriptionViewModel.getValidatedTownName());
-                        return;
-                    }
-                    if (!notificationSubscriptionViewModel.getAllValidatedTownNames().isEmpty()) { // more towns were added at once
-                        removeAllTownsFragments();
-                        for (String townName : notificationSubscriptionViewModel.getAllValidatedTownNames()) {
-                            showTownName(townName);
-                        }
-                        return;
-                    }
-                    allTownsCheckBox.setChecked(notificationSubscriptionViewModel.isAllTownsSelected());
-                }
-                // if all Towns selected, dont allow editing of town names
-                townNameEditTextDropDown.setEnabled(!notificationSubscriptionViewModel.isAllTownsSelected());
-                if (notificationSubscriptionViewModel.getAllValidatedTownNames().isEmpty()) {
+                if (!notificationSubscriptionViewModel.getAllValidatedTownNames().isEmpty()) { // more towns were added at once
                     removeAllTownsFragments();
+                    for (String townName : notificationSubscriptionViewModel.getAllValidatedTownNames()) {
+                        showTownName(townName);
+                    }
+                    return;
                 }
+                allTownsCheckBox.setChecked(notificationSubscriptionViewModel.isAllTownsSelected());
+            }
+            // if all Towns selected, dont allow editing of town names
+            townNameEditTextDropDown.setEnabled(!notificationSubscriptionViewModel.isAllTownsSelected());
+            if (notificationSubscriptionViewModel.getAllValidatedTownNames().isEmpty()) {
+                removeAllTownsFragments();
             }
         });
 
@@ -250,17 +236,14 @@ public class NewsSubscriptionActivity extends BaseActivity
         /**
          * Handle item/town selection from the drop down list
          */
-        townNameEditTextDropDown.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                String townName =  parent.getItemAtPosition(position).toString();
-                if (townName.length() > 1) {
-                    notificationSubscriptionViewModel.townDataChanged(getApplicationContext(), townName, false, null);
-                    townNameEditTextDropDown.clearListSelection();
-                    townNameEditTextDropDown.setText("");
-                    hideKeyboardForTownNameInput();
-                    subscribeButton.requestFocus();
-                }
+        townNameEditTextDropDown.setOnItemClickListener((parent, view, position, id) -> {
+            String townName =  parent.getItemAtPosition(position).toString();
+            if (townName.length() > 1) {
+                notificationSubscriptionViewModel.townDataChanged(getApplicationContext(), townName, false, null);
+                townNameEditTextDropDown.clearListSelection();
+                townNameEditTextDropDown.setText("");
+                hideKeyboardForTownNameInput();
+                subscribeButton.requestFocus();
             }
         });
 

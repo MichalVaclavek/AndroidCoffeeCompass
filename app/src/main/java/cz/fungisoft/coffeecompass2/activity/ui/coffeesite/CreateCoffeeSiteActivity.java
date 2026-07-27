@@ -135,6 +135,7 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
     private static final String TAG = "CreateCoffeeSiteAct";
     private static final String IMAGE_TYPE_MAIN = "main";
     private static final String IMAGE_TYPE_OTHER = "other";
+    private static final List<String> TOWNS_WITH_HYPHEN = List.of("Brandýs nad Labem-Stará Boleslav", "Sedlec-Prčice", "Rájec-Jestřebí", "Morkovice-Slížany", "Frýdek-Místek", "Brumov-Bylnice");
 
     private CoffeeSiteEntitiesViewModel coffeeSiteEntitiesViewModel;
     private CoffeeSiteCreateModel createCoffeeSiteViewModel;
@@ -264,7 +265,7 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
      * Used in both CREATE and MODIFY mode to block automatic overwriting of city/street textViews,
      * when user is editing them.<br>
      * This flag is usually changing exactly as locationEnterAutomaticMode flag, but we want to
-     * keep them seaparatelly for possible future use.
+     * keep them separately for possible future use.
      */
     private boolean cityOrStreetEnterAutomaticMode = true; // default true i.e. when CREATE mode is on i.e. new CoffeeSite is being created
 
@@ -2113,8 +2114,9 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
             if (street != null && (street.startsWith("Unnamed") || street.matches("^\\d.*"))) {
                 street = "";
             }
-            // Derive mesto from addressline withoyt PSC number (getAddressLine(0) obvykle ve tvaru: ulice s CP, PSC Mesto, Stat)
-            String mesto = adresa[1].replaceFirst("^ \\d{3} \\d{2} ", "");
+            // Derive mesto from addressline without PSC number (getAddressLine(0) obvykle ve tvaru: ulice s CP, PSC Mesto, Stat)
+            String mesto = adresa[1].trim().replaceFirst("^\\d{3}\\s\\d{2}\\s+", "");
+            mesto = normalizeCityNameFromAddressLine(mesto);
 
             cityEditText.setTag("cityChangedProgrammatically");
             streetEditText.setTag("streetChangedProgrammatically");
@@ -2123,6 +2125,20 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
             cityEditText.setTag(null);
             streetEditText.setTag(null);
         }
+    }
+
+    private String normalizeCityNameFromAddressLine(String cityName) {
+        if (cityName == null) {
+            return "";
+        }
+
+        String normalizedCityName = cityName.trim();
+        // Check if the city name starts with any of the towns with hyphen and return the town name if it does
+        return TOWNS_WITH_HYPHEN.stream()
+                .filter(town -> town.startsWith(normalizedCityName + "-"))
+                .findFirst()
+                .map(town -> town.replaceFirst("-.*\\d+$", "").trim())
+                .orElse(normalizedCityName);
     }
 
     private void showCoffeeSiteCreateFailure(String error) {

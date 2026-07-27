@@ -26,8 +26,8 @@ android {
         applicationId "cz.fungisoft.coffeecompass2"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 78
-        versionName "6.7"
+        versionCode 79
+        versionName "6.8"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 

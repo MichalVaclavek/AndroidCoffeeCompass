@@ -65,7 +65,7 @@ public class NotificationSubscriptionViewModel extends ViewModel {
      * as user enters characters in {@link TownNamesArrayAdapter}, is enough.<br>
      * Moreover, it could happen, that town name confirmed by Places API is not validated by
      * this Geolocation API validation (for example town 'Prace' is not validated).<br>
-     * So, in currrent implementation, let the method return true still.
+     * So, in current implementation, let the method return true still.
      *
      * @param context - required by  GeoLocation API to initialize
      * @param townName - town name to be validated using GeoLocation API
@@ -88,7 +88,7 @@ public class NotificationSubscriptionViewModel extends ViewModel {
 //            Log.e(TAG, "Error looking for address: " + e.getMessage());
 //        }
 //
-//        if (addresses != null && addresses.size() > 0) {
+//        if (addresses != null && !addresses.isEmpty()) {
 //            Log.d(TAG, "Address found");
 //            for (Address address : addresses) {
 //                // If any additional address line present than only, check with max available address lines by getMaxAddressLineIndex()
@@ -147,7 +147,7 @@ public class NotificationSubscriptionViewModel extends ViewModel {
         if (allTownsSelected) {
             this.allTownsSelected = true;
             notificationSubscriptionFormState.setValue(new NotificationSubscriptionFormValidationState(true));
-        } else if (allValidatedTownNames.size() > 0) {
+        } else if (!allValidatedTownNames.isEmpty()) {
             notificationSubscriptionFormState.setValue(new NotificationSubscriptionFormValidationState(true));
         } else {
             notificationSubscriptionFormState.setValue(new NotificationSubscriptionFormValidationState(false));
@@ -171,7 +171,7 @@ public class NotificationSubscriptionViewModel extends ViewModel {
     public void townDataRemoved(String townName) {
         validatedTownName = "";
         allValidatedTownNames.remove(townName);
-        if (allValidatedTownNames.size() > 0) {
+        if (!allValidatedTownNames.isEmpty()) {
             notificationSubscriptionFormState.setValue(new NotificationSubscriptionFormValidationState(true));
         } else {
             notificationSubscriptionFormState.setValue(new NotificationSubscriptionFormValidationState(false));
