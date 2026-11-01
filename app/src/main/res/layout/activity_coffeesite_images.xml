@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFE0B2"
+    android:background="@color/activityBackround"
     tools:context=".activity.ui.coffeesite.CoffeeSiteImagesActivity">
 
     <LinearLayout
@@ -17,14 +17,11 @@
         android:layout_height="wrap_content"
         android:background="@color/colorPrimary2"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
-
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/manage_images_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
-            app:subtitleTextAppearance="@style/Toolbar.SubTitleText"
-            app:titleTextAppearance="@style/Toolbar.TitleText" />
+            style="@style/CoffeeCompass.Toolbar"
+            android:layout_height="@dimen/toolbar_with_subtitle_height" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -55,16 +52,13 @@
         android:gravity="center"
         android:orientation="horizontal"
         android:padding="12dp">
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/manage_images_add_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/colorAccent"
             android:text="@string/manage_images_add_photo"
-            android:textColor="@android:color/white"
             app:icon="@drawable/ic_outline_add_photo_alternate_36"
-            app:iconTint="@android:color/white" />
+            style="@style/CoffeeCompass.Button.Primary" />
 
     </LinearLayout>
 

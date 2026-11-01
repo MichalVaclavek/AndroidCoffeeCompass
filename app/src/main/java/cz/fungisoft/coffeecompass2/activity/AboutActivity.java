@@ -153,7 +153,7 @@ public class AboutActivity extends BaseActivity {
         TextView sites7ViewLabel = findViewById(R.id.last7DaysLabelTextView);
         if (Integer.parseInt(stats.numOfSitesLastWeek) > 0) {
 //            sites7ViewLabel.setTypeface(null, Typeface.BOLD);
-            sites7ViewLabel.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.quantum_googblue));
+            sites7ViewLabel.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.colorPrimary2));
         }
         if (Integer.parseInt(stats.numOfSitesLastWeek) == 0) {
             sites7ViewLabel.setTypeface(null, Typeface.NORMAL);

@@ -21,15 +21,12 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:padding="10dp">
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/site_name_input"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
                 android:hint="Jméno lokace"
-                android:theme="@style/SiteInput.HintAppearance"
 
                 app:boxStrokeColor="@color/colorPrimary2"
                 app:counterEnabled="true"
@@ -38,7 +35,8 @@
                 app:helperText="* povinné"
                 app:helperTextEnabled="true"
                 app:hintAnimationEnabled="false"
-                app:hintEnabled="true">
+                app:hintEnabled="true"
+                style="@style/CoffeeCompass.Input">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/coffeesitename_input_edittext"
@@ -54,20 +52,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="horizontal">
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/site_latitude_input"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="5dp"
                     android:layout_marginBottom="10dp"
                     android:layout_weight="2"
                     android:hint="Zem. šířka"
-                    android:theme="@style/SiteInput.HintAppearance"
                     app:boxStrokeColor="@color/colorPrimary2"
                     app:helperText="* povinné"
-                    app:hintEnabled="true">
+                    app:hintEnabled="true"
+                    style="@style/CoffeeCompass.Input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/latitude_input_edittext"
@@ -77,20 +73,18 @@
                         android:textSize="18sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/site_longitude_input"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="5dp"
                     android:layout_marginBottom="10dp"
                     android:layout_weight="2"
                     android:hint=" Zem. délka"
-                    android:theme="@style/SiteInput.HintAppearance"
                     app:boxStrokeColor="@color/colorPrimary2"
                     app:helperText="* povinné"
-                    app:hintEnabled="true">
+                    app:hintEnabled="true"
+                    style="@style/CoffeeCompass.Input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/longitude_input_edittext"
@@ -117,17 +111,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="horizontal">
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/site_city_input"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="5dp"
                     android:layout_marginBottom="10dp"
                     android:layout_weight="1"
                     android:hint="Město"
-                    android:theme="@style/SiteInput.HintAppearance">
+                    style="@style/CoffeeCompass.Input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/city_edittext"
@@ -138,17 +130,15 @@
                         android:textSize="18sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
-
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/site_ulice_input"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="5dp"
                     android:layout_marginBottom="10dp"
                     android:layout_weight="1"
                     android:hint="Ulice"
-                    android:theme="@style/SiteInput.HintAppearance">
+                    style="@style/CoffeeCompass.Input">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/street_edittext"
@@ -166,8 +156,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="?android:attr/listDivider" />
-
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/site_type_input_layout"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
@@ -191,7 +179,6 @@
                     android:textSize="18sp" />
 
             </com.google.android.material.textfield.TextInputLayout>
-
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/location_type_input_layout"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
@@ -470,7 +457,6 @@
                     android:layout_weight="5"
                     android:orientation="vertical"
                     android:paddingRight="5dp">
-
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
                         android:layout_width="match_parent"
@@ -491,7 +477,6 @@
                             android:textSize="18sp" />
 
                     </com.google.android.material.textfield.TextInputLayout>
-
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/otviracka_dny_input"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
@@ -519,15 +504,14 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:orientation="horizontal">
-
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/otviracka_hod_od_input"
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:hint="od"
-                            app:hintEnabled="true">
+                            app:hintEnabled="true"
+                            style="@style/CoffeeCompass.Input">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/time_od_input_editText"
@@ -537,15 +521,14 @@
                                 android:textAlignment="center"
                                 android:textSize="18sp" />
                         </com.google.android.material.textfield.TextInputLayout>
-
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/otviracka_hod_do_input"
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:hint="do"
-                            app:hintEnabled="true">
+                            app:hintEnabled="true"
+                            style="@style/CoffeeCompass.Input">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/time_do_input_editText"

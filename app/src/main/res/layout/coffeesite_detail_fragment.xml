@@ -12,7 +12,7 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/white_transparent"
+        app:cardBackgroundColor="@android:color/white"
         app:cardCornerRadius="6dp"
         app:contentPadding="10dp">
 
@@ -25,6 +25,7 @@
 
             <ImageView
                 android:id="@+id/edit_coffeesite_detail_imageView"
+                style="@style/CoffeeCompass.IconAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:clickable="true"
@@ -36,6 +37,7 @@
 
             <ImageView
                 android:id="@+id/delete_coffeesite_detail_imageView"
+                style="@style/CoffeeCompass.IconAction"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"

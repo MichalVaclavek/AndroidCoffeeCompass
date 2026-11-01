@@ -348,7 +348,7 @@ public class MainActivity extends ActivityWithLocationService
             numberOfSitesInDistanceTextView.setLayoutParams(textViewLayoutParams);
 
             numberOfSitesInDistanceTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-            numberOfSitesInDistanceTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+            numberOfSitesInDistanceTextView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             numberOfSitesInDistanceTextView.setTextColor(getColor(R.color.colorPrimary2));
             numberOfSitesInDistanceTextView.setTypeface(null, Typeface.NORMAL);
             numberOfSitesInDistanceTextView.setGravity(Gravity.CENTER);
@@ -427,7 +427,7 @@ public class MainActivity extends ActivityWithLocationService
     private void setNotSelectedSearchDistanceView(TextView[] searchDistanceTextViews, int i) {
         for (int j = i + 1; j < searchDistanceTextViews.length; j++) {
             searchDistanceTextViews[j].setTypeface(null, Typeface.NORMAL);
-            searchDistanceTextViews[j].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+            searchDistanceTextViews[j].setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             searchDistanceTextViews[j].setBackgroundResource(R.color.activityBackround);
         }
     }
@@ -435,7 +435,7 @@ public class MainActivity extends ActivityWithLocationService
     private void setSelectedSearchDistanceView(TextView[] searchDistanceTextViews, int i) {
         for (int j = i; j >= 0; j--) {
             searchDistanceTextViews[j].setTypeface(null, Typeface.BOLD);
-            searchDistanceTextViews[j].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+            searchDistanceTextViews[j].setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             searchDistanceTextViews[j].setBackgroundResource(R.color.selectedSearchDistanceBackround);
         }
     }
@@ -678,12 +678,12 @@ public class MainActivity extends ActivityWithLocationService
                 numberOfCoffeeSitesInDistanceTextViews[i].setText((numOfCoffeeSites > 0) ? numOfCoffeeSites.toString() : "");
                 numberOfCoffeeSitesInDistanceTextViews[i].setTextColor(getColor(R.color.colorAccent));
                 numberOfCoffeeSitesInDistanceTextViews[i].setTypeface(null, Typeface.BOLD);
-                numberOfCoffeeSitesInDistanceTextViews[i].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+                numberOfCoffeeSitesInDistanceTextViews[i].setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             } else {
 //                numberOfCoffeeSitesInDistanceTextViews[i].setText("");
                 numberOfCoffeeSitesInDistanceTextViews[i].setTextColor(getColor(R.color.colorPrimary2));
                 numberOfCoffeeSitesInDistanceTextViews[i].setTypeface(null, Typeface.NORMAL);
-                numberOfCoffeeSitesInDistanceTextViews[i].setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+                numberOfCoffeeSitesInDistanceTextViews[i].setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             }
         }
     }

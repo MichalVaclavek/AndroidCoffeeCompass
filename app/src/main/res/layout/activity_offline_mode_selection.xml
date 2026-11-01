@@ -19,13 +19,11 @@
 
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/offline_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="@color/colorPrimary2"
-                android:theme="@style/AppTheme.AppBarOverlay"></androidx.appcompat.widget.Toolbar>
+                style="@style/CoffeeCompass.Toolbar"
+                android:layout_height="?attr/actionBarSize"></androidx.appcompat.widget.Toolbar>
 
         </com.google.android.material.appbar.AppBarLayout>
 
@@ -52,7 +50,7 @@
             android:gravity="start|top"
             android:inputType="textMultiLine"
             android:text="@string/offline_seetings_description"
-            android:textColor="@android:color/black"
+            android:textColor="@color/colorPrimaryDark"
             android:textSize="18sp"
             tools:ignore="TouchTargetSizeCheck" />
 
@@ -115,16 +113,15 @@
             </LinearLayout>
 
         </LinearLayout>
-
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonOfflineDownload"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="20dp"
             android:layout_marginTop="40dp"
             android:layout_marginRight="20dp"
-            android:background="@drawable/rounded_green_button"
-            android:text="Stáhnout" />
+            android:text="Stáhnout"
+            style="@style/CoffeeCompass.Button.Primary" />
 
         <LinearLayout
             android:layout_width="match_parent"

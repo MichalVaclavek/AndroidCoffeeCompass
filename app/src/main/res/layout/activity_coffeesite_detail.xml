@@ -12,27 +12,24 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#FFE0B2"
+        android:background="@color/activityBackround"
         android:orientation="vertical">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/coffee_site_detail_app_bar"
             android:layout_width="match_parent"
-            android:layout_height="72dp"
+            android:layout_height="@dimen/toolbar_with_subtitle_height"
             android:background="@color/colorPrimary2"
             android:fitsSystemWindows="false"
             android:textAlignment="center"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
-
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/detail_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
                 android:textAlignment="center"
                 app:layout_collapseMode="pin"
-                app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
-                app:subtitleTextAppearance="@style/Toolbar.SubTitleText"
-                app:titleTextAppearance="@style/Toolbar.TitleText" />
+                style="@style/CoffeeCompass.Toolbar"
+                android:layout_height="@dimen/toolbar_with_subtitle_height" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
@@ -84,67 +81,46 @@
         </LinearLayout>
 
 
-        <TableLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:baselineAligned="false">
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:gravity="center">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/commentsButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:enabled="true"
+                android:onClick="onCommentsButtonClick"
+                android:text="komentáře"
+                android:visibility="visible"
+                style="@style/CoffeeCompass.Button.Compact" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mapButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:onClick="onMapButtonClick"
+                android:text="Mapa"
+                android:visibility="visible"
+                style="@style/CoffeeCompass.Button.Compact" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/navigationButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:enabled="true"
+                android:onClick="onNavigationButtonClick"
+                android:text="navigovat"
+                android:visibility="visible"
+                style="@style/CoffeeCompass.Button.Compact" />
 
-            <TableRow
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:baselineAligned="false"
-                android:gravity="center">
-
-                <Button
-                    android:id="@+id/commentsButton"
-                    style="@style/Widget.AppCompat.Button.Colored"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/rounded_orange_button"
-                    android:enabled="true"
-                    android:onClick="onCommentsButtonClick"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="4dp"
-                    android:text="komentáře"
-                    android:textColor="@android:color/white"
-                    android:theme="@style/Base.ThemeOverlay.AppCompat.Dark"
-                    android:visibility="visible" />
-
-                <Button
-                    android:id="@+id/mapButton"
-                    style="@style/Widget.AppCompat.Button.Colored"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/rounded_orange_button"
-                    android:onClick="onMapButtonClick"
-                    android:paddingLeft="2dp"
-                    android:paddingRight="2dp"
-                    android:text="Mapa"
-                    android:textColor="@android:color/white"
-                    android:visibility="visible" />
-
-                <Button
-                    android:id="@+id/navigationButton"
-                    style="@style/Widget.AppCompat.Button.Colored"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/rounded_orange_button"
-                    android:enabled="true"
-                    android:onClick="onNavigationButtonClick"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="4dp"
-                    android:text="navigovat"
-                    android:textColor="@android:color/white"
-                    android:theme="@style/Base.ThemeOverlay.AppCompat.Dark"
-                    android:visibility="visible" />
-
-            </TableRow>
-
-        </TableLayout>
+        </LinearLayout>
 
     </LinearLayout>
 

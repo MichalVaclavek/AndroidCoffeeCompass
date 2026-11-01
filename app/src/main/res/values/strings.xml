@@ -23,7 +23,7 @@
 
     <string name="about_author">Vytvořil: Michal Václavek</string>
     <string name="about_version">v. 2.6.0</string>
-    <string name="about_datum">24.07. 2026</string>
+    <string name="about_datum">06.08. 2026</string>
 
     <string name="about_sentence1">Tato aplikace umožňuje vyhledat <b>"kávové lokace"</b>, které zadali zaregistrovaní uživatelé a to podle aktuální polohy zařízení.</string>
     <string name="about_sentence2">Kávové lokace jsou místa, která jsou veřejně přístupná a kde lze zakoupit kávu s sebou. Jde tedy např. o standardní <b>automaty na kávu, pekárny, bistra, občerstvení, trafiky, benzinky</b>, atp.</string>
@@ -340,4 +340,12 @@
     <string name="manage_images_max_reached">Maximální počet fotek dosažen.</string>
     <string name="manage_images_menu_item">Spravovat foto</string>
 
+    <string name="widget_settings_title">Nastavení widgetu</string>
+    <string name="widget_search_distance_label">Vzdálenost vyhledávání:</string>
+    <string name="widget_distance_200">200 m</string>
+    <string name="widget_distance_500">500 m</string>
+    <string name="widget_distance_1000">1 km</string>
+    <string name="widget_distance_2000">2 km</string>
+    <string name="action_close">Zavřít</string>
+    <string name="edit_comment_description">Upravit komentář</string>
 </resources>

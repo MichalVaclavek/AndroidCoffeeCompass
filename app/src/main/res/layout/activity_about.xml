@@ -40,13 +40,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/colorPrimary2">
-
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/aboutl_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:theme="@style/AppTheme.AppBarOverlay"
-            app:layout_collapseMode="none" />
+            app:layout_collapseMode="none"
+            style="@style/CoffeeCompass.Toolbar"
+            android:layout_height="?attr/actionBarSize" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -65,7 +64,7 @@
             android:layout_height="wrap_content"
             android:text="@string/title_activity_user_login"
             android:textAlignment="center"
-            android:textColor="@android:color/black"
+            android:textColor="@color/colorPrimaryDark"
             android:textSize="24sp"
             android:textStyle="italic" />
 
@@ -80,7 +79,6 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            android:theme="@style/Theme.MaterialComponents.DayNight.DarkActionBar"
             app:cardCornerRadius="6dp"
             app:cardElevation="4dp"
             app:cardPreventCornerOverlap="true"
@@ -93,7 +91,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="5dp"
-                android:background="@color/card_backround"
+                android:background="@android:color/white"
                 android:orientation="vertical"
                 android:padding="8dp">
 
@@ -228,7 +226,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:background="@color/design_default_color_surface"
+            android:background="@android:color/white"
             android:paddingLeft="10dp"
             android:paddingTop="10dp"
             android:paddingRight="10dp"
@@ -244,7 +242,7 @@
                     android:id="@+id/textView12"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-light"
+                    android:fontFamily="sans-serif"
                     android:text="@string/about_sentence1"
                     android:textColor="@color/colorPrimaryDark"
                     android:textSize="16sp" />
@@ -253,7 +251,7 @@
                     android:id="@+id/textView13"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-light"
+                    android:fontFamily="sans-serif"
                     android:paddingTop="5dp"
                     android:text="@string/about_sentence2"
                     android:textColor="@color/colorPrimaryDark"
@@ -263,7 +261,7 @@
                     android:id="@+id/textView18"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-light"
+                    android:fontFamily="sans-serif"
                     android:paddingTop="5dp"
                     android:text="@string/about_sentence3"
                     android:textColor="@color/colorPrimaryDark"
@@ -273,7 +271,7 @@
                     android:id="@+id/textView25"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-light"
+                    android:fontFamily="sans-serif"
                     android:text="@string/about_sentence5"
                     android:textColor="@color/colorPrimaryDark"
                     android:textSize="16sp" />
@@ -282,7 +280,7 @@
                     android:id="@+id/about_widget_textview"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-light"
+                    android:fontFamily="sans-serif"
                     android:paddingTop="5dp"
                     android:text="@string/about_sentence_widget"
                     android:textColor="@color/colorPrimaryDark"
@@ -292,7 +290,7 @@
                     android:id="@+id/permissions_textView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-light"
+                    android:fontFamily="sans-serif"
                     android:paddingTop="5dp"
                     android:text="@string/about_permissions_needed"
                     android:textColor="@color/colorPrimaryDark"
@@ -303,7 +301,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:autoLink="web"
-                    android:fontFamily="sans-serif-light"
+                    android:fontFamily="sans-serif"
                     android:paddingTop="5dp"
                     android:text="@string/about_sentence4"
                     android:textColor="@color/colorPrimaryDark"

@@ -35,7 +35,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/title_activity_user_login"
                 android:textAlignment="center"
-                android:textColor="@android:color/black"
+                android:textColor="@color/colorPrimaryDark"
                 android:textSize="24sp"
                 android:textStyle="italic" />
 
@@ -56,15 +56,13 @@
                 android:textAlignment="center"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="18sp" />
-
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
                 android:hint="@string/prompt_signup_username"
-                android:theme="@style/SiteInput.HintAppearance">
+                style="@style/CoffeeCompass.Input">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_name"
@@ -76,13 +74,12 @@
 
             <!-- Email Label -->
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:hint="@string/prompt_signup_email"
-                android:theme="@style/SiteInput.HintAppearance">
+                style="@style/CoffeeCompass.Input">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_email"
@@ -94,13 +91,12 @@
 
             <!-- Password Label -->
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:hint="@string/prompt_signup_password"
-                android:theme="@style/SiteInput.HintAppearance">
+                style="@style/CoffeeCompass.Input">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/input_password"
@@ -119,16 +115,14 @@
                 android:visibility="gone" />
 
             <!-- Signup Button -->
-            <androidx.appcompat.widget.AppCompatButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_signup"
-                style="@style/Widget.AppCompat.Button.Colored"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="24dp"
-                android:background="@drawable/rounded_orange_button"
-                android:padding="12dp"
-                android:text="@string/action_signup_short" />
+                android:text="@string/action_signup_short"
+                style="@style/CoffeeCompass.Button.Primary" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -144,7 +138,7 @@
                     android:layout_marginBottom="24dp"
                     android:gravity="center"
                     android:text="@string/signup_already_registered"
-                    android:textSize="16dip" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/link_login"
@@ -154,8 +148,8 @@
                     android:clickable="true"
                     android:gravity="center"
                     android:text="@string/action_already_signup_login"
-                    android:textColor="@color/design_default_color_primary"
-                    android:textSize="16dip"
+                    android:textColor="@color/colorPrimary2"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
             </LinearLayout>
 

@@ -13,12 +13,11 @@
         android:layout_height="wrap_content"
         android:background="@color/colorPrimary2"
         android:theme="@style/AppTheme.AppBarOverlay">
-
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/sitesListToolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:popupTheme="@style/AppTheme.PopupOverlay" />
+            style="@style/CoffeeCompass.Toolbar"
+            android:layout_height="?attr/actionBarSize" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -26,7 +25,7 @@
         android:id="@+id/my_coffeesite_frameLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#FFE0B2"
+        android:background="@color/activityBackround"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <include layout="@layout/coffeesite_list" />

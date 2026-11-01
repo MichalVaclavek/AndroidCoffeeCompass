@@ -17,9 +17,9 @@
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/notification_new_sitesList_Toolbar"
+            style="@style/CoffeeCompass.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:popupTheme="@style/AppTheme.PopupOverlay"
             app:title="@string/notification_new_sites_list_appbar" />
 
     </com.google.android.material.appbar.AppBarLayout>

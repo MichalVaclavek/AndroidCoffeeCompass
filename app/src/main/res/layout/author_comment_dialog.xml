@@ -11,16 +11,15 @@
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="10dp">
-
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/author_comment_inputlayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:counterEnabled="true"
             app:counterMaxLength="240"
-            android:theme="@style/SiteInput.HintAppearance">
+            style="@style/CoffeeCompass.Input">
 
-            <EditText
+            <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/author_comment_TextInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

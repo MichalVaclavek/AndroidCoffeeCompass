@@ -17,13 +17,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/colorPrimary2">
-
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/subscribe_notification_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:theme="@style/AppTheme.AppBarOverlay"
-                app:layout_collapseMode="none" />
+                app:layout_collapseMode="none"
+                style="@style/CoffeeCompass.Toolbar"
+                android:layout_height="?attr/actionBarSize" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
@@ -67,7 +66,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
-                    app:cardBackgroundColor="@color/light_blue_50"
+                    app:cardBackgroundColor="@android:color/white"
                     app:strokeColor="@color/colorPrimary2">
 
                     <LinearLayout
@@ -94,38 +93,26 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:paddingTop="5dp">
-
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/edit_towns_imageButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentLeft="true"
-                        android:insetLeft="0dp"
-                        android:insetTop="0dp"
-                        android:insetRight="0dp"
-                        android:insetBottom="0dp"
                         android:textAppearance="@style/TextAppearance.MaterialComponents.Button"
-                        app:backgroundTint="@color/green_emptycard"
                         app:icon="@drawable/ic_baseline_edit_32"
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
-                        app:iconTint="?attr/actionMenuTextColor" />
-
+                        style="@style/CoffeeCompass.Button.Secondary" />
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/cancel_all_subscriptions_imageButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentRight="true"
-                        android:backgroundTint="@color/gray_transparent"
-                        android:insetLeft="0dp"
-                        android:insetTop="0dp"
-                        android:insetRight="0dp"
-                        android:insetBottom="0dp"
                         android:textAppearance="@style/TextAppearance.MaterialComponents.Button"
                         app:icon="@drawable/ic_baseline_delete_outline_36"
                         app:iconGravity="textStart"
                         app:iconPadding="0dp"
-                        app:iconTint="@color/quantum_deeporange800" />
+                        style="@style/CoffeeCompass.Button.Destructive" />
                 </RelativeLayout>
 
                 <com.google.android.material.card.MaterialCardView
@@ -166,7 +153,6 @@
                             android:layout_height="match_parent"
                             android:layout_margin="10dp"
                             android:orientation="vertical"></LinearLayout>
-
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/town_name_input_layout"
                             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
@@ -190,18 +176,15 @@
                                 android:textSize="18sp" />
 
                         </com.google.android.material.textfield.TextInputLayout>
-
-                        <androidx.appcompat.widget.AppCompatButton
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_subscribe_for_notifications"
-                            style="@style/Widget.AppCompat.Button.Colored"
                             android:layout_width="fill_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="18dp"
                             android:layout_marginBottom="24dp"
-                            android:background="@drawable/rounded_orange_button"
                             android:focusableInTouchMode="true"
-                            android:padding="12dp"
-                            android:text="@string/action_subscribe_news" />
+                            android:text="@string/action_subscribe_news"
+                            style="@style/CoffeeCompass.Button.Primary" />
 
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>

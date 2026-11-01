@@ -4,9 +4,14 @@
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textColorPrimary">@color/colorPrimaryDark</item>
+        <item name="android:textColorSecondary">@color/colorPrimary2</item>
+        <item name="android:textColorLink">@color/colorPrimary2</item>
+        <item name="android:colorBackground">@color/activityBackround</item>
+        <item name="android:windowBackground">@color/activityBackround</item>
         <item name="android:statusBarColor">@color/colorPrimaryDark</item>
         <item name="android:navigationBarColor">@android:color/black</item>
-        <item name="android:enforceNavigationBarContrast">false</item>
     </style>
 
     <!-- Base application theme. -->
@@ -73,12 +78,75 @@
     </style>
 
     <style name="Toolbar.TitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
-        <item name="android:textSize">24sp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@android:color/white</item>
     </style>
 
     <style name="Toolbar.SubTitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Subtitle">
+        <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/activityBackround</item>
+    </style>
+
+    <style name="CoffeeCompass.Toolbar" parent="Widget.AppCompat.Toolbar">
+        <item name="android:background">@color/colorPrimary2</item>
+        <item name="android:theme">@style/AppTheme.AppBarOverlay</item>
+        <item name="android:minHeight">?attr/actionBarSize</item>
+        <item name="titleTextAppearance">@style/Toolbar.TitleText</item>
+        <item name="subtitleTextAppearance">@style/Toolbar.SubTitleText</item>
+        <item name="titleTextColor">@android:color/white</item>
+        <item name="subtitleTextColor">@color/activityBackround</item>
+        <item name="popupTheme">@style/AppTheme.PopupOverlay</item>
+    </style>
+
+    <!-- Keep the existing orange, rounded appearance with Material's state feedback. -->
+    <style name="CoffeeCompass.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/button_primary_background</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+        <item name="iconTint">@color/button_primary_text</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="CoffeeCompass.Button.Compact" parent="CoffeeCompass.Button.Primary">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:singleLine">false</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
+    <style name="CoffeeCompass.Button.Secondary" parent="CoffeeCompass.Button.Primary">
+        <item name="backgroundTint">@color/gray_light</item>
+        <item name="android:textColor">@color/colorPrimaryDark</item>
+        <item name="iconTint">@color/colorPrimaryDark</item>
+    </style>
+
+    <style name="CoffeeCompass.Button.Destructive" parent="CoffeeCompass.Button.Secondary">
+        <item name="android:textColor">@color/colorAccent</item>
+        <item name="iconTint">@color/colorAccent</item>
+    </style>
+
+    <style name="CoffeeCompass.Input" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+        <item name="android:theme">@style/SiteInput.HintAppearance</item>
+    </style>
+
+    <style name="CoffeeCompass.IconAction" parent="">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">6dp</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:focusable">true</item>
     </style>
 
     <!--    Switch Button on MyCoffeeSitesListActivity menu bar-->

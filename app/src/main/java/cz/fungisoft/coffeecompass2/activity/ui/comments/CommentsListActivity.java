@@ -511,11 +511,11 @@ public class CommentsListActivity extends BaseActivity
                         // First clear all ratings signs - show 'empty'
                         // Set all cups empty first
                         for (ImageView ratingImageView : holder.starsImageView) {
-                            ratingImageView.setImageDrawable(this.parenActivity.getDrawable(R.drawable.rating_star_empty));
+                            ratingImageView.setImageDrawable(this.parenActivity.getDrawable(R.drawable.cup_rating_empty_4));
                         }
                         // Inserts dots/icons of current user's rating
                         for (int i = item.getStarsFromUser() - 1; i >= 0; i--) {
-                            holder.starsImageView.get(i).setImageDrawable(this.parenActivity.getDrawable(R.drawable.rating_star_full));
+                            holder.starsImageView.get(i).setImageDrawable(this.parenActivity.getDrawable(R.drawable.cup_rating_grey_full_5));
                         }
 
                         // Handle click to edit Comment - add the click handler to edit icon only
@@ -538,7 +538,7 @@ public class CommentsListActivity extends BaseActivity
                             holder.editButtonIcon.setOnClickListener(editCommentClickListener);
                         } else {
                             hideButtons(holder);
-                            holder.userText.setText(item.getUserName() + " - ");
+                            holder.userText.setText(item.getUserName());
                             holder.userText.setTypeface(holder.userText.getTypeface(), Typeface.BOLD_ITALIC);
                             holder.dateText.setText( item.getCreatedOnString());
                             holder.dateText.setTypeface(holder.dateText.getTypeface(), Typeface.ITALIC);

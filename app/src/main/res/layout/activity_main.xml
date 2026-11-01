@@ -11,17 +11,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
-
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/main_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/colorPrimary2"
             android:elevation="4dp"
-            android:theme="@style/AppTheme.AppBarOverlay"
             android:visibility="visible"
-            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
-            app:titleTextColor="@android:color/background_light" />
+            style="@style/CoffeeCompass.Toolbar"
+            android:layout_height="?attr/actionBarSize" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -68,7 +64,7 @@
                                 android:layout_marginTop="10dp"
                                 android:layout_marginBottom="10dp"
                                 android:layout_weight="1"
-                                android:fontFamily="serif"
+                                android:fontFamily="sans-serif"
                                 android:gravity="center_horizontal"
                                 android:textColor="@color/colorPrimary2"
                                 android:textSize="24sp"
@@ -150,7 +146,7 @@
                                     android:layout_height="149dp"
                                     android:background="@drawable/button_espresso_unfocused"
                                     android:enabled="false"
-                                    android:fontFamily="serif"
+                                    android:fontFamily="sans-serif"
                                     android:onClick="onSearchCoffeeClick"
                                     android:text="@string/main_act_search_button_kava_label"
                                     android:textColor="@color/card_backround"
@@ -244,11 +240,10 @@
                             android:layout_marginTop="10dp"
                             android:layout_marginEnd="16dp"
                             android:layout_marginBottom="16dp"
-                            android:backgroundTint="@color/colorPrimary2"
                             android:contentDescription="@string/new_coffee_site"
                             android:src="@drawable/baseline_add_white_18dp"
                             android:visibility="visible"
-                            app:backgroundTint="@color/colorAccent" />
+        app:backgroundTint="@color/colorAccent" />
                     </FrameLayout>
 
                 </RelativeLayout>

@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/activityBackround"
     tools:context=".activity.ui.comments.CommentsListActivity">
 
     <LinearLayout
@@ -14,21 +15,18 @@
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/comments_app_bar"
             android:layout_width="match_parent"
-            android:layout_height="72dp"
+            android:layout_height="@dimen/toolbar_with_subtitle_height"
             android:background="@color/colorPrimary2"
             android:fitsSystemWindows="true"
             android:textAlignment="center"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
-
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/comments_toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
                 android:textAlignment="center"
                 app:layout_collapseMode="pin"
-                app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
-                app:subtitleTextAppearance="@style/Toolbar.SubTitleText"
-                app:titleTextAppearance="@style/Toolbar.TitleText" />
+                style="@style/CoffeeCompass.Toolbar"
+                android:layout_height="@dimen/toolbar_with_subtitle_height" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
@@ -58,7 +56,7 @@
         android:contentDescription="@string/new_comment"
         android:src="@drawable/baseline_add_white_18dp"
         android:visibility="gone"
-        app:backgroundTint="@color/colorPrimary2" />
+        app:backgroundTint="@color/colorAccent" />
 
     <ProgressBar
         android:id="@+id/comments_progressBar"
