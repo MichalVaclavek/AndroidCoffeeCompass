@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.car.app.CarContext;
 import androidx.car.app.model.CarIcon;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.drawable.IconCompat;
 
@@ -94,7 +95,7 @@ public final class CarImageLoader {
             }
 
             CarIcon result = icon;
-            carContext.getMainExecutor().execute(() -> callback.onLoaded(result));
+            ContextCompat.getMainExecutor(carContext).execute(() -> callback.onLoaded(result));
         });
     }
 
