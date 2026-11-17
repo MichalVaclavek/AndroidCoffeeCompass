@@ -19,8 +19,7 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 
 /**
- * AsyncTask to call REST methods/interface to save or modify Comment and Stars for CoffeeSite
- * by loged-in user.
+ * Loads comments for a coffee site using the existing REST interface.
  */
 public class GetCommentsOfCoffeeSiteAsyncTask {
 
@@ -36,7 +35,7 @@ public class GetCommentsOfCoffeeSiteAsyncTask {
     }
 
     public void execute() {
-        Log.d(REQ_TAG, "GetAllCommentsAsyncTask REST request initiated");
+        Log.d(REQ_TAG, "GetCommentsOfCoffeeSite REST request initiated");
 
         Retrofit retrofit = RetrofitClientProvider.getInstance().getRetrofit(CommentsAndStarsRESTInterface.GET_COMMENT_URL);
 
@@ -54,38 +53,43 @@ public class GetCommentsOfCoffeeSiteAsyncTask {
                             resultListener.get().onCommentsForCoffeeSiteLoaded(response.body(), coffeeSite);
                         }
                     } else {
-                        Log.i(REQ_TAG, "Returned empty response for saving comment request.");
-                        Result.Error error = new Result.Error(new IOException("Error saving comment. Response empty."));
+                        Log.i(REQ_TAG, "Returned empty response for loading comments.");
+                        Result.Error error = new Result.Error(new IOException("Error loading comments. Response empty."));
                         if (resultListener.get() != null) {
                             resultListener.get().onRESTCallError(error);
                         }
                     }
                 } else {
                     try {
+                        Log.e(REQ_TAG, "Error loading comments. HTTP " + response.code());
+                        if (response.errorBody() == null) {
+                            notifyLoadError(new IOException("Error loading comments. HTTP " + response.code()));
+                            return;
+                        }
                         String errorBody = response.errorBody().string();
                         if (resultListener.get() != null) {
                             resultListener.get().onRESTCallError(new Result.Error(Utils.getRestError(errorBody)));
                         }
                     } catch (IOException e) {
-                        Log.e(REQ_TAG, "Error saving comment." + e.getMessage());
-                        Result.Error error = new Result.Error(new IOException("Error saving comment.", e));
-                        if (resultListener.get() != null) {
-                            resultListener.get().onRESTCallError(error);
-                        }
+                        notifyLoadError(e);
                     }
                 }
             }
 
             @Override
             public void onFailure(Call<List<Comment>> call, Throwable t) {
-                Log.e(REQ_TAG, "Error saving comment REST request." + t.getMessage());
-                Result.Error error = new Result.Error(new IOException("Error saving comment.", t));
-                if (resultListener.get() != null) {
-                    resultListener.get().onRESTCallError(error);
-                }
+                notifyLoadError(t);
             }
         });
 
+    }
+
+    private void notifyLoadError(Throwable cause) {
+        Log.e(REQ_TAG, "Error loading comments REST request.", cause);
+        final CommentsLoadOperationListener listener = resultListener.get();
+        if (listener != null) {
+            listener.onRESTCallError(new Result.Error(new IOException("Error loading comments.", cause)));
+        }
     }
 
 }

@@ -186,6 +186,8 @@
     <string name="status_created">VYTVOŘENO</string>
     <string name="coffee_site_load_failure">Nepodařilo se načíst data o lokaci.</string>
     <string name="no_comments_available">Žádné komentáře k dispozici</string>
+    <string name="comments_title">Komentáře</string>
+    <string name="comments_load_failed">Komentáře se nepodařilo načíst.</string>
     <string name="coffee_site_no_photo_available">Foto není k dispozici</string>
 
     <string name="insert_author_comment_dialog_message">Vložte komentář:</string>

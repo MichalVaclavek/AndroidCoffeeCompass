@@ -4,13 +4,12 @@ import android.content.Context;
 import android.util.Log;
 
 import java.io.IOException;
-import java.lang.ref.WeakReference;
 
 import cz.fungisoft.coffeecompass2.activity.data.Result;
 import cz.fungisoft.coffeecompass2.activity.data.model.rest.user.TokenAuthenticator;
 import cz.fungisoft.coffeecompass2.activity.interfaces.comments.CommentsAndStarsRESTInterface;
 import cz.fungisoft.coffeecompass2.activity.interfaces.login.UserAccountActionsProvider;
-import cz.fungisoft.coffeecompass2.activity.ui.comments.CommentsListActivity;
+import cz.fungisoft.coffeecompass2.activity.interfaces.comments.CommentDeleteOperationListener;
 import cz.fungisoft.coffeecompass2.utils.RetrofitClientProvider;
 import cz.fungisoft.coffeecompass2.utils.Utils;
 import okhttp3.Headers;
@@ -29,14 +28,14 @@ public class DeleteCommentAsyncTask {
 
     private final String commentID;
 
-    private final WeakReference<CommentsListActivity> commentsActivity;
+    private final CommentDeleteOperationListener resultListener;
 
     private final UserAccountActionsProvider userAccountService;
 
-    public DeleteCommentAsyncTask(String commentID, UserAccountActionsProvider userAccountService, CommentsListActivity parentActivity) {
+    public DeleteCommentAsyncTask(String commentID, UserAccountActionsProvider userAccountService, CommentDeleteOperationListener resultListener) {
         this.userAccountService = userAccountService;
         this.commentID = commentID;
-        this.commentsActivity = new WeakReference<>(parentActivity);
+        this.resultListener = resultListener;
     }
 
     public void execute() {
@@ -62,27 +61,27 @@ public class DeleteCommentAsyncTask {
                 if (response.isSuccessful()) {
                     if (response.body() != null) {
                         Log.i(REQ_TAG, "onResponse() success");
-                        if (commentsActivity.get() != null) {
-                            commentsActivity.get().processNumberOfComments(Integer.parseInt(response.body().toString()));
+                        if (resultListener != null) {
+                            resultListener.processNumberOfComments(Integer.parseInt(response.body().toString()));
                         }
                     } else {
                         Log.i(REQ_TAG, "Returned empty response for deleteUser comment request.");
                         Result.Error error = new Result.Error(new IOException("Error deleting comment. Response empty."));
-                        if (commentsActivity.get() != null) {
-                            commentsActivity.get().showRESTCallError(error);
+                        if (resultListener != null) {
+                            resultListener.showRESTCallError(error);
                         }
                     }
                 } else {
                     try {
                         String errorBody = response.errorBody().string();
-                        if (commentsActivity.get() != null) {
-                            commentsActivity.get().showRESTCallError(new Result.Error(Utils.getRestError(errorBody)));
+                        if (resultListener != null) {
+                            resultListener.showRESTCallError(new Result.Error(Utils.getRestError(errorBody)));
                         }
                     } catch (IOException e) {
                         Log.e(REQ_TAG, "Error deleting comment." + e.getMessage());
                         Result.Error error = new Result.Error(new IOException("Error deleting comment.", e));
-                        if (commentsActivity.get() != null) {
-                            commentsActivity.get().showRESTCallError(error);
+                        if (resultListener != null) {
+                            resultListener.showRESTCallError(error);
                         }
                     }
                 }
@@ -92,8 +91,8 @@ public class DeleteCommentAsyncTask {
             public void onFailure(Call<Integer> call, Throwable t) {
                 Log.e(REQ_TAG, "Error deleting comment REST request." + t.getMessage());
                 Result.Error error = new Result.Error(new IOException("Error deleting comment.", t));
-                if (commentsActivity.get() != null) {
-                    commentsActivity.get().showRESTCallError(error);
+                if (resultListener != null) {
+                    resultListener.showRESTCallError(error);
                 }
                 if (t.getMessage().startsWith("Refreshing access token failed")) {
                     userAccountService.clearLoggedInUser();

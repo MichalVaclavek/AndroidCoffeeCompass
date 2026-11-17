@@ -79,6 +79,11 @@ public class CommentRepository extends CoffeeSiteRepositoryBase implements Comme
         return mAllComments;
     }
 
+    /** Independent Room source, so two screens cannot switch each other's selected site. */
+    public LiveData<List<CoffeeSiteWithComments>> getOfflineCommentsForCoffeeSite(CoffeeSite site) {
+        return commentDao.getCoffeeSiteWithComments(site.getId());
+    }
+
 
     /**
      * Deletes current Comments data from DB and loads and saves new ones
