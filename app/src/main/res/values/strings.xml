@@ -188,6 +188,7 @@
     <string name="no_comments_available">Žádné komentáře k dispozici</string>
     <string name="comments_title">Komentáře</string>
     <string name="comments_load_failed">Komentáře se nepodařilo načíst.</string>
+    <string name="comment_rating_accessibility">Hodnocení: %1$d z 5</string>
     <string name="coffee_site_no_photo_available">Foto není k dispozici</string>
 
     <string name="insert_author_comment_dialog_message">Vložte komentář:</string>

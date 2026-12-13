@@ -4,4 +4,7 @@
     <string name="preview_long_subtitle">Delší český podtitulek pro kontrolu zkrácení textu</string>
     <string name="preview_primary_action">Uložit nastavení vyhledávání kaváren v okolí</string>
     <string name="preview_secondary_action">Vrátit se na předchozí obrazovku bez dalších změn</string>
+    <string name="preview_comments_site">Kavárna s dlouhým názvem na náměstí</string>
+    <string name="preview_comment_short">Příjemná obsluha a dobrá káva.</string>
+    <string name="preview_comment_long">Příjemné místo pro posezení s přáteli. Ochutnali jsme několik druhů kávy a obsluha nám ochotně poradila s výběrem. Tento delší český komentář slouží ke kontrole zalamování textu a posouvání seznamu při zvětšeném písmu.</string>
 </resources>
