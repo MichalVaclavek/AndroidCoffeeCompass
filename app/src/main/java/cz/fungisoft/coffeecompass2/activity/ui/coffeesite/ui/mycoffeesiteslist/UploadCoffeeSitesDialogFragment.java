@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.fragment.app.DialogFragment;
 
 import cz.fungisoft.coffeecompass2.R;
@@ -56,9 +56,9 @@ public class UploadCoffeeSitesDialogFragment extends DialogFragment {
     public Dialog onCreateDialog(Bundle savedInstanceState) {
 
         // Use the Builder class for convenient dialog construction
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_CoffeeCompass_Dialog);
 
-        LayoutInflater inflater = requireActivity().getLayoutInflater();
+        LayoutInflater inflater = LayoutInflater.from(builder.getContext());
         final View dialogView;
         final TextView numberOfNewCoffeeSitesTextView;
 

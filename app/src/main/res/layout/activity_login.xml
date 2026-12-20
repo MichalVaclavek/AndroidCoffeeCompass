@@ -59,6 +59,7 @@
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="18sp" />
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/username_input_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -67,6 +68,7 @@
                 style="@style/CoffeeCompass.Input">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    style="@style/CoffeeCompass.InputText"
                     android:id="@+id/input_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
@@ -74,6 +76,7 @@
 
             <!-- Password Label -->
             <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/password_input_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -82,6 +85,7 @@
                 style="@style/CoffeeCompass.Input">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    style="@style/CoffeeCompass.InputText"
                     android:id="@+id/input_password"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

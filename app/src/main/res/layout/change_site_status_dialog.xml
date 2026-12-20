@@ -1,52 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:layout_height="wrap_content">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginRight="18dp"
-            android:layout_marginBottom="6dp"
-            android:text="@string/site_status_select_label" />
+            android:labelFor="@id/site_status_spinner"
+            android:text="@string/site_status_select_label"
+            android:textColor="@color/modern_on_surface_variant"
+            android:textSize="@dimen/modern_dialog_action_text_size" />
 
-        <Spinner
+        <androidx.appcompat.widget.AppCompatSpinner
             android:id="@+id/site_status_spinner"
             android:layout_width="match_parent"
-            android:layout_height="48dp" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/modern_spinner_background"
+            android:minHeight="@dimen/modern_input_min_height"
+            android:paddingEnd="36dp"
+            android:popupBackground="@drawable/modern_dropdown_background"
+            android:spinnerMode="dropdown" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:layout_marginRight="18dp"
-            android:layout_marginBottom="6dp"
-            android:text="@string/site_status_valid_from_label" />
+            android:layout_marginTop="16dp"
+            android:labelFor="@id/site_status_valid_from_text"
+            android:text="@string/site_status_valid_from_label"
+            android:textColor="@color/modern_on_surface_variant"
+            android:textSize="@dimen/modern_dialog_action_text_size" />
 
         <TextView
             android:id="@+id/site_status_valid_from_text"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:layout_marginBottom="6dp"
-            android:background="?android:attr/selectableItemBackground"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/modern_field_outline"
+            android:foreground="?attr/selectableItemBackground"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/modern_input_min_height"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
             android:text="@string/select_valid_from_date"
+            android:textColor="@color/modern_primary"
             android:textSize="16sp" />
 
     </LinearLayout>
 
-</LinearLayout>
+</ScrollView>

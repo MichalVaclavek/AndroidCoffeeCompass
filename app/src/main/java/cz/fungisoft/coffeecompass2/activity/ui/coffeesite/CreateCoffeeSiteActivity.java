@@ -30,7 +30,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.DialogFragment;
@@ -154,6 +154,12 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
     TextInputEditText latitudeEditText;
     @BindView(R.id.longitude_input_edittext)
     TextInputEditText longitudeEditText;
+    @BindView(R.id.site_name_input)
+    TextInputLayout coffeeSiteNameInputLayout;
+    @BindView(R.id.site_latitude_input)
+    TextInputLayout latitudeInputLayout;
+    @BindView(R.id.site_longitude_input)
+    TextInputLayout longitudeInputLayout;
 
     // All other View input elements needed to create CoffeeSite
     @BindView(R.id.city_edittext)
@@ -457,19 +463,19 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
                 saveMenuItem.setEnabled(createCoffeeSiteFormState.isDataValid());
 
                 if (createCoffeeSiteFormState.getCoffeeSiteNameError() != null) {
-                    coffeeSiteNameEditText.setError(getString(createCoffeeSiteFormState.getCoffeeSiteNameError()));
+                    coffeeSiteNameInputLayout.setError(getString(createCoffeeSiteFormState.getCoffeeSiteNameError()));
                 } else {
-                    coffeeSiteNameEditText.setError(null); // clears error icon and text
+                    coffeeSiteNameInputLayout.setError(null);
                 }
                 if (createCoffeeSiteFormState.getLatitudeError() != null) {
-                    latitudeEditText.setError(getString(createCoffeeSiteFormState.getLatitudeError()));
+                    latitudeInputLayout.setError(getString(createCoffeeSiteFormState.getLatitudeError()));
                 } else {
-                    latitudeEditText.setError(null); // clears error icon and text
+                    latitudeInputLayout.setError(null);
                 }
                 if (createCoffeeSiteFormState.getLongitudeError() != null) {
-                    longitudeEditText.setError(getString(createCoffeeSiteFormState.getLongitudeError()));
+                    longitudeInputLayout.setError(getString(createCoffeeSiteFormState.getLongitudeError()));
                 } else {
-                    longitudeEditText.setError(null); // clears error icon and text
+                    longitudeInputLayout.setError(null);
                 }
             }
         });
@@ -2462,7 +2468,7 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
      */
     private void selectImage() {
         final CharSequence[] items = { "Foto", "Vybrat z galerie", "Zrušit"};
-        AlertDialog.Builder builder = new AlertDialog.Builder(CreateCoffeeSiteActivity.this);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(CreateCoffeeSiteActivity.this, R.style.ThemeOverlay_CoffeeCompass_Dialog);
         builder.setItems(items, (dialog, item) -> {
             if (items[item].equals("Foto")) {
                 requestStoragePermission(true);
@@ -2550,7 +2556,7 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
      * NOTE: Keep proper title and message depending on your app
      */
     private void showSettingsDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_CoffeeCompass_Dialog);
         builder.setTitle(R.string.permissions_camera_storage_title);
         builder.setMessage(
                 R.string.permissions_camera_storage_request);

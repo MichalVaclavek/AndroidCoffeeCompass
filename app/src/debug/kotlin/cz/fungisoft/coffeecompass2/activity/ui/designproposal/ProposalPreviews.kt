@@ -47,11 +47,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.material.textfield.TextInputLayout
 
@@ -61,7 +63,7 @@ import cz.fungisoft.coffeecompass2.R
 internal fun ProposalPage(xml: Boolean, forms: Boolean, modifier: Modifier = Modifier) {
     if (xml) {
         key(forms) {
-            AndroidView(modifier = modifier.fillMaxSize(), factory = { context ->
+            AndroidView(modifier = modifier.fillMaxSize().clipToBounds(), factory = { context ->
                 val themed = ContextThemeWrapper(context, R.style.Theme_CoffeeCompass_Proposal)
                 LayoutInflater.from(themed).inflate(
                     if (forms) R.layout.proposal_forms else R.layout.proposal_actions, null
@@ -176,11 +178,14 @@ private fun FormsPage(modifier: Modifier) {
             Column(Modifier.padding(24.dp)) {
                 Text(stringResource(R.string.proposal_dialog_title), style = MaterialTheme.typography.headlineSmall)
                 Text(stringResource(R.string.proposal_dialog_body), modifier = Modifier.padding(top = 16.dp),
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 18.sp, lineHeight = 26.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalArrangement = Arrangement.End) {
-                    TextButton({}) { Text(stringResource(R.string.proposal_cancel)) }
+                    TextButton({}, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
+                        Text(stringResource(R.string.proposal_cancel), fontSize = 16.sp)
+                    }
                     TextButton({}, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
-                        Text(stringResource(R.string.proposal_dialog_delete))
+                        Text(stringResource(R.string.proposal_dialog_delete), fontSize = 16.sp)
                     }
                 }
             }

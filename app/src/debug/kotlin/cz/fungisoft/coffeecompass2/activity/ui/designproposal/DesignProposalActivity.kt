@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -42,7 +43,7 @@ class DesignProposalActivity : ComponentActivity() {
             var forms by rememberSaveable { mutableStateOf(intent.getBooleanExtra("forms", false)) }
             ProposalTheme {
                 Surface(Modifier.fillMaxSize()) {
-                    Column(Modifier.windowInsetsPadding(WindowInsets.systemBars)) {
+                    Column(Modifier.windowInsetsPadding(WindowInsets.systemBars).imePadding()) {
                         Text(stringResource(R.string.proposal_title),
                             style = MaterialTheme.typography.labelLarge,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))

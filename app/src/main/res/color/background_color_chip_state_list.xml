@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_checked="true" android:color="@color/colorPrimary2" />
-    <item android:color="@color/chip_gray" />
+    <item android:state_enabled="false" android:color="@color/modern_on_surface" android:alpha="0.12" />
+    <item android:state_checked="true" android:color="@color/modern_secondary_container" />
+    <item android:color="@android:color/transparent" />
 </selector>

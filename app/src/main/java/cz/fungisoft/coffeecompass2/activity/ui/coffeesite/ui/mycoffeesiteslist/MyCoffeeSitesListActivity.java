@@ -25,7 +25,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.snackbar.Snackbar;
-import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -348,7 +348,7 @@ public class MyCoffeeSitesListActivity extends BaseActivity
      * is shown (i.e. my CoffeeSites on server or in local DB)
      * or list of new/updated CoffeeSites in local DB, which are not saved on server yet.
      */
-    private SwitchMaterial switchAB;
+    private MaterialSwitch switchAB;
 
     private MenuItem addCoffeeSiteMenuItem;
 

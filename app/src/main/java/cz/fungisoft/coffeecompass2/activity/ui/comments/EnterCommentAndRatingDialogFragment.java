@@ -9,9 +9,8 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RadioGroup;
 
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.fragment.app.DialogFragment;
 
 import cz.fungisoft.coffeecompass2.R;
@@ -84,12 +83,11 @@ public class EnterCommentAndRatingDialogFragment extends DialogFragment {
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         // Use the Builder class for convenient dialog construction
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_CoffeeCompass_Dialog);
 
         // Get the layout inflater
-        LayoutInflater inflater = requireActivity().getLayoutInflater();
+        LayoutInflater inflater = LayoutInflater.from(builder.getContext());
         final View dialogView;
-        final RadioGroup starsRadioGroup;
         final EditText commentInput;
 
         dialogView = inflater.inflate(R.layout.comment_and_rating_dialog, null);
@@ -173,13 +171,12 @@ public class EnterCommentAndRatingDialogFragment extends DialogFragment {
     }
 
     private void setCurrentRatingCupsImageViews(ImageView[] ratingCupsViews, int currentRating) {
-        // Set all cups empty first
-        for (ImageView cupImageView : ratingCupsViews) {
-            cupImageView.setImageResource(R.drawable.cup_rating_empty_4);
-        }
-        // All cups till selected make full
-        for (int i = 0; i < currentRating; i++) {
-            ratingCupsViews[i].setImageResource(R.drawable.cup_rating_grey_full_5);
+        for (int i = 0; i < ratingCupsViews.length; i++) {
+            ImageView cup = ratingCupsViews[i];
+            cup.setImageResource(i < currentRating
+                    ? R.drawable.cup_rating_grey_full_5 : R.drawable.cup_rating_empty_4);
+            cup.setContentDescription(getString(R.string.rating_option_description, i + 1));
+            cup.setSelected(i + 1 == currentRating);
         }
     }
 

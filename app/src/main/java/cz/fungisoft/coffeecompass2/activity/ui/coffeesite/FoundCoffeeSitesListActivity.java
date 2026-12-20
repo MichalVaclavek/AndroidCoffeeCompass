@@ -345,6 +345,10 @@ public class FoundCoffeeSitesListActivity extends ActivityWithLocationService
         townNamesArrayAdapter.setNotifyOnChange(true);
 
         SearchView.SearchAutoComplete searchAutoComplete = (SearchView.SearchAutoComplete) searchView.findViewById(androidx.appcompat.R.id.search_src_text);
+        searchAutoComplete.setTextSize(16);
+        searchAutoComplete.setTextColor(getColorStateList(R.color.modern_field_text));
+        searchAutoComplete.setHintTextColor(getColorStateList(R.color.modern_input_hint));
+        searchAutoComplete.setDropDownBackgroundResource(R.drawable.modern_dropdown_background);
         searchAutoComplete.setThreshold(2);
         searchAutoComplete.setAdapter(townNamesArrayAdapter);
 

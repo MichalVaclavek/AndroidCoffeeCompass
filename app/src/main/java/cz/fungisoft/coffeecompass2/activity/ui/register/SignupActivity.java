@@ -21,6 +21,8 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelProviders;
 
+import com.google.android.material.textfield.TextInputLayout;
+
 import java.util.Objects;
 
 import butterknife.BindView;
@@ -53,6 +55,9 @@ public class SignupActivity extends BaseActivity
     @BindView(R.id.input_name) EditText userNameEditText;
     @BindView(R.id.input_email) EditText emailEditText;
     @BindView(R.id.input_password) EditText passwordEditText;
+    @BindView(R.id.username_input_layout) TextInputLayout usernameInputLayout;
+    @BindView(R.id.email_input_layout) TextInputLayout emailInputLayout;
+    @BindView(R.id.password_input_layout) TextInputLayout passwordInputLayout;
     @BindView(R.id.btn_signup) Button signupButton;
     @BindView(R.id.link_login) TextView loginLink;
 
@@ -90,13 +95,13 @@ public class SignupActivity extends BaseActivity
                 }
                 signupButton.setEnabled(registerFormState.isDataValid());
                 if (registerFormState.getUsernameError() != null) {
-                    userNameEditText.setError(getString(registerFormState.getUsernameError()));
+                    usernameInputLayout.setError(getString(registerFormState.getUsernameError()));
                 }
                 if (registerFormState.getPasswordError() != null) {
-                    passwordEditText.setError(getString(registerFormState.getPasswordError()));
+                    passwordInputLayout.setError(getString(registerFormState.getPasswordError()));
                 }
                 if (registerFormState.getEmailError() != null) {
-                    emailEditText.setError(getString(registerFormState.getEmailError()));
+                    emailInputLayout.setError(getString(registerFormState.getEmailError()));
                 }
             }
         });
@@ -115,6 +120,13 @@ public class SignupActivity extends BaseActivity
             // Validate input in registerViewModel
             @Override
             public void afterTextChanged(Editable s) {
+                if (s == userNameEditText.getText()) {
+                    usernameInputLayout.setError(null);
+                } else if (s == emailEditText.getText()) {
+                    emailInputLayout.setError(null);
+                } else if (s == passwordEditText.getText()) {
+                    passwordInputLayout.setError(null);
+                }
                 registerViewModel.registerDataChanged(userNameEditText.getText().toString(),
                                                       emailEditText.getText().toString(),
                                                       passwordEditText.getText().toString()
@@ -243,10 +255,10 @@ public class SignupActivity extends BaseActivity
                 String errorParameter = restError.getErrorParameter();
                 if (errorParameter != null) {
                     if (errorParameter.equals("userName")) {
-                        userNameEditText.setError(restError.getErrorParameterValue());
+                        usernameInputLayout.setError(restError.getErrorParameterValue());
                     }
                     if (errorParameter.equals("email")) {
-                        emailEditText.setError(restError.getErrorParameterValue());
+                        emailInputLayout.setError(restError.getErrorParameterValue());
                     }
                 }
             }

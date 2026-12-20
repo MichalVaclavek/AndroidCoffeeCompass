@@ -138,7 +138,7 @@
                             android:layout_marginRight="5dp"
                             app:srcCompat="@drawable/quantum_ic_clear_grey600_24" />
 
-                        <CheckBox
+                        <com.google.android.material.checkbox.MaterialCheckBox style="@style/CoffeeCompass.CheckBox"
                             android:id="@+id/all_towns_checkBox"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -154,25 +154,25 @@
                             android:orientation="vertical"></LinearLayout>
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/town_name_input_layout"
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                            style="@style/CoffeeCompass.Input"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:focusable="auto"
                             android:hint="@string/prompt_subscribe_town_name"
-                            android:theme="@style/SiteInput.HintAppearance"
                             app:endIconMode="clear_text"
                             app:errorEnabled="true"
                             app:errorIconTintMode="src_over">
 
-                            <AutoCompleteTextView
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                style="@style/CoffeeCompass.InputText"
                                 android:id="@+id/town_name_dropdown"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="wrap_content"
+                                android:popupBackground="@drawable/modern_dropdown_background"
                                 android:cursorVisible="true"
                                 android:inputType="text"
                                 android:lines="1"
-                                android:singleLine="true"
-                                android:textSize="18sp" />
+                                android:singleLine="true" />
 
                         </com.google.android.material.textfield.TextInputLayout>
                         <com.google.android.material.button.MaterialButton

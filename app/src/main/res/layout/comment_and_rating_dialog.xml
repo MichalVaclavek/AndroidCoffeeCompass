@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="10dp">
+        android:padding="16dp">
 
         <TextView
             android:id="@+id/textView10"
@@ -18,48 +18,64 @@
             android:paddingTop="10dp"
             android:text="@string/rating_dialog_label"
             android:textAlignment="center"
+            android:textSize="@dimen/modern_dialog_body_text_size"
             android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="35dp"
+            android:layout_height="48dp"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="5dp"
             android:orientation="horizontal">
 
             <ImageView
                 android:id="@+id/dialog_rating_image_cup1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
+                android:padding="6dp"
+                android:focusable="true"
+                android:scaleType="centerInside"
                 app:srcCompat="@drawable/cup_rating_empty_4" />
 
             <ImageView
                 android:id="@+id/dialog_rating_image_cup2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
+                android:padding="6dp"
+                android:focusable="true"
+                android:scaleType="centerInside"
                 app:srcCompat="@drawable/cup_rating_empty_4" />
 
             <ImageView
                 android:id="@+id/dialog_rating_image_cup3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
+                android:padding="6dp"
+                android:focusable="true"
+                android:scaleType="centerInside"
                 app:srcCompat="@drawable/cup_rating_empty_4" />
 
             <ImageView
                 android:id="@+id/dialog_rating_image_cup4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
+                android:padding="6dp"
+                android:focusable="true"
+                android:scaleType="centerInside"
                 app:srcCompat="@drawable/cup_rating_empty_4" />
 
             <ImageView
                 android:id="@+id/dialog_rating_image_cup5"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
+                android:padding="6dp"
+                android:focusable="true"
+                android:scaleType="centerInside"
                 app:srcCompat="@drawable/cup_rating_empty_4" />
         </LinearLayout>
 
@@ -76,7 +92,7 @@
                 android:paddingLeft="15dp"
                 android:text="@string/rating_lowest"
                 android:textColor="@color/colorPrimaryDark"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:textStyle="italic" />
 
             <TextView
@@ -86,6 +102,7 @@
                 android:layout_weight="1"
                 android:text="@string/rating_middle"
                 android:textAlignment="center"
+                android:textSize="14sp"
                 android:textColor="@color/colorPrimary2" />
 
             <TextView
@@ -97,7 +114,7 @@
                 android:text="@string/rating_best"
                 android:textAlignment="viewEnd"
                 android:textColor="@color/colorPrimary"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:textStyle="italic" />
         </LinearLayout>
 
@@ -114,6 +131,7 @@
                 android:layout_marginTop="20dp"
                 android:text="@string/your_comment_dialog_label"
                 android:textAlignment="center"
+                android:textSize="@dimen/modern_dialog_body_text_size"
                 android:textStyle="bold" />
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/comment_inputlayout"
@@ -124,6 +142,7 @@
                 style="@style/CoffeeCompass.Input">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    style="@style/CoffeeCompass.InputText"
                     android:id="@+id/commentTextInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -136,4 +155,4 @@
 
     </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

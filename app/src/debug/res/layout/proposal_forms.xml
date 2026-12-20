@@ -13,7 +13,7 @@
             style="@style/Widget.CoffeeCompass.Proposal.Input"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:hint="@string/proposal_name" app:errorEnabled="true">
-            <com.google.android.material.textfield.TextInputEditText
+            <com.google.android.material.textfield.TextInputEditText style="@style/CoffeeCompass.InputText"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:inputType="textCapSentences" android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -21,7 +21,7 @@
             style="@style/Widget.CoffeeCompass.Proposal.Input"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="8dp" android:hint="@string/proposal_note" app:helperText="@string/proposal_note_hint">
-            <com.google.android.material.textfield.TextInputEditText
+            <com.google.android.material.textfield.TextInputEditText style="@style/CoffeeCompass.InputText"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:inputType="textCapSentences|textMultiLine" android:minLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -29,13 +29,13 @@
             style="@style/Widget.CoffeeCompass.Proposal.Input"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="8dp" android:hint="@string/proposal_email" android:enabled="false">
-            <com.google.android.material.textfield.TextInputEditText
+            <com.google.android.material.textfield.TextInputEditText style="@style/CoffeeCompass.InputText"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:inputType="textEmailAddress" android:text="@string/proposal_email_example" />
         </com.google.android.material.textfield.TextInputLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="8dp" android:orientation="horizontal" android:gravity="center_vertical">
-            <com.google.android.material.checkbox.MaterialCheckBox
+            <com.google.android.material.checkbox.MaterialCheckBox style="@style/CoffeeCompass.CheckBox"
                 android:layout_width="48dp" android:layout_height="48dp" android:checked="true"
                 android:contentDescription="@string/proposal_notifications" />
             <com.google.android.material.textview.MaterialTextView
@@ -43,7 +43,7 @@
                 android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
                 android:textColor="@color/modern_on_surface" android:text="@string/proposal_notifications" />
         </LinearLayout>
-        <com.google.android.material.materialswitch.MaterialSwitch
+        <com.google.android.material.materialswitch.MaterialSwitch style="@style/CoffeeCompass.Switch"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:minHeight="48dp" android:checked="true" android:text="@string/proposal_offline"
             android:textAppearance="@style/TextAppearance.Material3.BodyLarge" />
@@ -63,13 +63,14 @@
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="16dp" android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textSize="@dimen/modern_dialog_body_text_size"
                     android:textColor="@color/modern_on_surface_variant" android:text="@string/proposal_dialog_body" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="24dp" android:gravity="end" android:orientation="horizontal">
-                    <com.google.android.material.button.MaterialButton style="@style/Widget.CoffeeCompass.Proposal.Text"
+                    <com.google.android.material.button.MaterialButton style="@style/CoffeeCompass.Dialog.Action.Secondary"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="@string/proposal_cancel" />
-                    <com.google.android.material.button.MaterialButton style="@style/Widget.CoffeeCompass.Proposal.Text"
+                    <com.google.android.material.button.MaterialButton style="@style/CoffeeCompass.Dialog.Action.Destructive"
                         android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:textColor="@color/modern_error" android:text="@string/proposal_dialog_delete" />
                 </LinearLayout>

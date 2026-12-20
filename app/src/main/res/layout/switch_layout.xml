@@ -5,12 +5,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="horizontal">
 
-    <com.google.android.material.switchmaterial.SwitchMaterial
+    <com.google.android.material.materialswitch.MaterialSwitch
         android:id="@+id/switchAB"
+        style="@style/CoffeeCompass.Switch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:enabled="true"
-        android:theme="@style/AppTheme.SwitchAB" />
+        android:enabled="true" />
 
 </RelativeLayout>

@@ -7,6 +7,8 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.RectF;
 import android.graphics.drawable.BitmapDrawable;
@@ -21,6 +23,7 @@ import android.view.ViewGroup;
 import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
@@ -74,6 +77,48 @@ public class ModernActionsXmlTest {
             assertEquals(context.getColor(R.color.modern_disabled_container), button.getBackgroundTintList()
                     .getColorForState(button.getDrawableState(), 0));
             assertEquals(context.getColor(R.color.modern_disabled_content), button.getCurrentTextColor());
+        });
+    }
+
+    @Test
+    public void detailActionsShareFilledStyleAndProfileActionsAreAligned() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context context = themedContext();
+            View detail = LayoutInflater.from(context).inflate(R.layout.activity_coffeesite_detail, null);
+            for (int id : new int[]{R.id.commentsButton, R.id.mapButton, R.id.navigationButton}) {
+                MaterialButton action = detail.findViewById(id);
+                assertEquals(context.getColor(R.color.modern_primary),
+                        action.getBackgroundTintList().getDefaultColor());
+                action.setEnabled(false);
+                assertEquals(context.getColor(R.color.modern_disabled_container),
+                        action.getBackgroundTintList().getColorForState(action.getDrawableState(), 0));
+            }
+
+            View profile = LayoutInflater.from(context).inflate(R.layout.activity_user_data_view, null);
+            MaterialButton logout = profile.findViewById(R.id.btn_logout);
+            MaterialButton delete = profile.findViewById(R.id.btn_deleteUser);
+            ViewGroup row = (ViewGroup) logout.getParent();
+            int width = Math.round(320 * context.getResources().getDisplayMetrics().density);
+            row.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            row.layout(0, 0, width, row.getMeasuredHeight());
+            assertEquals((logout.getTop() + logout.getBottom()) / 2f,
+                    (delete.getTop() + delete.getBottom()) / 2f, 1f);
+        });
+    }
+
+    @Test
+    public void signedInAccountIconUsesOriginalLightGreen() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context context = themedContext();
+            android.graphics.drawable.Drawable icon =
+                    ContextCompat.getDrawable(context, R.drawable.ic_account_circle_color_24px);
+            assertNotNull(icon);
+            Bitmap bitmap = Bitmap.createBitmap(24, 24, Bitmap.Config.ARGB_8888);
+            icon.setBounds(0, 0, 24, 24);
+            icon.draw(new Canvas(bitmap));
+            assertEquals(context.getColor(R.color.modern_account_signed_in), bitmap.getPixel(4, 12));
+            bitmap.recycle();
         });
     }
 

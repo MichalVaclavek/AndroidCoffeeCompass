@@ -21,6 +21,8 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModelProviders;
 
+import com.google.android.material.textfield.TextInputLayout;
+
 import java.util.Objects;
 
 import butterknife.BindView;
@@ -46,6 +48,8 @@ public class LoginActivity extends BaseActivity implements UserLoginServiceListe
 
     @BindView(R.id.input_email) EditText usernameEditText;
     @BindView(R.id.input_password) EditText passwordEditText;
+    @BindView(R.id.username_input_layout) TextInputLayout usernameInputLayout;
+    @BindView(R.id.password_input_layout) TextInputLayout passwordInputLayout;
     @BindView(R.id.btn_login) Button loginButton;
     @BindView(R.id.link_signup) TextView signupLink;
     @BindView(R.id.progress_login) ProgressBar loginProgressBar;
@@ -80,12 +84,10 @@ public class LoginActivity extends BaseActivity implements UserLoginServiceListe
                     return;
                 }
                 loginButton.setEnabled(loginFormState.isDataValid());
-                if (loginFormState.getUsernameError() != null) {
-                    usernameEditText.setError(getString(loginFormState.getUsernameError()));
-                }
-                if (loginFormState.getPasswordError() != null) {
-                    passwordEditText.setError(getString(loginFormState.getPasswordError()));
-                }
+                usernameInputLayout.setError(loginFormState.getUsernameError() == null
+                        ? null : getString(loginFormState.getUsernameError()));
+                passwordInputLayout.setError(loginFormState.getPasswordError() == null
+                        ? null : getString(loginFormState.getPasswordError()));
             }
         });
 

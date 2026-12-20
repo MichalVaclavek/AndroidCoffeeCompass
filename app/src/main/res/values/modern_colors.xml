@@ -6,6 +6,7 @@
     <color name="modern_primary_container">#F6CBAF</color>
     <color name="modern_on_primary_container">#351000</color>
     <color name="modern_secondary">#52653B</color>
+    <color name="modern_account_signed_in">#8BC34A</color>
     <color name="modern_on_secondary">#FFFFFF</color>
     <color name="modern_secondary_container">#D7E8BC</color>
     <color name="modern_on_secondary_container">#122106</color>

@@ -56,7 +56,7 @@ public class TimePickerFragment extends DialogFragment implements TimePickerDial
         int minute = c.get(Calendar.MINUTE);
 
         //Dialog timePickerDialog = new TimePickerDialog(getActivity(), android.R.style.Theme_Holo_Light_Dialog_NoActionBar, this, hour, minute,
-        Dialog timePickerDialog = new TimePickerDialog(getActivity(), R.style.TimePickerDialogTheme, this, hour, minute,
+        Dialog timePickerDialog = new TimePickerDialog(getActivity(), R.style.Theme_CoffeeCompass_Picker, this, hour, minute,
                 DateFormat.is24HourFormat(getActivity()));
 
         // Create a new instance of TimePickerDialog and return it

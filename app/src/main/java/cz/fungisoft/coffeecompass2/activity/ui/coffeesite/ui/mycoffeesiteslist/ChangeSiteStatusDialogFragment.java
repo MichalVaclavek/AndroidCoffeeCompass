@@ -13,7 +13,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.fragment.app.DialogFragment;
 
 import java.text.SimpleDateFormat;
@@ -90,8 +90,8 @@ public class ChangeSiteStatusDialogFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity());
-        LayoutInflater inflater = requireActivity().getLayoutInflater();
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_CoffeeCompass_Dialog);
+        LayoutInflater inflater = LayoutInflater.from(builder.getContext());
         View dialogView = inflater.inflate(R.layout.change_site_status_dialog, null);
 
         Spinner statusSpinner = dialogView.findViewById(R.id.site_status_spinner);
@@ -135,9 +135,9 @@ public class ChangeSiteStatusDialogFragment extends DialogFragment {
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 requireContext(),
-                android.R.layout.simple_spinner_item,
+                R.layout.dropdown_menu_popoup_item,
                 statusLabels);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        adapter.setDropDownViewResource(R.layout.dropdown_menu_popoup_item);
         statusSpinner.setAdapter(adapter);
 
         int selectedPosition = getCurrentStatusPosition();
@@ -190,7 +190,7 @@ public class ChangeSiteStatusDialogFragment extends DialogFragment {
     private void showDatePicker(TextView validFromText) {
         Calendar calendar = Calendar.getInstance();
         DatePickerDialog datePickerDialog = new DatePickerDialog(
-                requireContext(),
+                requireContext(), R.style.Theme_CoffeeCompass_Picker,
                 (view, year, month, dayOfMonth) -> {
                     Calendar selectedDate = Calendar.getInstance();
                     selectedDate.set(year, month, dayOfMonth);

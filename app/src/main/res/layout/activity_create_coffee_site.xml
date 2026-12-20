@@ -28,23 +28,21 @@
                 android:layout_marginBottom="10dp"
                 android:hint="Jméno lokace"
 
-                app:boxStrokeColor="@color/colorPrimary2"
                 app:counterEnabled="true"
                 app:counterMaxLength="35"
                 app:errorEnabled="true"
                 app:helperText="* povinné"
                 app:helperTextEnabled="true"
-                app:hintAnimationEnabled="false"
                 app:hintEnabled="true"
                 style="@style/CoffeeCompass.Input">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    style="@style/CoffeeCompass.InputText"
                     android:id="@+id/coffeesitename_input_edittext"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="text"
-                    android:maxLength="35"
-                    android:textSize="18sp" />
+                    android:maxLength="35" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -54,44 +52,42 @@
                 android:orientation="horizontal">
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/site_latitude_input"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="5dp"
                     android:layout_marginBottom="10dp"
                     android:layout_weight="2"
                     android:hint="Zem. šířka"
-                    app:boxStrokeColor="@color/colorPrimary2"
                     app:helperText="* povinné"
                     app:hintEnabled="true"
                     style="@style/CoffeeCompass.Input">
 
                     <com.google.android.material.textfield.TextInputEditText
+                        style="@style/CoffeeCompass.InputText"
                         android:id="@+id/latitude_input_edittext"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="numberSigned|numberDecimal"
-                        android:textSize="18sp" />
+                        android:inputType="numberSigned|numberDecimal" />
 
                 </com.google.android.material.textfield.TextInputLayout>
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/site_longitude_input"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="5dp"
                     android:layout_marginBottom="10dp"
                     android:layout_weight="2"
-                    android:hint=" Zem. délka"
-                    app:boxStrokeColor="@color/colorPrimary2"
+                    android:hint="Zem. délka"
                     app:helperText="* povinné"
                     app:hintEnabled="true"
                     style="@style/CoffeeCompass.Input">
 
                     <com.google.android.material.textfield.TextInputEditText
+                        style="@style/CoffeeCompass.InputText"
                         android:id="@+id/longitude_input_edittext"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="numberSigned|numberDecimal"
-                        android:textSize="18sp" />
+                        android:inputType="numberSigned|numberDecimal" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -113,7 +109,7 @@
                 android:orientation="horizontal">
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/site_city_input"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginRight="5dp"
                     android:layout_marginBottom="10dp"
@@ -122,17 +118,17 @@
                     style="@style/CoffeeCompass.Input">
 
                     <com.google.android.material.textfield.TextInputEditText
+                        style="@style/CoffeeCompass.InputText"
                         android:id="@+id/city_edittext"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="text"
-                        android:maxLength="50"
-                        android:textSize="18sp" />
+                        android:maxLength="50" />
 
                 </com.google.android.material.textfield.TextInputLayout>
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/site_ulice_input"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="5dp"
                     android:layout_marginBottom="10dp"
@@ -141,11 +137,11 @@
                     style="@style/CoffeeCompass.Input">
 
                     <com.google.android.material.textfield.TextInputEditText
+                        style="@style/CoffeeCompass.InputText"
                         android:id="@+id/street_edittext"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="text"
-                        android:textSize="18sp" />
+                        android:inputType="text" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -158,47 +154,47 @@
                 android:background="?android:attr/listDivider" />
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/site_type_input_layout"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                style="@style/CoffeeCompass.Input.Dropdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/site_type"
-                android:theme="@style/SiteInput.HintAppearance"
                 app:endIconMode="dropdown_menu"
                 app:errorEnabled="true"
                 app:errorIconTintMode="src_over"
                 app:helperText="* povinné">
 
-                <AutoCompleteTextView
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    style="@style/CoffeeCompass.InputText"
                     android:id="@+id/site_type_dropdown"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
+                    android:popupBackground="@drawable/modern_dropdown_background"
                     android:cursorVisible="false"
                     android:editable="false"
                     android:inputType="none"
-                    android:lines="1"
-                    android:textSize="18sp" />
+                    android:lines="1" />
 
             </com.google.android.material.textfield.TextInputLayout>
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/location_type_input_layout"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                style="@style/CoffeeCompass.Input.Dropdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/location_type"
-                android:theme="@style/SiteInput.HintAppearance"
                 app:endIconMode="dropdown_menu"
                 app:errorIconTintMode="src_over"
                 app:helperText="* povinné">
 
-                <AutoCompleteTextView
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    style="@style/CoffeeCompass.InputText"
                     android:id="@+id/location_type_dropdown"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
+                    android:popupBackground="@drawable/modern_dropdown_background"
                     android:cursorVisible="false"
                     android:editable="false"
                     android:inputType="none"
-                    android:lines="1"
-                    android:textSize="18sp" />
+                    android:lines="1" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -224,58 +220,46 @@
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/druhy_kavy_chip_group"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:clickable="false"
-                    app:singleLine="true">
+                    app:singleLine="false">
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/espresso_chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/espresso_coffee_type_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list"
-                        app:chipIconVisible="false" />
+                        android:text="@string/espresso_coffee_type_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/instant_chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/instant_coffee_type_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list"
-                        app:chipIconVisible="false" />
+                        android:text="@string/instant_coffee_type_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/turek_chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/turek_coffee_type_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list"
-                        app:chipIconVisible="false" />
+                        android:text="@string/turek_coffee_type_chip" />
 
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/zrnkova_chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/zrnkova_coffee_type_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list"
-                        app:chipIconVisible="false" />
+                        android:text="@string/zrnkova_coffee_type_chip" />
 
                 </com.google.android.material.chip.ChipGroup>
             </LinearLayout>
@@ -301,70 +285,54 @@
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/dalsi_nabidka_chip_group"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:clickable="false"
-                    app:singleLine="true">
+                    app:singleLine="false">
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/caj_chip"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/tee_next_offer_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list"
-                        app:chipIconVisible="false" />
+                        android:text="@string/tee_next_offer_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/cokolada_chip"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/cokolada_next_offer_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list" />
+                        android:text="@string/cokolada_next_offer_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/pivo_chip"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/pivo_next_offer_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list" />
+                        android:text="@string/pivo_next_offer_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/limo_chip"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/limonada_next_offer_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list" />
+                        android:text="@string/limonada_next_offer_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/polivka_chip"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/polivka_next_offer_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list" />
+                        android:text="@string/polivka_next_offer_chip" />
 
                 </com.google.android.material.chip.ChipGroup>
             </LinearLayout>
@@ -384,57 +352,45 @@
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/druhy_automatu_vedle_chip_group"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:clickable="false"
-                    app:singleLine="true">
+                    app:singleLine="false">
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/chip5"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/napoje_other_machines_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list" />
+                        android:text="@string/napoje_other_machines_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/chip6"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/sladkosti_other_machines_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list" />
+                        android:text="@string/sladkosti_other_machines_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/chip7"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/bagety_other_machines_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list" />
+                        android:text="@string/bagety_other_machines_chip" />
 
                     <com.google.android.material.chip.Chip
+                        style="@style/CoffeeCompass.Chip"
                         android:id="@+id/chip8"
-                        style="Widget.MaterialComponents.Chip.Choice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="true"
                         android:clickable="true"
-                        android:text="@string/other_other_machines_chip"
-                        android:textColor="@color/text_color_chip_state_list"
-                        app:checkedIconVisible="false"
-                        app:chipBackgroundColor="@color/background_color_chip_state_list" />
+                        android:text="@string/other_other_machines_chip" />
                 </com.google.android.material.chip.ChipGroup>
             </LinearLayout>
 
@@ -458,44 +414,44 @@
                     android:orientation="vertical"
                     android:paddingRight="5dp">
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                        style="@style/CoffeeCompass.Input.Dropdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="5"
                         android:hint="@string/price_range"
                         android:paddingBottom="2dp"
-                        android:theme="@style/SiteInput.HintAppearance"
                         app:endIconMode="dropdown_menu">
 
-                        <AutoCompleteTextView
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                            style="@style/CoffeeCompass.InputText"
                             android:id="@+id/price_range_dropdown"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:popupBackground="@drawable/modern_dropdown_background"
                             android:cursorVisible="false"
                             android:editable="false"
-                            android:inputType="none"
-                            android:textSize="18sp" />
+                            android:inputType="none" />
 
                     </com.google.android.material.textfield.TextInputLayout>
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/otviracka_dny_input"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                        style="@style/CoffeeCompass.Input.Dropdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:hint="Otevírací doba (dny)"
                         android:paddingBottom="2dp"
-                        android:theme="@style/SiteInput.HintAppearance"
                         app:endIconMode="dropdown_menu">
 
-                        <AutoCompleteTextView
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                            style="@style/CoffeeCompass.InputText"
                             android:id="@+id/otviracka_dny_dropdown"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:popupBackground="@drawable/modern_dropdown_background"
                             android:cursorVisible="false"
                             android:editable="false"
-                            android:inputType="none"
-                            android:textSize="18sp" />
+                            android:inputType="none" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -506,7 +462,7 @@
                         android:orientation="horizontal">
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/otviracka_hod_od_input"
-                            android:layout_width="match_parent"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:hint="od"
@@ -514,16 +470,16 @@
                             style="@style/CoffeeCompass.Input">
 
                             <com.google.android.material.textfield.TextInputEditText
+                                style="@style/CoffeeCompass.InputText"
                                 android:id="@+id/time_od_input_editText"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="time"
-                                android:textAlignment="center"
-                                android:textSize="18sp" />
+                                android:textAlignment="center" />
                         </com.google.android.material.textfield.TextInputLayout>
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/otviracka_hod_do_input"
-                            android:layout_width="match_parent"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:hint="do"
@@ -531,12 +487,12 @@
                             style="@style/CoffeeCompass.Input">
 
                             <com.google.android.material.textfield.TextInputEditText
+                                style="@style/CoffeeCompass.InputText"
                                 android:id="@+id/time_do_input_editText"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="time"
-                                android:textAlignment="center"
-                                android:textSize="18sp" />
+                                android:textAlignment="center" />
 
                         </com.google.android.material.textfield.TextInputLayout>
                     </LinearLayout>

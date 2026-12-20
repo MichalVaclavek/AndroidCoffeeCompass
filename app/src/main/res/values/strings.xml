@@ -202,6 +202,7 @@
     <string name="widget_toast_searching_coffee">Hledám nejbližší kávu …</string>
 
     <string name="rating_dialog_label">Vaše hodnocení</string>
+    <string name="rating_option_description">Hodnocení %1$d z 5</string>
     <string name="rating_lowest">břečka</string>
     <string name="rating_middle">průměr</string>
     <string name="rating_best">vynikající</string>

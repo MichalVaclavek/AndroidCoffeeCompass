@@ -196,14 +196,14 @@ public class NewsSubscriptionActivity extends BaseActivity
             }
             subscribeButton.setEnabled(notificationSubscriptionFormState.isDataValid());
 
-            townNameEditTextDropDown.setError(null); // clears error icon and text
+            townNameTextInputLayout.setError(null);
 
             if (notificationSubscriptionFormState.getTownNameError() != null) {
-                townNameEditTextDropDown.setError(getString(notificationSubscriptionFormState.getTownNameError()));
+                townNameTextInputLayout.setError(getString(notificationSubscriptionFormState.getTownNameError()));
                 return;
             }
             if (notificationSubscriptionFormState.getNameAlreadyUsedError() != null) { // name already used
-                townNameEditTextDropDown.setError(getString(notificationSubscriptionFormState.getNameAlreadyUsedError()));
+                townNameTextInputLayout.setError(getString(notificationSubscriptionFormState.getNameAlreadyUsedError()));
                 return;
             }
 
@@ -222,7 +222,8 @@ public class NewsSubscriptionActivity extends BaseActivity
                 allTownsCheckBox.setChecked(notificationSubscriptionViewModel.isAllTownsSelected());
             }
             // if all Towns selected, dont allow editing of town names
-            townNameEditTextDropDown.setEnabled(!notificationSubscriptionViewModel.isAllTownsSelected());
+            townNameTextInputLayout.setEnabled(!notificationSubscriptionViewModel.isAllTownsSelected()
+                    && notificationSubscriptionViewModel.getAllValidatedTownNames().size() < MAX_NUM_OF_TOWNS);
             if (notificationSubscriptionViewModel.getAllValidatedTownNames().isEmpty()) {
                 removeAllTownsFragments();
             }
@@ -471,7 +472,7 @@ public class NewsSubscriptionActivity extends BaseActivity
                 RestError restError = subscriptionRequestResult.getError().getRestError();
                 String errorParameter = restError.getErrorParameter();
                 if (errorParameter != null) {
-                    townNameEditTextDropDown.setError(restError.getErrorParameterValue());
+                    townNameTextInputLayout.setError(restError.getErrorParameterValue());
                 }
             }
             Toast.makeText(getApplicationContext(), getString(R.string.subscription_call_failed), Toast.LENGTH_SHORT).show();
@@ -525,7 +526,7 @@ public class NewsSubscriptionActivity extends BaseActivity
                 RestError restError = subscriptionRequestResult.getError().getRestError();
                 String errorParameter = restError.getErrorParameter();
                 if (errorParameter != null) {
-                    townNameEditTextDropDown.setError(restError.getErrorParameterValue());
+                    townNameTextInputLayout.setError(restError.getErrorParameterValue());
                 }
             }
             Toast.makeText(getApplicationContext(), getString(R.string.cancel_subscription_call_failed), Toast.LENGTH_SHORT).show();

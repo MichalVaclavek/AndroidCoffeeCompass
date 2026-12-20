@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 
@@ -88,13 +89,14 @@ internal fun WidgetConfigurationScreen(
                                 onClick = null,
                                 modifier = Modifier.padding(end = CoffeeCompassSpacing.contentGap),
                                 colors = RadioButtonDefaults.colors(
-                                    selectedColor = MaterialTheme.colorScheme.primary,
-                                    unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    selectedColor = colorResource(R.color.modern_primary),
+                                    unselectedColor = colorResource(R.color.modern_on_surface_variant)
                                 )
                             )
                             Text(
                                 text = stringResource(option.label),
-                                style = MaterialTheme.typography.bodyMedium
+                                color = colorResource(R.color.modern_on_surface),
+                                style = MaterialTheme.typography.bodyLarge
                             )
                         }
                     }

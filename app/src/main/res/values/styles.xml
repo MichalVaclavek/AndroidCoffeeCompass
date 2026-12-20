@@ -15,15 +15,6 @@
         <item name="android:navigationBarColor">@android:color/black</item>
     </style>
 
-    <!-- Base application theme. -->
-     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-         <!--<style name="AppTheme" parent="@style/Theme.MaterialComponents.Light.NoActionBar.Bridge">  -->
-             <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-    </style>
-
     <style name="AppTheme.NoActionBar" parent="Theme.CoffeeCompass">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
@@ -36,35 +27,6 @@
     </style>
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
-
-
-
-
-
-
-
-    <!-- <style name="MyCoffeeSiteInputHintAppearance" parent="ThemeOverlay.AppCompat.Light"> -->
-    <style name="SiteInput.HintAppearance" parent="ThemeOverlay.AppCompat.Light">
-            <!-- Hint color and label color in FALSE state -->
-        <!-- <item name="android:textColorHint">@color/colorPrimary2</item> -->
-        <item name="hintTextColor">@color/colorPrimary2</item>
-
-        <item name="colorPrimary">@color/colorPrimary2</item>
-        <item name="colorSecondary">@color/colorPrimary</item>
-
-        <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
-        <item name="colorAccent">@color/colorPrimary2</item>
-        <item name="colorControlNormal">@color/colorPrimary2</item>
-        <item name="colorControlActivated">@color/colorPrimary2</item>
-
-
-    </style>
-
-    <style name="TimePickerDialogTheme" parent="Theme.AppCompat.Dialog">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="android:windowBackground">@color/colorPrimary2</item>
-        <item name="colorAccent">@color/colorAccent</item>
-    </style>
 
     <style name="Toolbar.TitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textSize">@dimen/toolbar_title_text_size</item>
@@ -144,13 +106,6 @@
         <item name="android:singleLine">false</item>
     </style>
 
-    <style name="CoffeeCompass.Button.CompactSecondary" parent="CoffeeCompass.Button.Secondary">
-        <item name="android:minWidth">0dp</item>
-        <item name="android:minHeight">64dp</item>
-        <item name="android:paddingLeft">4dp</item>
-        <item name="android:paddingRight">4dp</item>
-    </style>
-
     <style name="CoffeeCompass.Button.Secondary" parent="CoffeeCompass.Button.Primary">
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="android:textColor">@color/modern_secondary_text</item>
@@ -178,10 +133,6 @@
         <item name="maxImageSize">24dp</item>
     </style>
 
-    <style name="CoffeeCompass.Input" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
-        <item name="android:theme">@style/SiteInput.HintAppearance</item>
-    </style>
-
     <style name="CoffeeCompass.IconAction" parent="">
         <item name="android:minWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
@@ -205,25 +156,5 @@
     </style>
 
     <!--    Switch Button on MyCoffeeSitesListActivity menu bar-->
-    <style name="AppTheme.SwitchAB">
-        <!-- colorPrimary is used for the default action bar background -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-
-        <!-- colorPrimaryDark is used for the status bar -->
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-
-        <!-- When switch ON -->
-        <item name="colorAccent">@color/colorAccent</item>
-
-        <!-- When switch ON ?? -->
-        <item name="colorControlActivated">@color/colorAccent</item>
-
-        <!-- When switch OFF -->
-        <item name="colorSwitchThumbNormal">@color/site_status_dark_gray</item>
-
-        <!-- You can also set colorControlNormal, colorControlActivated
-             colorControlHighlight, and colorSwitchThumbNormal. -->
-
-    </style>
 
 </resources>

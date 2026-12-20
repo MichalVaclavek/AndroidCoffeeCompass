@@ -97,7 +97,7 @@
                 android:onClick="onCommentsButtonClick"
                 android:text="@string/comments_title"
                 android:visibility="visible"
-                style="@style/CoffeeCompass.Button.CompactSecondary" />
+                style="@style/CoffeeCompass.Button.Compact" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/mapButton"
                 android:layout_width="0dp"
@@ -107,7 +107,7 @@
                 android:onClick="onMapButtonClick"
                 android:text="@string/action_map"
                 android:visibility="visible"
-                style="@style/CoffeeCompass.Button.CompactSecondary" />
+                style="@style/CoffeeCompass.Button.Compact" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/navigationButton"
                 android:layout_width="0dp"

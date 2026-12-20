@@ -98,6 +98,7 @@
         <activity
             android:name=".activity.ui.notification.NewsSubscriptionActivity"
             android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
             android:parentActivityName=".activity.ui.login.UserDataViewActivity"
             android:label="@string/news_subscribe_label">
             <meta-data
@@ -108,7 +109,8 @@
         <activity android:name=".activity.ActivityWithLocationService" />
         <activity
             android:name=".activity.ui.coffeesite.CreateCoffeeSiteActivity"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.ui.coffeesite.CoffeeSiteImagesActivity"
             android:screenOrientation="portrait" />
@@ -182,7 +184,8 @@
 
         <activity
             android:name=".activity.ui.register.SignupActivity"
-            android:screenOrientation="portrait"/>
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.OfflineModeSelectionActivity"
             android:screenOrientation="portrait"/>
@@ -191,6 +194,7 @@
             android:label="@string/title_activity_login"
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
             android:parentActivityName=".activity.MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"

@@ -19,6 +19,10 @@
     <dimen name="modern_toolbar_height">64dp</dimen>
     <dimen name="modern_button_horizontal_padding">24dp</dimen>
     <dimen name="modern_fab_corner">16dp</dimen>
+    <dimen name="modern_input_min_height">56dp</dimen>
+    <dimen name="modern_dialog_corner">28dp</dimen>
+    <dimen name="modern_dialog_body_text_size">18sp</dimen>
+    <dimen name="modern_dialog_action_text_size">16sp</dimen>
     <dimen name="content_gap">8dp</dimen>
     <dimen name="section_gap">24dp</dimen>
 

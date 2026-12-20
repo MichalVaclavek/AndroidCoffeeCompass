@@ -10,7 +10,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.core.app.ActivityCompat;
 
 import com.karumi.dexter.Dexter;
@@ -172,7 +172,7 @@ public abstract class ActivityWithLocationService extends BaseActivity {
      * NOTE: Keep proper title and message depending on your app
      */
     private void showSettingsDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_CoffeeCompass_Dialog);
         builder.setTitle(R.string.permissions_location_title);
         builder.setMessage(
                 R.string.permissions_location_request);

@@ -73,7 +73,8 @@ zahrnuty v `.gitignore`.
 - **Krok 6:** implementován, automaticky ověřen a schválen uživatelem; výsledky viz `step-06-validation.md`.
 - **Krok 7:** schválen uživatelem včetně požadavku na doladění světlého pozadí. Návrhový odstín `#FFF8F3` byl upraven nejprve na `#FDF5ED`, při kontrole kroku 8 na `#FEF7F0`. Pravidla viz `step-07-design-proposal.md`, ověření viz `step-07-validation.md`.
 - **Krok 8:** implementován a ověřen sestavením, 20 jednotkovými a 24 instrumentovanými testy. Uživatel ověřil vzhled i následná doladění a nastavil vlastní odstín pozadí. Před krokem 9 proběhl úklid projektových souborů. Viz `step-08-validation.md`.
-- **Kroky 9–10:** čekají na potvrzení kroku 8 a další pokyny uživatele.
+- **Krok 9:** implementován a ověřen sestavením, 20 jednotkovými a 20 instrumentovanými testy; čeká na uživatelskou kontrolu. Viz `step-09-validation.md`.
+- **Krok 10:** čeká na potvrzení kroku 9.
 
 ## Podklady
 

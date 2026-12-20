@@ -92,14 +92,14 @@
                 android:layout_marginTop="10dp"
                 android:orientation="horizontal">
 
-                <CheckBox
+                <com.google.android.material.checkbox.MaterialCheckBox style="@style/CoffeeCompass.CheckBox"
                     android:id="@+id/checkBoxOfflinePicturesIncluded"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:checked="false"
                     android:gravity="center"
-                    android:minHeight="40dp"
+                    android:minHeight="@dimen/control_min_height"
                     android:text="včetně obrázků  " />
 
                 <TextView
