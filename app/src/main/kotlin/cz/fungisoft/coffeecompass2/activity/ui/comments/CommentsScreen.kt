@@ -21,24 +21,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.PlatformTextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.TextUnit
 
 import cz.fungisoft.coffeecompass2.R
 import cz.fungisoft.coffeecompass2.activity.ui.compose.CoffeeCompassTopAppBar
 import cz.fungisoft.coffeecompass2.activity.ui.compose.CoffeeCompassFab
 import cz.fungisoft.coffeecompass2.activity.ui.compose.CoffeeCompassIconAction
+import cz.fungisoft.coffeecompass2.activity.ui.compose.CoffeeCompassCard
+import cz.fungisoft.coffeecompass2.activity.ui.compose.CoffeeCompassSpacing
 import cz.fungisoft.coffeecompass2.entity.Comment
 
 /** Rendering only: permissions, loading and mutations come from the existing ViewModel. */
@@ -63,8 +60,13 @@ internal fun CommentsScreen(
                 LazyColumn(
                     state = rememberLazyListState(),
                     modifier = Modifier.fillMaxSize().testTag("comments-list"),
-                    contentPadding = PaddingValues(top = 2.dp, bottom = if (state.isOffline) 2.dp else 88.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    contentPadding = PaddingValues(
+                        start = CoffeeCompassSpacing.horizontal,
+                        end = CoffeeCompassSpacing.horizontal,
+                        top = CoffeeCompassSpacing.contentGap,
+                        bottom = if (state.isOffline) CoffeeCompassSpacing.contentGap else 88.dp
+                    ),
+                    verticalArrangement = Arrangement.spacedBy(CoffeeCompassSpacing.contentGap)
                 ) {
                     items(state.comments, key = { it.id }) { comment ->
                         CommentRow(comment, state.canModify(comment), !state.isBusy,
@@ -74,7 +76,7 @@ internal fun CommentsScreen(
                         item("empty") { CommentsMessage(stringResource(R.string.no_comments_available)) }
                     } else if (state.status == CommentsUiState.Status.ERROR && state.comments.isEmpty()) {
                         item("error") {
-                            CommentsMessage(state.error ?: stringResource(R.string.comments_load_failed))
+                            CommentsMessage(state.error ?: stringResource(R.string.comments_load_failed), error = true)
                         }
                     }
                 }
@@ -97,11 +99,12 @@ internal fun CommentsScreen(
 }
 
 @Composable
-private fun CommentsMessage(message: String) {
-    Surface(color = colorResource(android.R.color.white), modifier = Modifier.fillMaxWidth()) {
-        Text(message, modifier = Modifier.padding(12.dp),
-            fontFamily = FontFamily.SansSerif, fontSize = 16.sp, lineHeight = 24.sp,
-            fontStyle = FontStyle.Italic, textAlign = TextAlign.Center)
+private fun CommentsMessage(message: String, error: Boolean = false) {
+    CoffeeCompassCard(Modifier.fillMaxWidth()) {
+        Text(message, modifier = Modifier.fillMaxWidth().padding(dimensionResource(R.dimen.modern_card_padding)),
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center)
     }
 }
 
@@ -113,27 +116,22 @@ private fun CommentRow(
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
-    Surface(
-        color = colorResource(android.R.color.white),
+    CoffeeCompassCard(
         modifier = Modifier.fillMaxWidth().testTag("comment-row-${comment.id}")
     ) {
-        Column(Modifier.padding(12.dp)) {
+        Column(Modifier.padding(dimensionResource(R.dimen.modern_card_padding))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                val metadataStyle = MaterialTheme.typography.bodyMedium.copy(
-                    lineHeight = TextUnit.Unspecified,
-                    platformStyle = PlatformTextStyle(includeFontPadding = true)
-                )
                 Column(Modifier.weight(1f)) {
-                    // Keep the space formerly occupied by the hidden author's TextView.
-                    Text(if (canModify) "" else comment.userName.orEmpty(),
-                        style = metadataStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic)
+                    if (!canModify) {
+                        Text(comment.userName.orEmpty(),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium)
+                    }
                     Text(comment.createdOnString.orEmpty(),
-                        style = metadataStyle,
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = if (canModify) FontWeight.Bold else FontWeight.Normal,
-                        fontStyle = FontStyle.Italic)
+                        fontWeight = if (canModify) FontWeight.Medium else FontWeight.Normal)
                 }
                 if (canModify) {
                     CoffeeCompassIconAction(R.drawable.ic_baseline_edit_32,
@@ -160,9 +158,8 @@ private fun CommentRow(
                     )
                 }
             }
-            Text(comment.text.orEmpty(), modifier = Modifier.padding(top = 8.dp),
-                fontFamily = FontFamily.SansSerif, fontSize = 16.sp, lineHeight = 24.sp,
-                letterSpacing = 0.sp)
+            Text(comment.text.orEmpty(), modifier = Modifier.padding(top = CoffeeCompassSpacing.contentGap),
+                style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

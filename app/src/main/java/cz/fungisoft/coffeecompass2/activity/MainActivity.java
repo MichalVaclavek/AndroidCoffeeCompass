@@ -334,8 +334,8 @@ public class MainActivity extends ActivityWithLocationService
             int margin = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 1, getResources().getDisplayMetrics());
             cardViewLayoutParams.setMargins(margin, margin, margin, margin);
             numberOfSitesInDistanceCardView.setLayoutParams(cardViewLayoutParams);
-            numberOfSitesInDistanceCardView.setCardBackgroundColor(getColor(R.color.activityBackround));
-            numberOfSitesInDistanceCardView.setStrokeColor(getColor(R.color.white_transparent));
+            numberOfSitesInDistanceCardView.setCardBackgroundColor(getColor(R.color.modern_surface));
+            numberOfSitesInDistanceCardView.setStrokeColor(getColor(R.color.modern_outline_variant));
             numberOfSitesInDistanceCardView.setStrokeWidth(3);
             numberOfSitesInDistanceCardView.setRadius(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 8, getResources().getDisplayMetrics()));
             numberOfSitesInDistanceCardView.setElevation(0);
@@ -349,7 +349,7 @@ public class MainActivity extends ActivityWithLocationService
 
             numberOfSitesInDistanceTextView.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             numberOfSitesInDistanceTextView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            numberOfSitesInDistanceTextView.setTextColor(getColor(R.color.colorPrimary2));
+            numberOfSitesInDistanceTextView.setTextColor(getColor(R.color.modern_on_surface_variant));
             numberOfSitesInDistanceTextView.setTypeface(null, Typeface.NORMAL);
             numberOfSitesInDistanceTextView.setGravity(Gravity.CENTER);
             numberOfSitesInDistanceTextView.setText(""); // reset
@@ -428,7 +428,7 @@ public class MainActivity extends ActivityWithLocationService
         for (int j = i + 1; j < searchDistanceTextViews.length; j++) {
             searchDistanceTextViews[j].setTypeface(null, Typeface.NORMAL);
             searchDistanceTextViews[j].setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-            searchDistanceTextViews[j].setBackgroundResource(R.color.activityBackround);
+            searchDistanceTextViews[j].setBackgroundResource(R.color.modern_surface);
         }
     }
 
@@ -436,7 +436,7 @@ public class MainActivity extends ActivityWithLocationService
         for (int j = i; j >= 0; j--) {
             searchDistanceTextViews[j].setTypeface(null, Typeface.BOLD);
             searchDistanceTextViews[j].setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            searchDistanceTextViews[j].setBackgroundResource(R.color.selectedSearchDistanceBackround);
+            searchDistanceTextViews[j].setBackgroundResource(R.color.modern_primary_container);
         }
     }
 
@@ -448,7 +448,7 @@ public class MainActivity extends ActivityWithLocationService
         buttonCardView.setStrokeWidth((int) strokeWidth);
 
         final int colorTo = getResources().getColor(R.color.main_button_stroke_light);
-        final int colorBasic = getResources().getColor(R.color.colorAccent);
+        final int colorBasic = getResources().getColor(R.color.modern_primary);
 
         reverseStrokeAnimator = ObjectAnimator.ofArgb(cardView, "strokeColor", colorTo, colorBasic);
         reverseStrokeAnimator.setDuration(1000);
@@ -676,12 +676,12 @@ public class MainActivity extends ActivityWithLocationService
         for (int i = searchDistances.length - 1; i >= 0; i--) {
             if (searchDistances[i].equals(String.valueOf(selectedSearchRange))) {
                 numberOfCoffeeSitesInDistanceTextViews[i].setText((numOfCoffeeSites > 0) ? numOfCoffeeSites.toString() : "");
-                numberOfCoffeeSitesInDistanceTextViews[i].setTextColor(getColor(R.color.colorAccent));
+                numberOfCoffeeSitesInDistanceTextViews[i].setTextColor(getColor(R.color.modern_primary));
                 numberOfCoffeeSitesInDistanceTextViews[i].setTypeface(null, Typeface.BOLD);
                 numberOfCoffeeSitesInDistanceTextViews[i].setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
             } else {
 //                numberOfCoffeeSitesInDistanceTextViews[i].setText("");
-                numberOfCoffeeSitesInDistanceTextViews[i].setTextColor(getColor(R.color.colorPrimary2));
+                numberOfCoffeeSitesInDistanceTextViews[i].setTextColor(getColor(R.color.modern_on_surface_variant));
                 numberOfCoffeeSitesInDistanceTextViews[i].setTypeface(null, Typeface.NORMAL);
                 numberOfCoffeeSitesInDistanceTextViews[i].setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             }
@@ -695,7 +695,7 @@ public class MainActivity extends ActivityWithLocationService
         for (int i = searchDistances.length - 1; i >= 0; i--) {
             if (numOfAllCoffeeSitesInRanges.get(searchDistances[i]) != null
                     && numOfAllCoffeeSitesInRanges.get(searchDistances[i]) > 0) {
-                numberOfCoffeeSitesInDistanceCardViews[i].setStrokeColor(getColor(R.color.colorPrimary2));
+                numberOfCoffeeSitesInDistanceCardViews[i].setStrokeColor(getColor(R.color.modern_on_surface_variant));
                 numberOfCoffeeSitesInDistanceCardViews[i].setStrokeWidth(6);
                 numberOfCoffeeSitesInDistanceTextViews[i].setText(numOfAllCoffeeSitesInRanges.get(searchDistances[i]).toString());
             }
@@ -707,7 +707,7 @@ public class MainActivity extends ActivityWithLocationService
      */
     private void resetNumberOfSitesInDistancesViews() {
         for (int i = searchDistances.length - 1; i >= 0; i--) {
-            numberOfCoffeeSitesInDistanceCardViews[i].setStrokeColor(getColor(R.color.white_transparent));
+            numberOfCoffeeSitesInDistanceCardViews[i].setStrokeColor(getColor(R.color.modern_outline_variant));
             numberOfCoffeeSitesInDistanceCardViews[i].setStrokeWidth(3);
             numberOfCoffeeSitesInDistanceTextViews[i].setText("");
         }

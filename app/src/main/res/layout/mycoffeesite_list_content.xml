@@ -1,190 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    style="@style/Widget.MaterialComponents.CardView"
+    style="@style/CoffeeCompass.Card.ListItem"
     android:id="@+id/my_coffeesite_card_view"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="3dp"
-    app:strokeColor="@color/colorPrimary2"
-    app:strokeWidth="1dp"
-    android:clickable="true"
-    card_view:cardCornerRadius="6dp"
-    card_view:contentPadding="2dp">
+    android:clickable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
-        android:orientation="horizontal"
-        android:paddingLeft="8dp"
-        android:paddingTop="4dp"
-        android:paddingRight="5dp"
-        android:paddingBottom="2dp">
+        android:orientation="vertical"
+        android:padding="@dimen/modern_card_padding">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="9"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:weightSum="10">
-
-                <TextView
-                    android:id="@+id/cs_name_TextView"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="9"
-                    android:text="TextView"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:id="@+id/notSavedOnServerImageView"
-                    android:layout_width="14dp"
-                    android:layout_height="12dp"
-                    android:layout_marginRight="5dp"
-                    android:layout_weight="1"
-                    android:adjustViewBounds="false"
-                    android:background="@drawable/location_bad"
-                    tools:visibility="gone" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/created_on_linear_layout"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/textView23"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginRight="5dp"
-                    android:text="Vytvořeno:"
-                    android:textColor="@color/colorPrimary2" />
-
-                <TextView
-                    android:id="@+id/cs_createdOn_TextView"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="TextView" />
-            </LinearLayout>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/cs_name_TextView"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textAppearance="@style/TextAppearance.CoffeeCompass.CardTitle"
+                        tools:text="Moje kávová lokace" />
+                    <ImageView
+                        android:id="@+id/notSavedOnServerImageView"
+                        android:layout_width="14dp"
+                        android:layout_height="12dp"
+                        android:layout_marginStart="4dp"
+                        android:background="@drawable/location_bad"
+                        tools:visibility="gone" />
+                </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal">
+                <LinearLayout
+                    android:id="@+id/created_on_linear_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/textView23"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:text="@string/site_created_label"
+                        android:textAppearance="@style/TextAppearance.CoffeeCompass.Metadata" />
+                    <TextView
+                        android:id="@+id/cs_createdOn_TextView"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textAppearance="@style/TextAppearance.CoffeeCompass.Metadata" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/location_and_status_linear_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="9"
+                    android:layout_marginTop="4dp"
                     android:orientation="vertical">
-
                     <TextView
                         android:id="@+id/cs_loc_and_type_TextView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="TextView"
-                        android:textColor="@color/colorPrimary2" />
-
+                        android:textAppearance="@style/TextAppearance.CoffeeCompass.Body" />
                     <TextView
                         android:id="@+id/cs_status_TextView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="TextView"
-                        android:textSize="18sp" />
+                        android:textAppearance="@style/TextAppearance.CoffeeCompass.CardTitle" />
                 </LinearLayout>
-
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/buttons_layout"
-                android:layout_width="match_parent"
+                android:layout_width="72dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_marginStart="@dimen/content_gap"
+                android:gravity="center"
+                android:orientation="vertical">
 
-                <ImageButton
-                    android:id="@+id/button_edit_coffeesite"
-                    style="@style/CoffeeCompass.IconAction"
-                    android:layout_width="0dp"
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/CoffeeCompass.Thumbnail"
+                    android:layout_width="72dp"
+                    android:layout_height="96dp">
+                    <ImageView
+                        android:id="@+id/csListFotoImageView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop" />
+                </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    android:id="@+id/city_TextView"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:src="@drawable/ic_baseline_edit_32" />
-
-                <ImageButton
-                    android:id="@+id/button_activate_coffeesite"
-                    style="@style/CoffeeCompass.IconAction"
-                    app:tint="@null"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:src="@drawable/ic_play_circle_outline_green_36" />
-
-                <ImageButton
-                    android:id="@+id/button_cancel_coffeesite"
-                    style="@style/CoffeeCompass.IconAction.Destructive"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:src="@drawable/ic_baseline_delete_outline_36" />
-
-                <ImageButton
-                    android:id="@+id/insert_creator_comment_ImageButton"
-                    style="@style/CoffeeCompass.IconAction"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="bottom"
-                    android:layout_weight="1"
-                    android:src="@drawable/ic_baseline_comment_36" />
-
-                <ImageButton
-                    android:id="@+id/button_change_site_status"
-                    style="@style/CoffeeCompass.IconAction"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="bottom"
-                    android:layout_weight="1"
-                    android:contentDescription="@string/change_site_status"
-                    android:src="@drawable/ic_site_status_change_36" />
-
+                    android:layout_marginTop="4dp"
+                    android:textAlignment="center"
+                    android:textAppearance="@style/TextAppearance.CoffeeCompass.Metadata" />
             </LinearLayout>
-
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:id="@+id/buttons_layout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <ImageView
-                android:id="@+id/csListFotoImageView"
-                android:layout_width="72dp"
-                android:layout_height="96dp"
-                android:layout_gravity="center_horizontal"
-                android:rotation="0"
-                android:scaleType="centerInside" />
-
-            <TextView
-                android:id="@+id/city_TextView"
-                android:layout_width="match_parent"
+            <ImageButton
+                android:id="@+id/button_edit_coffeesite"
+                style="@style/CoffeeCompass.IconAction"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="5dp"
-                android:textAlignment="center" />
+                android:layout_weight="1"
+                android:contentDescription="@string/coffeesite_edit_content_description"
+                android:src="@drawable/ic_baseline_edit_32" />
+            <ImageButton
+                android:id="@+id/button_activate_coffeesite"
+                style="@style/CoffeeCompass.IconAction"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:src="@drawable/ic_play_circle_outline_green_36"
+                app:tint="@null" />
+            <ImageButton
+                android:id="@+id/button_cancel_coffeesite"
+                style="@style/CoffeeCompass.IconAction.Destructive"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/coffeesite_delete_content_description"
+                android:src="@drawable/ic_baseline_delete_outline_36" />
+            <ImageButton
+                android:id="@+id/insert_creator_comment_ImageButton"
+                style="@style/CoffeeCompass.IconAction"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:src="@drawable/ic_baseline_comment_36" />
+            <ImageButton
+                android:id="@+id/button_change_site_status"
+                style="@style/CoffeeCompass.IconAction"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:contentDescription="@string/change_site_status"
+                android:src="@drawable/ic_site_status_change_36" />
         </LinearLayout>
-
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

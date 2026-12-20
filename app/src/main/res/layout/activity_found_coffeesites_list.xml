@@ -25,7 +25,7 @@
         android:id="@+id/my_coffeesite_frameLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/activityBackround"
+        android:background="@color/modern_surface"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <include layout="@layout/coffeesite_list" />

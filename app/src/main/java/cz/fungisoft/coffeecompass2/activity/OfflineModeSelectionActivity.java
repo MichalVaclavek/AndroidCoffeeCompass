@@ -245,7 +245,7 @@ public class OfflineModeSelectionActivity extends BaseActivity implements Coffee
     public void onAllDataForOfflineModeDownloaded(DownloadDataOverview dataOverview) {
         downloadInProgress = false;
 
-        downloadingStatusTextView.setTextColor(getResources().getColor(R.color.colorPrimary));
+        downloadingStatusTextView.setTextColor(getResources().getColor(R.color.modern_secondary));
         downloadingStatusTextView.setTypeface(downloadingStatusTextView.getTypeface(), Typeface.BOLD);
         downloadingStatusTextView.setText(R.string.data_download_success);
 
@@ -275,7 +275,7 @@ public class OfflineModeSelectionActivity extends BaseActivity implements Coffee
     public void onDataForOfflineModeDownloadFailed() {
         downloadInProgress = false;
         // Info in RED and Bold with note that download can be repeated later - stay on this Activity
-        downloadingStatusTextView.setTextColor(Color.RED);
+        downloadingStatusTextView.setTextColor(getColor(R.color.modern_error));
         downloadingStatusTextView.setTypeface(downloadingStatusTextView.getTypeface(), Typeface.BOLD);
         downloadingStatusTextView.setText(R.string.data_download_failure);
         // Allow download button

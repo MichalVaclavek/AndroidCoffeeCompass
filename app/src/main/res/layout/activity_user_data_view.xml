@@ -14,7 +14,7 @@
         <ScrollView
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
-            android:background="@color/activityBackround"
+            android:background="@color/modern_surface"
             android:fitsSystemWindows="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -23,7 +23,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical">
 
                 <com.google.android.material.appbar.AppBarLayout
@@ -60,9 +60,9 @@
                     android:layout_marginBottom="14dp"
                     android:text="@string/title_activity_user_login"
                     android:textAlignment="center"
-                    android:textColor="@color/colorPrimaryDark"
-                    android:textSize="24sp"
-                    android:textStyle="italic" />
+                    android:textColor="@color/modern_on_surface"
+                    android:textSize="@dimen/toolbar_title_text_size"
+                    android:textStyle="normal" />
 
                 <ImageView
                     android:id="@+id/imageView"
@@ -72,17 +72,13 @@
                     android:layout_margin="10dp"
                     android:src="@drawable/cup_basic" />
 
-                <com.google.android.material.card.MaterialCardView
+                <com.google.android.material.card.MaterialCardView style="@style/CoffeeCompass.Card"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginLeft="10dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/activity_horizontal_margin"
                     android:layout_marginTop="20dp"
-                    android:layout_marginRight="10dp"
-                    app:cardCornerRadius="6dp"
-                    app:cardElevation="4dp"
-                    app:contentPadding="14dp"
-                    app:strokeColor="@color/colorAccent"
-                    app:strokeWidth="2dp">
+                    android:layout_marginEnd="@dimen/activity_horizontal_margin"
+                    app:contentPadding="@dimen/modern_card_padding">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -102,19 +98,19 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/user_profile_username_label"
                                 android:textAlignment="viewStart"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />
 
                             <TextView
                                 android:id="@+id/userName"
-                                android:layout_width="match_parent"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="5dp"
                                 android:clickable="false"
-                                android:lines="1"
                                 android:textAlignment="viewEnd"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -132,19 +128,19 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/user_profile_email_label"
                                 android:textAlignment="viewStart"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />
 
                             <TextView
                                 android:id="@+id/userProfileEmail"
-                                android:layout_width="match_parent"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="5dp"
                                 android:clickable="false"
-                                android:lines="1"
                                 android:textAlignment="viewEnd"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -162,19 +158,19 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/user_register_numOfCreatedSites_label"
                                 android:textAlignment="viewStart"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />
 
                             <TextView
                                 android:id="@+id/userProfileNumOfCreatedSites"
-                                android:layout_width="match_parent"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="5dp"
                                 android:clickable="false"
-                                android:lines="1"
                                 android:textAlignment="viewEnd"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
 
@@ -195,19 +191,19 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/user_profile_firstname_label"
                                 android:textAlignment="viewStart"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="14sp"
-                                android:textStyle="normal|italic" />
+                                android:textStyle="normal" />
 
                             <TextView
                                 android:id="@+id/firstName"
-                                android:layout_width="match_parent"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="5dp"
                                 android:clickable="false"
-                                android:lines="1"
                                 android:textAlignment="viewEnd"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
 
@@ -227,19 +223,19 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/user_profile_lastname_label"
                                 android:textAlignment="viewStart"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="14sp"
-                                android:textStyle="italic" />
+                                android:textStyle="normal" />
 
                             <TextView
                                 android:id="@+id/lastName"
-                                android:layout_width="match_parent"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="5dp"
                                 android:clickable="false"
-                                android:lines="1"
                                 android:textAlignment="viewEnd"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -257,19 +253,19 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/user_profile_createdon_label"
                                 android:textAlignment="viewStart"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />
 
                             <TextView
                                 android:id="@+id/userCreatedOn"
-                                android:layout_width="match_parent"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="5dp"
                                 android:clickable="false"
-                                android:lines="1"
                                 android:textAlignment="viewEnd"
-                                android:textColor="@color/colorPrimaryDark"
+                                android:textColor="@color/modern_on_surface"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -290,7 +286,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:orientation="vertical"
-                    android:padding="10dp">
+                    android:padding="@dimen/activity_horizontal_margin">
 
                     <LinearLayout
                         android:layout_width="match_parent"

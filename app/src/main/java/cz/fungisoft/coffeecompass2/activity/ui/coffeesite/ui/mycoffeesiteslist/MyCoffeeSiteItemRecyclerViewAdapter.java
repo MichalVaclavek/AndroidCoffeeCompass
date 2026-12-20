@@ -233,12 +233,12 @@ public class MyCoffeeSiteItemRecyclerViewAdapter extends RecyclerView.Adapter<Re
         enableDisableAllButtons(viewHolder, true);
 
         // Set default color for CoffeeSite Status view
-        viewHolder.statusView.setTextColor(mParentActivity.getResources().getColor(R.color.site_status_gray));
+        viewHolder.statusView.setTextColor(mParentActivity.getResources().getColor(R.color.modern_on_surface_variant));
         // Prelozeni jmen statusu CoffeeSitu a nastaveni active/inactive na obrazky tlacitek
         String status = coffeeSite.getStatusZaznamu() != null ? coffeeSite.getStatusZaznamu().toString() : "";
         switch (status) {
             case "ACTIVE":
-                viewHolder.statusView.setTextColor(mParentActivity.getResources().getColor(R.color.colorPrimary));
+                viewHolder.statusView.setTextColor(mParentActivity.getResources().getColor(R.color.modern_secondary));
                 viewHolder.statusView.setText(R.string.status_active);
                 if (!coffeeSite.isSavedOnServer()) {
                     viewHolder.activateDeactivateCoffeeSiteButton.setEnabled(false);
@@ -257,7 +257,7 @@ public class MyCoffeeSiteItemRecyclerViewAdapter extends RecyclerView.Adapter<Re
             case "" : // for new CoffeeSite created when offline, not saved on server yet
             case "CREATED":
                 viewHolder.statusView.setText(R.string.status_created);
-                viewHolder.statusView.setTextColor(mParentActivity.getResources().getColor(R.color.site_status_dark_gray));
+                viewHolder.statusView.setTextColor(mParentActivity.getResources().getColor(R.color.modern_tertiary));
 
                 viewHolder.activateDeactivateCoffeeSiteButton.setEnabled(true);
                 viewHolder.activateDeactivateCoffeeSiteButton.setImageResource(R.drawable.ic_play_circle_outline_green_36);

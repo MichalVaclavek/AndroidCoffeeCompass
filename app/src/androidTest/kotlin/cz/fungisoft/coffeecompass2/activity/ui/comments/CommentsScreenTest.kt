@@ -171,12 +171,14 @@ class CommentsScreenTest {
     }
 
     @Test
-    fun rowsFillListWidthWithoutTheOldScrollbarGutter() {
+    fun cardsHaveEqualMarginsOnBothSidesOfTheList() {
         show(state(listOf(comment("1", "Anna"))))
         val list = rule.onNodeWithTag("comments-list").fetchSemanticsNode().boundsInRoot
         val row = rule.onNodeWithTag("comment-row-1").fetchSemanticsNode().boundsInRoot
-        assertEquals(list.left, row.left, 0.5f)
-        assertEquals(list.right, row.right, 0.5f)
+        val margin = InstrumentationRegistry.getInstrumentation().targetContext.resources
+            .getDimension(R.dimen.activity_horizontal_margin)
+        assertEquals(margin, row.left - list.left, 1f)
+        assertEquals(margin, list.right - row.right, 1f)
     }
 
     @Test

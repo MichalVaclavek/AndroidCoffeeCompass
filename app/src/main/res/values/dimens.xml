@@ -10,7 +10,12 @@
     <dimen name="toolbar_title_text_size">22sp</dimen>
     <dimen name="toolbar_subtitle_text_size">14sp</dimen>
     <dimen name="section_title_text_size">18sp</dimen>
-    <dimen name="body_text_size">14sp</dimen>
+    <dimen name="body_text_size">16sp</dimen>
+    <dimen name="metadata_text_size">14sp</dimen>
+    <dimen name="card_title_text_size">16sp</dimen>
+    <dimen name="modern_card_corner">16dp</dimen>
+    <dimen name="modern_card_padding">16dp</dimen>
+    <dimen name="list_item_half_gap">4dp</dimen>
     <dimen name="button_text_size">14sp</dimen>
     <dimen name="button_corner_radius">12dp</dimen>
     <dimen name="control_min_height">48dp</dimen>
@@ -25,8 +30,6 @@
     <dimen name="modern_dialog_action_text_size">16sp</dimen>
     <dimen name="content_gap">8dp</dimen>
     <dimen name="section_gap">24dp</dimen>
-
-    <dimen name="coffeesite_detail_image_max_height">500dp</dimen>
 
     <!--Refer to App Widget Documentation for margin information
      http://developer.android.com/guide/topics/appwidgets/index.html#CreatingLayout -->

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="CoffeeCompass.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/modern_surface_lowest</item>
+        <item name="cardCornerRadius">@dimen/modern_card_corner</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardUseCompatPadding">false</item>
+        <item name="strokeColor">@color/modern_outline_variant</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="CoffeeCompass.Card.ListItem" parent="CoffeeCompass.Card">
+        <item name="android:layout_marginTop">@dimen/list_item_half_gap</item>
+        <item name="android:layout_marginBottom">@dimen/list_item_half_gap</item>
+    </style>
+
+    <style name="CoffeeCompass.Card.Searching" parent="CoffeeCompass.Card.ListItem">
+        <item name="cardBackgroundColor">@color/modern_secondary_container</item>
+        <item name="strokeColor">@color/modern_secondary_container</item>
+    </style>
+
+    <style name="CoffeeCompass.Thumbnail" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/modern_surface_container</item>
+        <item name="cardCornerRadius">@dimen/button_corner_radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardUseCompatPadding">false</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="TextAppearance.CoffeeCompass.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/body_text_size</item>
+        <item name="android:textColor">@color/modern_on_surface</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="TextAppearance.CoffeeCompass.Metadata" parent="TextAppearance.CoffeeCompass.Body">
+        <item name="android:textSize">@dimen/metadata_text_size</item>
+        <item name="android:textColor">@color/modern_on_surface_variant</item>
+    </style>
+
+    <style name="TextAppearance.CoffeeCompass.CardTitle" parent="TextAppearance.CoffeeCompass.Body">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/card_title_text_size</item>
+    </style>
+
+    <style name="TextAppearance.CoffeeCompass.SectionTitle" parent="TextAppearance.CoffeeCompass.CardTitle">
+        <item name="android:textSize">@dimen/section_title_text_size</item>
+    </style>
+</resources>

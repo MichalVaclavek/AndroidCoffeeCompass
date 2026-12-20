@@ -10,12 +10,15 @@
         android:id="@+id/tab_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:tabIndicatorColor="@color/colorAccent" />
+        android:background="@color/modern_surface"
+        app:tabIndicatorColor="@color/modern_primary"
+        app:tabSelectedTextColor="@color/modern_primary"
+        app:tabTextColor="@color/modern_on_surface_variant" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/details_pager"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
         android:background="@android:color/transparent" />
 

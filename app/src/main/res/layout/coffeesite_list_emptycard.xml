@@ -1,92 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/CoffeeCompass.Card.ListItem"
     android:id="@+id/list_empty_card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    android:clickable="false"
-    card_view:cardBackgroundColor="@color/gray_light"
-    card_view:cardCornerRadius="6dp"
-    card_view:cardElevation="4dp"
-    card_view:contentPadding="2dp">
+    android:clickable="false">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingLeft="12dp"
-        android:paddingTop="10dp"
-        android:paddingRight="12dp"
-        android:paddingBottom="10dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/modern_card_padding">
 
         <LinearLayout
-            android:id="@+id/linear_layout_current_search_distance"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_alignParentLeft="true"
-            android:layout_alignParentTop="true"
-            android:orientation="horizontal">
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/linear_layout_current_search_distance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/currentRangeLabelTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:text="@string/current_range_label"
+                    android:textAppearance="@style/TextAppearance.CoffeeCompass.Metadata" />
+                <TextView
+                    android:id="@+id/current_distance_range_empty_card_textView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.CoffeeCompass.Metadata"
+                    android:textColor="@color/modern_secondary"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/currentRangeLabelTextView"
-                android:layout_width="wrap_content"
+                android:id="@+id/noSiteTextViewLabel"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginEnd="2dp"
-                android:text="@string/current_range_label"
-                android:textColor="@color/colorPrimary2" />
-
+                android:layout_marginTop="8dp"
+                android:text="@string/no_site_in_range"
+                android:textAppearance="@style/TextAppearance.CoffeeCompass.SectionTitle"
+                android:textColor="@color/modern_primary" />
             <TextView
-                android:id="@+id/current_distance_range_empty_card_textView"
-                android:layout_width="wrap_content"
+                android:id="@+id/stillSearchingTextView"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginTop="5dp"
-                android:textColor="@color/colorPrimary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
+                android:layout_marginTop="4dp"
+                android:text="@string/still_searching"
+                android:textAppearance="@style/TextAppearance.CoffeeCompass.Body" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/noSiteTextViewLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/linear_layout_current_search_distance"
-            android:layout_alignParentStart="false"
-            android:layout_alignParentLeft="true"
-            android:layout_marginStart="5dp"
-            android:layout_marginTop="5dp"
-            android:text="@string/no_site_in_range"
-            android:textColor="#FF5722"
-            android:textSize="24sp" />
-
-        <TextView
-            android:id="@+id/stillSearchingTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/noSiteTextViewLabel"
-            android:layout_alignParentLeft="true"
-            android:layout_alignParentBottom="false"
-            android:layout_marginStart="5dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginEnd="5dp"
-            android:layout_marginBottom="5dp"
-            android:text="@string/still_searching"
-            android:textStyle="italic"
-            android:visibility="visible" />
-
-        <ImageView
-            android:id="@+id/csListFotoImageView"
+        <com.google.android.material.card.MaterialCardView
+            style="@style/CoffeeCompass.Thumbnail"
             android:layout_width="72dp"
             android:layout_height="96dp"
-            android:layout_alignEnd="@+id/noSiteTextViewLabel"
-            android:layout_alignParentEnd="true"
-            android:background="@drawable/kafe_backround_120x160"
-            android:rotation="0"
-            android:scaleType="centerInside" />
-
-    </RelativeLayout>
-
-</androidx.cardview.widget.CardView>
+            android:layout_marginStart="@dimen/content_gap">
+            <ImageView
+                android:id="@+id/csListFotoImageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/kafe_backround_120x160"
+                android:scaleType="centerCrop" />
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

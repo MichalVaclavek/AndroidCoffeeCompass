@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="4dp">
+    style="@style/CoffeeCompass.Thumbnail" android:layout_margin="@dimen/list_item_half_gap">
 
     <ImageView
         android:id="@+id/manage_image_view"
         android:layout_width="match_parent"
         android:layout_height="160dp"
-        android:background="@android:color/darker_gray"
+        android:background="@color/modern_surface_container"
         android:scaleType="centerCrop" />
 
     <!-- Delete button overlay, top-right corner -->
@@ -26,4 +26,4 @@
         android:src="@drawable/ic_baseline_delete_outline_36"
         app:tint="@color/modern_error" />
 
-</FrameLayout>
+</com.google.android.material.card.MaterialCardView>

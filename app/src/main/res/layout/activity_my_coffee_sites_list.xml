@@ -30,7 +30,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
 
-        android:background="@color/activityBackround"
+        android:background="@color/modern_surface"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <include layout="@layout/my_coffeesites_list" />
@@ -66,7 +66,7 @@
             android:layout_gravity="center"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:background="@drawable/modern_content_card_background" android:padding="@dimen/modern_card_padding">
 
             <ProgressBar
                 android:id="@+id/upload_progress_bar"
@@ -79,7 +79,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@android:color/white"
+                android:textColor="@color/modern_on_surface"
                 android:textSize="16sp" />
 
         </LinearLayout>

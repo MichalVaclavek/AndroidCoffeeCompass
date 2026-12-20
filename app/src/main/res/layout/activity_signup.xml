@@ -5,7 +5,7 @@
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/activityBackround"
+    android:background="@color/modern_surface"
     android:paddingLeft="@dimen/activity_horizontal_margin"
     android:paddingTop="@dimen/activity_vertical_margin"
     android:paddingRight="@dimen/activity_horizontal_margin"
@@ -25,7 +25,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingLeft="10dp"
             android:paddingTop="24dp"
             android:paddingRight="10dp">
 
@@ -35,9 +34,9 @@
                 android:layout_height="wrap_content"
                 android:text="@string/title_activity_user_login"
                 android:textAlignment="center"
-                android:textColor="@color/colorPrimaryDark"
-                android:textSize="24sp"
-                android:textStyle="italic" />
+                android:textColor="@color/modern_on_surface"
+                android:textSize="@dimen/toolbar_title_text_size"
+                android:textStyle="normal" />
 
             <ImageView
                 android:layout_width="wrap_content"
@@ -54,7 +53,7 @@
                 android:layout_margin="5dp"
                 android:text="@string/title_activity_signup"
                 android:textAlignment="center"
-                android:textColor="@color/colorPrimaryDark"
+                android:textColor="@color/modern_on_surface"
                 android:textSize="18sp" />
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/username_input_layout"

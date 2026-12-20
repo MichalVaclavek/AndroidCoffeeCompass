@@ -29,16 +29,16 @@
         <ScrollView
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
-            android:background="@color/activityBackround"
+            android:background="@color/modern_surface"
             android:fitsSystemWindows="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingLeft="10dp"
+                android:paddingStart="@dimen/activity_horizontal_margin"
                 android:paddingTop="15dp"
-                android:paddingRight="10dp">
+                android:paddingEnd="@dimen/activity_horizontal_margin">
 
                 <!--  Name Label -->
                 <TextView
@@ -48,7 +48,7 @@
                     android:layout_margin="10dp"
                     android:text="@string/subscription_for_news_description"
                     android:textAlignment="center"
-                    android:textColor="@color/colorPrimaryDark"
+                    android:textColor="@color/modern_on_surface"
                     android:textSize="18sp" />
 
                 <TextView
@@ -57,25 +57,21 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
                     android:text="Aktuální seznam notifikací:"
-                    android:textColor="@color/colorPrimaryDark" />
+                    android:textColor="@color/modern_on_surface" />
 
-                <com.google.android.material.card.MaterialCardView
+                <com.google.android.material.card.MaterialCardView style="@style/CoffeeCompass.Card"
                     android:id="@+id/list_of_subscribed_towns_cardView"
-                    style="@style/Widget.MaterialComponents.CardView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
-                    android:layout_marginBottom="5dp"
-                    app:cardBackgroundColor="@android:color/white"
-                    app:strokeColor="@color/colorPrimary2">
+                    android:layout_marginBottom="5dp">
 
                     <LinearLayout
                         android:id="@+id/list_of_subscribed_towns_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_margin="5dp"
                         android:orientation="horizontal"
-                        android:padding="5dp">
+                        android:padding="@dimen/modern_card_padding">
 
                         <TextView
                             android:id="@+id/subscribed_town_default_TextView"
@@ -84,7 +80,7 @@
                             android:layout_weight="1"
                             android:text="@string/no_notifications_subscribed"
                             android:textSize="18sp"
-                            android:textStyle="italic" />
+                            android:textStyle="normal" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -113,20 +109,18 @@
                         style="@style/CoffeeCompass.Button.Destructive" />
                 </RelativeLayout>
 
-                <com.google.android.material.card.MaterialCardView
+                <com.google.android.material.card.MaterialCardView style="@style/CoffeeCompass.Card"
                     android:id="@+id/edit_towns_CardView"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="20dp"
-                    app:strokeColor="@color/colorPrimary2"
-                    app:strokeWidth="1dp">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:orientation="vertical"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="5dp">
+                        android:paddingStart="@dimen/modern_card_padding"
+                        android:paddingEnd="@dimen/modern_card_padding">
 
                         <ImageView
                             android:id="@+id/close_edit_towns_view_icon"

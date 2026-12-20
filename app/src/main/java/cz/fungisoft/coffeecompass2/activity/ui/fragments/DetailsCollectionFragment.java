@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -63,24 +62,6 @@ public class DetailsCollectionFragment extends Fragment {
         coffeeSiteDetailsTabsAdapter = new CoffeeSiteDetailsTabsAdapter(this, coffeeSite);
         viewPager = view.findViewById(R.id.details_pager);
         viewPager.setAdapter(coffeeSiteDetailsTabsAdapter);
-
-        /*
-         * We need to setup height of the imageFragment to be the same as the height of the
-         * CoffeeSiteDetailFragment
-         */
-        viewPager.registerOnPageChangeCallback( new ViewPager2.OnPageChangeCallback() {
-
-            @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-                super.onPageScrolled(position,positionOffset,positionOffsetPixels);
-                if (position > 0 && positionOffset == 0.0f && positionOffsetPixels == 0) {
-                    LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) viewPager.getLayoutParams();
-                    lp.height = viewPager.getChildAt(0).getHeight();
-                    viewPager.setLayoutParams(lp);
-                }
-            }
-
-        }); // registerOnPageChangeCallback
 
         // TODO? - not working yet ??
         if (showImageFirstRequest) {

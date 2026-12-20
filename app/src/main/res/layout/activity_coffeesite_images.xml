@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/activityBackround"
+    android:background="@color/modern_surface"
     tools:context=".activity.ui.coffeesite.CoffeeSiteImagesActivity">
 
     <LinearLayout
@@ -32,7 +32,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="8dp"
-        android:textColor="@color/colorPrimaryDark"
+        android:textColor="@color/modern_on_surface"
         android:textSize="14sp" />
 
     <!-- Image grid -->
@@ -43,7 +43,7 @@
         android:layout_marginTop="8dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:padding="4dp" />
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" />
 
     <!-- Bottom bar with Add button -->
     <LinearLayout
@@ -80,7 +80,7 @@
             android:layout_gravity="center"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:background="@drawable/modern_content_card_background" android:padding="@dimen/modern_card_padding">
 
             <ProgressBar
                 android:id="@+id/manage_images_progress_bar"
@@ -93,7 +93,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@android:color/white"
+                android:textColor="@color/modern_on_surface"
                 android:textSize="16sp"
                 tools:text="Nahrávání fotky na server…" />
 

@@ -1,15 +1,19 @@
 <resources>
 
     <style name="Theme.CoffeeCompass" parent="Theme.MaterialComponents.Light.NoActionBar.Bridge">
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorPrimary">@color/modern_primary</item>
+        <item name="colorPrimaryDark">@color/modern_on_surface</item>
+        <item name="colorAccent">@color/modern_primary</item>
+        <item name="colorSecondary">@color/modern_secondary</item>
+        <item name="colorSurface">@color/modern_surface_lowest</item>
+        <item name="colorOnSurface">@color/modern_on_surface</item>
+        <item name="colorError">@color/modern_error</item>
         <item name="android:fontFamily">sans</item>
-        <item name="android:textColorPrimary">@color/colorPrimaryDark</item>
-        <item name="android:textColorSecondary">@color/colorPrimary2</item>
-        <item name="android:textColorLink">@color/colorPrimary2</item>
-        <item name="android:colorBackground">@color/activityBackround</item>
-        <item name="android:windowBackground">@color/activityBackround</item>
+        <item name="android:textColorPrimary">@color/modern_on_surface</item>
+        <item name="android:textColorSecondary">@color/modern_on_surface_variant</item>
+        <item name="android:textColorLink">@color/modern_primary</item>
+        <item name="android:colorBackground">@color/modern_surface</item>
+        <item name="android:windowBackground">@color/modern_surface</item>
         <item name="android:statusBarColor">@color/modern_surface</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:navigationBarColor">@android:color/black</item>

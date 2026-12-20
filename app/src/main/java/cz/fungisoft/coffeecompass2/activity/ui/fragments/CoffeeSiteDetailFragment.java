@@ -416,7 +416,7 @@ public class CoffeeSiteDetailFragment extends Fragment implements UsersCSRatingL
         boolean clickable = canCurrentUserModifyCoffeeSite();
         statusZarizeniTextView.setClickable(clickable);
         statusZarizeniTextView.setTextColor(getResources().getColor(
-                clickable ? R.color.colorPrimary : R.color.colorPrimaryDark));
+                clickable ? R.color.modern_primary : R.color.modern_on_surface));
 
         int paintFlags = statusZarizeniTextView.getPaintFlags();
         if (clickable) {

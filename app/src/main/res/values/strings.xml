@@ -203,6 +203,7 @@
 
     <string name="rating_dialog_label">Vaše hodnocení</string>
     <string name="rating_option_description">Hodnocení %1$d z 5</string>
+    <string name="site_created_label">Vytvořeno:</string>
     <string name="rating_lowest">břečka</string>
     <string name="rating_middle">průměr</string>
     <string name="rating_best">vynikající</string>

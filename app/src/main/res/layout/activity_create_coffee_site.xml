@@ -10,7 +10,7 @@
         android:id="@+id/coffeesite_create_main_scrollview"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="@color/activityBackround"
+        android:background="@color/modern_surface"
         app:layout_constraintBottom_toTopOf="@id/bottom_menu_layout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -18,9 +18,9 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="10dp">
+            android:padding="@dimen/activity_horizontal_margin">
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/site_name_input"
                 android:layout_width="match_parent"
@@ -210,7 +210,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="typ kávy"
-                android:textSize="12sp" />
+                android:textSize="@dimen/metadata_text_size" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -275,7 +275,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="další nabídka"
-                android:textSize="12sp" />
+                android:textSize="@dimen/metadata_text_size" />
 
             <LinearLayout
                 android:layout_width="match_parent"

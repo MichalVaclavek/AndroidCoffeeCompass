@@ -91,7 +91,7 @@
                 android:layout_weight="1"
                 android:paddingLeft="15dp"
                 android:text="@string/rating_lowest"
-                android:textColor="@color/colorPrimaryDark"
+                android:textColor="@color/modern_on_surface"
                 android:textSize="14sp"
                 android:textStyle="italic" />
 
@@ -103,7 +103,7 @@
                 android:text="@string/rating_middle"
                 android:textAlignment="center"
                 android:textSize="14sp"
-                android:textColor="@color/colorPrimary2" />
+                android:textColor="@color/modern_on_surface_variant" />
 
             <TextView
                 android:id="@+id/textView11"
@@ -113,7 +113,7 @@
                 android:paddingRight="15dp"
                 android:text="@string/rating_best"
                 android:textAlignment="viewEnd"
-                android:textColor="@color/colorPrimary"
+                android:textColor="@color/modern_secondary"
                 android:textSize="14sp"
                 android:textStyle="italic" />
         </LinearLayout>

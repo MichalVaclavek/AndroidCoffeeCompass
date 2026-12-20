@@ -71,7 +71,7 @@ public class AboutActivity extends BaseActivity {
         statisticsAndNewsCardView = findViewById(R.id.statistics_news_about_card_view);
 
         if (statisticsPrefencesHelper.getNumOfSitesLastWeekChanged()) {
-            statisticsAndNewsCardView.setCardBackgroundColor(getResources().getColor(R.color.colorPrimary));
+            statisticsAndNewsCardView.setCardBackgroundColor(getResources().getColor(R.color.modern_secondary_container));
         }
 
         statisticsLayout = findViewById(R.id.statistics_layout);
@@ -120,7 +120,7 @@ public class AboutActivity extends BaseActivity {
      */
     public void onStatisticsClick(View view) {
         statisticsCalledUponUsersClick = true;
-        statisticsAndNewsCardView.setCardBackgroundColor(getResources().getColor(R.color.white_transparent));
+        statisticsAndNewsCardView.setCardBackgroundColor(getResources().getColor(R.color.modern_surface_lowest));
         startReadStatistics();
     }
 
@@ -153,15 +153,15 @@ public class AboutActivity extends BaseActivity {
         TextView sites7ViewLabel = findViewById(R.id.last7DaysLabelTextView);
         if (Integer.parseInt(stats.numOfSitesLastWeek) > 0) {
 //            sites7ViewLabel.setTypeface(null, Typeface.BOLD);
-            sites7ViewLabel.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.colorPrimary2));
+            sites7ViewLabel.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.modern_primary));
         }
         if (Integer.parseInt(stats.numOfSitesLastWeek) == 0) {
             sites7ViewLabel.setTypeface(null, Typeface.NORMAL);
-            sites7ViewLabel.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.colorPrimaryDark));
+            sites7ViewLabel.setTextColor(ContextCompat.getColor(getApplicationContext(), R.color.modern_on_surface));
         }
 
         if (statisticsPrefencesHelper.getNumOfSitesLastWeekChanged()) {
-            statisticsAndNewsCardView.setCardBackgroundColor(getResources().getColor(R.color.colorPrimary));
+            statisticsAndNewsCardView.setCardBackgroundColor(getResources().getColor(R.color.modern_secondary_container));
         }
 
         // Where the statistics shown upon user's click on Statistics CardView ?
@@ -173,7 +173,7 @@ public class AboutActivity extends BaseActivity {
                 startActivity(intent);
                 // user now checked the new CoffeeSites of the week, so background of the Statistics CardView can
                 // changed back to it's original color
-                statisticsAndNewsCardView.setCardBackgroundColor(getResources().getColor(R.color.white_transparent));
+                statisticsAndNewsCardView.setCardBackgroundColor(getResources().getColor(R.color.modern_surface_lowest));
                 statisticsPrefencesHelper.putNumOfSitesLastWeekChanged(false);
             } else {
                 Snackbar mySnackbar = Snackbar.make(statisticsLayout, R.string.toast_no_internet_no_offline_data, Snackbar.LENGTH_LONG);
