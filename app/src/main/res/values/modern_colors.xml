@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Approved palette. Shared source for XML and Compose. -->
+    <color name="modern_primary">#A94700</color>
+    <color name="modern_on_primary">#FFFFFF</color>
+    <color name="modern_primary_container">#F6CBAF</color>
+    <color name="modern_on_primary_container">#351000</color>
+    <color name="modern_secondary">#52653B</color>
+    <color name="modern_on_secondary">#FFFFFF</color>
+    <color name="modern_secondary_container">#D7E8BC</color>
+    <color name="modern_on_secondary_container">#122106</color>
+    <color name="modern_tertiary">#7B5544</color>
+    <color name="modern_on_tertiary">#FFFFFF</color>
+    <color name="modern_tertiary_container">#FFDBCA</color>
+    <color name="modern_on_tertiary_container">#2F1408</color>
+    <color name="modern_surface">#FFF8F3</color>
+    <color name="modern_surface_lowest">#FFFFFF</color>
+    <color name="modern_surface_low">#FFF1E7</color>
+    <color name="modern_surface_container">#F6E5D8</color>
+    <color name="modern_surface_high">#EFDDCF</color>
+    <color name="modern_surface_highest">#E8D5C7</color>
+    <color name="modern_surface_dim">#E5D7CE</color>
+    <color name="modern_on_surface">#2C1A10</color>
+    <color name="modern_on_surface_variant">#6B5346</color>
+    <color name="modern_outline">#8C7466</color>
+    <color name="modern_outline_variant">#DCC7BA</color>
+    <color name="modern_error">#BA1A1A</color>
+    <color name="modern_on_error">#FFFFFF</color>
+    <color name="modern_error_container">#FFDAD6</color>
+    <color name="modern_on_error_container">#410002</color>
+    <color name="modern_inverse_surface">#422E23</color>
+    <color name="modern_inverse_on_surface">#FFEDE2</color>
+    <color name="modern_inverse_primary">#FFB786</color>
+    <color name="modern_disabled_container">#E6DDD8</color>
+    <color name="modern_disabled_content">#9F938C</color>
+</resources>

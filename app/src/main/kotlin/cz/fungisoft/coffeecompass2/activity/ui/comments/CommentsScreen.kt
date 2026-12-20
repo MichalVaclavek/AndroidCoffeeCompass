@@ -13,17 +13,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
@@ -41,6 +37,8 @@ import androidx.compose.ui.unit.TextUnit
 
 import cz.fungisoft.coffeecompass2.R
 import cz.fungisoft.coffeecompass2.activity.ui.compose.CoffeeCompassTopAppBar
+import cz.fungisoft.coffeecompass2.activity.ui.compose.CoffeeCompassFab
+import cz.fungisoft.coffeecompass2.activity.ui.compose.CoffeeCompassIconAction
 import cz.fungisoft.coffeecompass2.entity.Comment
 
 /** Rendering only: permissions, loading and mutations come from the existing ViewModel. */
@@ -81,23 +79,10 @@ internal fun CommentsScreen(
                     }
                 }
                 if (!state.isOffline) {
-                    // Same circular orange action as the XML FAB, including disabled interaction.
-                    Surface(
-                        onClick = onAdd,
-                        enabled = !state.isBusy,
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primary,
-                        shadowElevation = 6.dp,
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp).size(56.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Image(
-                                painterResource(R.drawable.baseline_add_white_18dp),
-                                contentDescription = stringResource(R.string.new_comment),
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
+                    CoffeeCompassFab(R.drawable.ic_action_add_24,
+                        description = stringResource(R.string.new_comment),
+                        onClick = onAdd, enabled = !state.isBusy,
+                        modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp))
                 }
                 if (state.isBusy) {
                     CircularProgressIndicator(
@@ -151,20 +136,10 @@ private fun CommentRow(
                         fontStyle = FontStyle.Italic)
                 }
                 if (canModify) {
-                    val actionColors = IconButtonDefaults.iconButtonColors(
-                        containerColor = Color.Transparent,
-                        disabledContainerColor = Color.Transparent
-                    )
-                    IconButton(onClick = onEdit, enabled = enabled, colors = actionColors,
-                        modifier = Modifier.size(48.dp)) {
-                        Image(painterResource(R.drawable.ic_baseline_edit_32),
-                            stringResource(R.string.edit_comment_description), Modifier.size(30.dp))
-                    }
-                    IconButton(onClick = onDelete, enabled = enabled, colors = actionColors,
-                        modifier = Modifier.size(48.dp)) {
-                        Image(painterResource(R.drawable.ic_baseline_delete_outline_36),
-                            stringResource(R.string.delete_comment), Modifier.size(30.dp))
-                    }
+                    CoffeeCompassIconAction(R.drawable.ic_baseline_edit_32,
+                        stringResource(R.string.edit_comment_description), onEdit, enabled)
+                    CoffeeCompassIconAction(R.drawable.ic_baseline_delete_outline_36,
+                        stringResource(R.string.delete_comment), onDelete, enabled, destructive = true)
                 }
             }
             val rating = comment.starsFromUser.coerceIn(0, 5)

@@ -10,12 +10,14 @@
 
     <item
         android:id="@+id/action_go_to_create_coffeesite"
-        android:icon="@android:drawable/ic_menu_add"
+        android:icon="@drawable/ic_action_add_24"
+        app:iconTint="@color/modern_on_surface"
         android:title="@string/action_add_coffeesite"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_upload_coffeesites"
         android:icon="@android:drawable/ic_menu_upload"
+        app:iconTint="@color/modern_on_surface"
         android:title="@string/action_upload_coffeesites"
         android:visible="false"
         app:showAsAction="ifRoom" />

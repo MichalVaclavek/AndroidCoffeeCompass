@@ -10,7 +10,8 @@
         <item name="android:textColorLink">@color/colorPrimary2</item>
         <item name="android:colorBackground">@color/activityBackround</item>
         <item name="android:windowBackground">@color/activityBackround</item>
-        <item name="android:statusBarColor">@color/colorPrimaryDark</item>
+        <item name="android:statusBarColor">@color/modern_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:navigationBarColor">@android:color/black</item>
     </style>
 
@@ -28,31 +29,19 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Light">
+        <item name="colorControlNormal">@color/modern_on_surface</item>
+        <item name="android:textColorPrimary">@color/modern_on_surface</item>
+        <item name="android:textColorSecondary">@color/modern_on_surface_variant</item>
+    </style>
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
-    <style name="AppTheme.RoundedCornerKafeButton" parent="Widget.AppCompat.Button.Colored">
-        <item name="android:background">@drawable/button_kafe_background_selector</item>
-    </style>
 
-    <style name="AppTheme.RoundedCornerEspressoButton" parent="Widget.AppCompat.Button.Colored">
-        <item name="android:background">@drawable/button_espresso_background_selector</item>
-    </style>
 
-    <style name="NoActionBar" parent="Theme.CoffeeCompass">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
 
-    <style name="AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-    <style name="PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
-    <style name="SelectedChipCustomStyle" parent="Widget.MaterialComponents.Chip.Choice">
-        <item name="android:backgroundTint">@color/background_color_chip_state_list</item>
-        <item name="android:textColor">@color/text_color_chip_state_list</item>
-    </style>
 
     <!-- <style name="MyCoffeeSiteInputHintAppearance" parent="ThemeOverlay.AppCompat.Light"> -->
     <style name="SiteInput.HintAppearance" parent="ThemeOverlay.AppCompat.Light">
@@ -79,36 +68,67 @@
 
     <style name="Toolbar.TitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textSize">@dimen/toolbar_title_text_size</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textColor">@color/modern_on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
     </style>
 
     <style name="Toolbar.SubTitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Subtitle">
         <item name="android:textSize">@dimen/toolbar_subtitle_text_size</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/activityBackround</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/modern_on_surface_variant</item>
     </style>
 
     <style name="CoffeeCompass.Toolbar" parent="Widget.AppCompat.Toolbar">
-        <item name="android:background">@color/colorPrimary2</item>
+        <item name="android:background">@color/modern_surface</item>
         <item name="android:theme">@style/AppTheme.AppBarOverlay</item>
-        <item name="android:minHeight">?attr/actionBarSize</item>
+        <item name="android:minHeight">@dimen/modern_toolbar_height</item>
         <item name="titleTextAppearance">@style/Toolbar.TitleText</item>
         <item name="subtitleTextAppearance">@style/Toolbar.SubTitleText</item>
-        <item name="titleTextColor">@android:color/white</item>
-        <item name="subtitleTextColor">@color/activityBackround</item>
+        <item name="titleTextColor">@color/modern_on_surface</item>
+        <item name="subtitleTextColor">@color/modern_on_surface_variant</item>
         <item name="popupTheme">@style/AppTheme.PopupOverlay</item>
     </style>
 
-    <!-- Keep the existing orange, rounded appearance with Material's state feedback. -->
-    <style name="CoffeeCompass.Button.Primary" parent="Widget.MaterialComponents.Button">
-        <item name="backgroundTint">@color/button_primary_background</item>
-        <item name="android:textColor">@color/button_primary_text</item>
-        <item name="iconTint">@color/button_primary_text</item>
-        <item name="cornerRadius">@dimen/button_corner_radius</item>
+    <!-- A local Material 3 theme for the action family during the gradual migration. -->
+    <style name="Theme.CoffeeCompass.ModernActions" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/modern_primary</item>
+        <item name="colorOnPrimary">@color/modern_on_primary</item>
+        <item name="colorPrimaryContainer">@color/modern_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/modern_on_primary_container</item>
+        <item name="colorSurface">@color/modern_surface</item>
+        <item name="colorOnSurface">@color/modern_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/modern_on_surface_variant</item>
+        <item name="colorOutline">@color/modern_outline</item>
+        <item name="colorOutlineVariant">@color/modern_outline_variant</item>
+        <item name="colorError">@color/modern_error</item>
+    </style>
+
+    <style name="ShapeAppearance.CoffeeCompass.Action" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearance.CoffeeCompass.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/modern_fab_corner</item>
+    </style>
+
+    <style name="CoffeeCompass.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:theme">@style/Theme.CoffeeCompass.ModernActions</item>
+        <item name="backgroundTint">@color/modern_primary_background</item>
+        <item name="android:textColor">@color/modern_primary_text</item>
+        <item name="iconTint">@color/modern_primary_text</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.CoffeeCompass.Action</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:singleLine">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
         <item name="android:minHeight">@dimen/control_min_height</item>
         <item name="android:minWidth">@dimen/button_min_width</item>
-        <item name="android:paddingLeft">@dimen/button_content_padding</item>
-        <item name="android:paddingRight">@dimen/button_content_padding</item>
+        <item name="android:paddingLeft">@dimen/modern_button_horizontal_padding</item>
+        <item name="android:paddingRight">@dimen/modern_button_horizontal_padding</item>
         <item name="android:paddingTop">@dimen/button_content_padding</item>
         <item name="android:paddingBottom">@dimen/button_content_padding</item>
         <item name="android:textSize">@dimen/button_text_size</item>
@@ -122,18 +142,40 @@
         <item name="android:paddingLeft">4dp</item>
         <item name="android:paddingRight">4dp</item>
         <item name="android:singleLine">false</item>
-        <item name="android:maxLines">2</item>
+    </style>
+
+    <style name="CoffeeCompass.Button.CompactSecondary" parent="CoffeeCompass.Button.Secondary">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
     </style>
 
     <style name="CoffeeCompass.Button.Secondary" parent="CoffeeCompass.Button.Primary">
-        <item name="backgroundTint">@color/gray_light</item>
-        <item name="android:textColor">@color/colorPrimaryDark</item>
-        <item name="iconTint">@color/colorPrimaryDark</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:textColor">@color/modern_secondary_text</item>
+        <item name="iconTint">@color/modern_secondary_text</item>
+        <item name="strokeColor">@color/modern_button_stroke</item>
+        <item name="strokeWidth">1dp</item>
     </style>
 
     <style name="CoffeeCompass.Button.Destructive" parent="CoffeeCompass.Button.Secondary">
-        <item name="android:textColor">@color/colorAccent</item>
-        <item name="iconTint">@color/colorAccent</item>
+        <item name="android:textColor">@color/modern_destructive_text</item>
+        <item name="iconTint">@color/modern_destructive_text</item>
+        <item name="strokeColor">@color/modern_destructive_stroke</item>
+    </style>
+
+
+    <style name="CoffeeCompass.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="android:theme">@style/Theme.CoffeeCompass.ModernActions</item>
+        <item name="backgroundTint">@color/modern_primary_container</item>
+        <item name="tint">@color/modern_on_primary_container</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.CoffeeCompass.Fab</item>
+        <item name="elevation">0dp</item>
+        <item name="hoveredFocusedTranslationZ">0dp</item>
+        <item name="pressedTranslationZ">0dp</item>
+        <item name="fabSize">normal</item>
+        <item name="maxImageSize">24dp</item>
     </style>
 
     <style name="CoffeeCompass.Input" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
@@ -143,9 +185,22 @@
     <style name="CoffeeCompass.IconAction" parent="">
         <item name="android:minWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
-        <item name="android:padding">6dp</item>
+        <item name="android:padding">12dp</item>
         <item name="android:scaleType">centerInside</item>
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:focusable">true</item>
+        <item name="tint">@color/modern_secondary_text</item>
+    </style>
+
+    <style name="CoffeeCompass.IconAction.Destructive" parent="CoffeeCompass.IconAction">
+        <item name="tint">@color/modern_destructive_text</item>
+    </style>
+
+    <style name="CoffeeCompass.TextAction" parent="">
+        <item name="android:textColor">@color/modern_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
         <item name="android:focusable">true</item>
     </style>
 

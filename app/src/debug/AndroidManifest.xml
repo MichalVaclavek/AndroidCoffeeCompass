@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug-only review catalogue; no launcher icon or production navigation entry. -->
+        <activity android:name=".activity.ui.designproposal.DesignProposalActivity"
+            android:exported="true" android:label="@string/proposal_title"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"
+            android:theme="@style/Theme.CoffeeCompass.Proposal" />
+    </application>
+</manifest>

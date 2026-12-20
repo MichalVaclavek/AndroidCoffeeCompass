@@ -12,3 +12,9 @@
 /build
 /captures
 .externalNativeBuild
+
+# Local tooling, linked worktrees and exported release artifacts
+/.claude/
+/opencode.json
+/node_modules/
+/app/release/

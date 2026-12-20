@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <solid android:color="#66000000" />
-</shape>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/modern_outline_variant">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/modern_surface" />
+        </shape>
+    </item>
+</ripple>

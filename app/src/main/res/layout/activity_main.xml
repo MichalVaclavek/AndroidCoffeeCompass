@@ -14,10 +14,10 @@
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/main_toolbar"
             android:layout_width="match_parent"
-            android:elevation="4dp"
+            android:elevation="0dp"
             android:visibility="visible"
             style="@style/CoffeeCompass.Toolbar"
-            android:layout_height="?attr/actionBarSize" />
+            android:layout_height="wrap_content" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -131,26 +131,35 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_margin="5dp"
-                                android:foreground="?attr/selectableItemBackground"
                                 app:cardBackgroundColor="@color/main_button_backround"
-                                app:cardCornerRadius="8dp"
+                                app:cardCornerRadius="@dimen/modern_fab_corner"
                                 app:cardElevation="6dp"
                                 app:contentPadding="10dp"
                                 app:strokeColor="@color/colorAccent"
                                 app:strokeWidth="1dp">
 
-                                <Button
+                                <androidx.appcompat.widget.AppCompatButton
                                     android:id="@+id/searchKafeButton"
-                                    style="@style/AppTheme.RoundedCornerKafeButton"
+                                    style="@style/Widget.AppCompat.Button"
                                     android:layout_width="149dp"
                                     android:layout_height="149dp"
-                                    android:background="@drawable/button_espresso_unfocused"
+                                    android:background="@drawable/main_search_button_background"
+                                    android:clipToOutline="true"
                                     android:enabled="false"
-                                    android:fontFamily="sans-serif"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:gravity="center"
                                     android:onClick="onSearchCoffeeClick"
+                                    android:padding="12dp"
+                                    android:shadowColor="@color/colorPrimaryDark"
+                                    android:shadowDx="0"
+                                    android:shadowDy="1"
+                                    android:shadowRadius="3"
+                                    android:stateListAnimator="@null"
                                     android:text="@string/main_act_search_button_kava_label"
-                                    android:textColor="@color/card_backround"
-                                    android:textSize="22sp" />
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/modern_on_primary"
+                                    android:textSize="18sp"
+                                    app:backgroundTint="@null" />
 
                             </com.google.android.material.card.MaterialCardView>
 
@@ -234,6 +243,7 @@
 
                         <com.google.android.material.floatingactionbutton.FloatingActionButton
                             android:id="@+id/add_site_floatingActionButton"
+                            style="@style/CoffeeCompass.Fab"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
@@ -241,9 +251,8 @@
                             android:layout_marginEnd="16dp"
                             android:layout_marginBottom="16dp"
                             android:contentDescription="@string/new_coffee_site"
-                            android:src="@drawable/baseline_add_white_18dp"
-                            android:visibility="visible"
-        app:backgroundTint="@color/colorAccent" />
+                            android:src="@drawable/ic_action_add_24"
+                            android:visibility="visible" />
                     </FrameLayout>
 
                 </RelativeLayout>

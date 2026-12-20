@@ -1,18 +1,19 @@
 package cz.fungisoft.coffeecompass2.activity.ui.compose
 
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
@@ -29,9 +30,8 @@ internal fun CoffeeCompassPrimaryButton(
     enabled: Boolean = true
 ) {
     val context = LocalContext.current
-    LocalConfiguration.current
-    val background = AppCompatResources.getColorStateList(context, R.color.button_primary_background)
-    val foreground = AppCompatResources.getColorStateList(context, R.color.button_primary_text)
+    val background = AppCompatResources.getColorStateList(context, R.color.modern_primary_background)
+    val foreground = AppCompatResources.getColorStateList(context, R.color.modern_primary_text)
     val enabledState = intArrayOf(android.R.attr.state_enabled)
     CoffeeCompassButton(text, onClick, modifier, enabled, ButtonDefaults.buttonColors(
         containerColor = Color(background.getColorForState(enabledState, background.defaultColor)),
@@ -41,7 +41,7 @@ internal fun CoffeeCompassPrimaryButton(
     ))
 }
 
-/** Matches CoffeeCompass.Button.Secondary, including its existing disabled palette. */
+/** Matches the XML outlined secondary action and its state colors. */
 @Composable
 internal fun CoffeeCompassSecondaryButton(
     text: String,
@@ -49,12 +49,23 @@ internal fun CoffeeCompassSecondaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
-    CoffeeCompassButton(text, onClick, modifier, enabled, ButtonDefaults.buttonColors(
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-        disabledContentColor = MaterialTheme.colorScheme.onSecondaryContainer
-    ))
+    val context = LocalContext.current
+    val foreground = AppCompatResources.getColorStateList(context, R.color.modern_secondary_text)
+    val stroke = AppCompatResources.getColorStateList(context, R.color.modern_button_stroke)
+    val enabledState = intArrayOf(android.R.attr.state_enabled)
+    OutlinedButton(
+        onClick = onClick, enabled = enabled,
+        modifier = modifier.defaultMinSize(minWidth = dimensionResource(R.dimen.button_min_width),
+            minHeight = CoffeeCompassSpacing.controlMinHeight),
+        shape = CircleShape,
+        contentPadding = actionPadding(),
+        border = BorderStroke(1.dp, Color(stroke.getColorForState(
+            if (enabled) enabledState else intArrayOf(), stroke.defaultColor))),
+        colors = ButtonDefaults.outlinedButtonColors(
+            contentColor = Color(foreground.getColorForState(enabledState, foreground.defaultColor)),
+            disabledContentColor = Color(foreground.getColorForState(intArrayOf(), foreground.defaultColor))
+        )
+    ) { ActionLabel(text) }
 }
 
 @Composable
@@ -72,15 +83,22 @@ private fun CoffeeCompassButton(
             minWidth = dimensionResource(R.dimen.button_min_width),
             minHeight = CoffeeCompassSpacing.controlMinHeight
         ),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.button_corner_radius)),
-        contentPadding = PaddingValues(dimensionResource(R.dimen.button_content_padding)),
-        elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp, pressedElevation = 8.dp),
+        shape = CircleShape,
+        contentPadding = actionPadding(),
+        elevation = null,
         colors = colors
     ) {
-        Text(
-            text = text.uppercase(LocalConfiguration.current.locales[0]),
-            style = MaterialTheme.typography.labelLarge,
-            textAlign = TextAlign.Center
-        )
+        ActionLabel(text)
     }
+}
+
+@Composable
+private fun actionPadding() = PaddingValues(
+    horizontal = dimensionResource(R.dimen.modern_button_horizontal_padding),
+    vertical = dimensionResource(R.dimen.button_content_padding)
+)
+
+@Composable
+private fun ActionLabel(text: String) {
+    Text(text = text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
 }

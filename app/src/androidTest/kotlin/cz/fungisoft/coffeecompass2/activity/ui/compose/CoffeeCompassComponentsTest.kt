@@ -92,7 +92,7 @@ class CoffeeCompassComponentsTest {
         }
         for (label in listOf(primary, secondary)) {
             val results = mutableListOf<TextLayoutResult>()
-            composeRule.onNodeWithText(label.uppercase(context.resources.configuration.locales[0]),
+            composeRule.onNodeWithText(label,
                 useUnmergedTree = true).assertIsDisplayed()
                 .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
             composeRule.runOnIdle {

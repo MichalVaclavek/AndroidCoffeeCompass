@@ -1,7 +1,0 @@
-<resources>
-    <!--
-    The Google Maps API key is loaded from local.properties via manifestPlaceholders.
-    Add MAPS_API_KEY=your_key_here to local.properties (which is gitignored).
-    -->
-    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">YOUR_API_KEY_HERE</string>
-</resources>

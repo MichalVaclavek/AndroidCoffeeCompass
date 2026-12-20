@@ -58,7 +58,6 @@ class WidgetConfigurationScreenTest {
             .performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
         composeRule.onNodeWithText(
             context.getString(R.string.action_close)
-                .uppercase(context.resources.configuration.locales[0])
         ).performScrollTo().assertIsDisplayed().performClick()
         composeRule.runOnIdle { assertTrue(closed) }
     }

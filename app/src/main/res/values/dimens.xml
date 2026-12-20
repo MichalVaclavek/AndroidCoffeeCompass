@@ -1,19 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="fab_margin">16dp</dimen>
-    <dimen name="app_bar_height">200dp</dimen>
-    <dimen name="item_width">200dp</dimen>
-    <dimen name="text_margin">16dp</dimen>
-    <dimen name="toolbar_with_subtitle_height">72dp</dimen>
 
-    <dimen name="subscribed_towns">18sp</dimen>
 
     <!-- Default screen margins, per the Android Design guidelines. -->
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="activity_vertical_margin">16dp</dimen>
 
     <!-- Shared by the existing XML styles and Compose components. -->
-    <dimen name="toolbar_title_text_size">20sp</dimen>
+    <dimen name="toolbar_title_text_size">22sp</dimen>
     <dimen name="toolbar_subtitle_text_size">14sp</dimen>
     <dimen name="section_title_text_size">18sp</dimen>
     <dimen name="body_text_size">14sp</dimen>
@@ -22,6 +16,9 @@
     <dimen name="control_min_height">48dp</dimen>
     <dimen name="button_min_width">88dp</dimen>
     <dimen name="button_content_padding">12dp</dimen>
+    <dimen name="modern_toolbar_height">64dp</dimen>
+    <dimen name="modern_button_horizontal_padding">24dp</dimen>
+    <dimen name="modern_fab_corner">16dp</dimen>
     <dimen name="content_gap">8dp</dimen>
     <dimen name="section_gap">24dp</dimen>
 

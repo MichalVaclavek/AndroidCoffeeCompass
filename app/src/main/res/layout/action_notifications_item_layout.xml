@@ -2,8 +2,12 @@
 <FrameLayout
     style="?attr/actionButtonStyle"
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
+    android:minWidth="48dp"
+    android:minHeight="48dp"
+    android:contentDescription="@string/novinky"
     android:clipToPadding="false"
     android:focusable="true">
 
@@ -11,7 +15,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:src="@drawable/ic_new_coffee_bell_full_white_notification"/>
+        android:src="@drawable/ic_new_coffee_bell_full_white_notification"
+        app:tint="@color/modern_on_surface"/>
 
     <TextView
         android:id="@+id/notification_bell_badge"

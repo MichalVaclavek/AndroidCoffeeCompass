@@ -12,13 +12,15 @@
     <item
         android:id="@+id/action_my_coffeesites"
         android:icon="@drawable/ic_coffee_cup_main"
+        app:iconTint="@color/modern_primary"
         android:title="@string/moje_lokace"
         app:showAsAction="ifRoom">
     </item>
 
     <item
         android:id="@+id/action_search_main"
-        android:icon="@android:drawable/ic_menu_search"
+        android:icon="@drawable/abc_ic_search_api_material"
+        app:iconTint="@color/modern_on_surface"
         android:title="Search"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="always|collapseActionView" />

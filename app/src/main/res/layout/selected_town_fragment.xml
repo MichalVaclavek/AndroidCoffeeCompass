@@ -13,26 +13,25 @@
     <LinearLayout
         android:id="@+id/town_horizontal_view_fragment"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginBottom="5dp"
         android:orientation="horizontal"
-        android:weightSum="20">
+        android:gravity="center_vertical">
 
         <TextView
             android:id="@+id/town_textView"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="19"
+            android:layout_weight="1"
             android:text="TextView"
             android:textSize="14sp"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/town_close_icon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="start"
-            android:layout_weight="1"
+            style="@style/CoffeeCompass.IconAction"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             app:srcCompat="@drawable/quantum_ic_clear_grey600_24" />
     </LinearLayout>
 

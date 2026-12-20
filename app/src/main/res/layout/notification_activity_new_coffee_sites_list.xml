@@ -12,14 +12,14 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/colorPrimary2"
-        android:theme="@style/AppTheme.AppBarOverlay">
+        android:background="@color/modern_surface"
+        android:theme="@style/AppTheme.AppBarOverlay" android:elevation="0dp" android:stateListAnimator="@null">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/notification_new_sitesList_Toolbar"
             style="@style/CoffeeCompass.Toolbar"
             android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
+            android:layout_height="wrap_content"
             app:title="@string/notification_new_sites_list_appbar" />
 
     </com.google.android.material.appbar.AppBarLayout>

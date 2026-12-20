@@ -117,7 +117,6 @@ class WidgetConfigurationActivityTest {
         storeDistance(500)
         launchSettings()
         val label = context.getString(R.string.action_close)
-            .uppercase(context.resources.configuration.locales[0])
         composeRule.onNodeWithText(label).performScrollTo().performClick()
         assertEquals(Activity.RESULT_OK, scenario!!.result.resultCode)
         assertEquals(500, WidgetSettingsPreferenceHelper(context).searchDistance)

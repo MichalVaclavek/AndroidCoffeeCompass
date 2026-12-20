@@ -9,15 +9,18 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 
@@ -32,42 +35,36 @@ internal fun CoffeeCompassTopAppBar(
     modifier: Modifier = Modifier,
     subtitle: String? = null
 ) {
-    val context = LocalContext.current
     val density = LocalDensity.current
-    val singleLineHeight = remember(context, density) {
-        val attributes = context.obtainStyledAttributes(intArrayOf(androidx.appcompat.R.attr.actionBarSize))
-        try {
-            with(density) { attributes.getDimension(0, 56 * density.density).toDp() }
-        } finally {
-            attributes.recycle()
-        }
-    }
+    val minimumHeight = dimensionResource(R.dimen.modern_toolbar_height)
+    val textHeight = with(density) { (if (subtitle == null) 28.sp else 48.sp).toDp() }
+    val foreground = colorResource(R.color.modern_on_surface)
     TopAppBar(
         modifier = modifier,
         title = {
-            Column(Modifier.padding(start = CoffeeCompassSpacing.horizontal)) {
+            Column(Modifier.padding(vertical = 8.dp)) {
                 Text(title, style = MaterialTheme.typography.titleLarge,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (subtitle != null) {
                     Text(subtitle, style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.background,
+                        color = colorResource(R.color.modern_on_surface_variant),
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         },
         navigationIcon = {
-            IconButton(onClick = onNavigateUp) {
+            IconButton(onClick = onNavigateUp, colors = IconButtonDefaults.iconButtonColors(
+                containerColor = Color.Transparent, contentColor = foreground)) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack,
                     stringResource(androidx.appcompat.R.string.abc_action_bar_up_description))
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.tertiary,
-            titleContentColor = MaterialTheme.colorScheme.onTertiary,
-            navigationIconContentColor = MaterialTheme.colorScheme.onTertiary
+            containerColor = colorResource(R.color.modern_surface),
+            titleContentColor = foreground,
+            navigationIconContentColor = foreground
         ),
-        expandedHeight = if (subtitle == null) singleLineHeight
-            else dimensionResource(R.dimen.toolbar_with_subtitle_height),
+        expandedHeight = maxOf(minimumHeight, textHeight + 16.dp),
         windowInsets = WindowInsets(0, 0, 0, 0)
     )
 }

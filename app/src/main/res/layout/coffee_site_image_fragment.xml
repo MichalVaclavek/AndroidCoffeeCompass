@@ -47,6 +47,10 @@
             <!-- Left arrow -->
             <TextView
                 android:id="@+id/image_pager_arrow_left"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:gravity="center"
+                android:focusable="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|center_vertical"
@@ -57,13 +61,17 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="\u276E"
-                android:textColor="@android:color/white"
+                android:textColor="@color/modern_on_surface"
                 android:textSize="20sp"
                 android:visibility="gone" />
 
             <!-- Right arrow -->
             <TextView
                 android:id="@+id/image_pager_arrow_right"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:gravity="center"
+                android:focusable="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end|center_vertical"
@@ -74,7 +82,7 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="\u276F"
-                android:textColor="@android:color/white"
+                android:textColor="@color/modern_on_surface"
                 android:textSize="20sp"
                 android:visibility="gone" />
 

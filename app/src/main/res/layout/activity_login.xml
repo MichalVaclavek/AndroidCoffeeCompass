@@ -123,15 +123,14 @@
 
                 <TextView
                     android:id="@+id/link_signup"
+                    style="@style/CoffeeCompass.TextAction"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="24dp"
                     android:clickable="true"
                     android:gravity="center"
                     android:text="@string/action_no_account_signup"
-                    android:textColor="@color/colorPrimary2"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textSize="16sp" />
             </LinearLayout>
 
         </LinearLayout>

@@ -7,12 +7,14 @@
     <item
         android:id="@+id/action_location_selected_ok"
         android:icon="@drawable/ic_done_green_36dp"
+        app:iconTint="@color/modern_primary"
         android:orderInCategory="100"
         android:title="OK"
         app:showAsAction="always" />
     <item
         android:id="@+id/action_location_selection_cancel"
         android:icon="@android:drawable/ic_menu_close_clear_cancel"
+        app:iconTint="@color/modern_on_surface"
         android:title="Zrušit"
         app:showAsAction="always"></item>
 

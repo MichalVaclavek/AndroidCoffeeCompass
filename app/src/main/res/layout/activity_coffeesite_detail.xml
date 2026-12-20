@@ -18,18 +18,18 @@
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/coffee_site_detail_app_bar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/toolbar_with_subtitle_height"
-            android:background="@color/colorPrimary2"
+            android:layout_height="wrap_content"
+            android:background="@color/modern_surface"
             android:fitsSystemWindows="false"
             android:textAlignment="center"
-            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+            android:theme="@style/AppTheme.AppBarOverlay" android:elevation="0dp" android:stateListAnimator="@null">
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/detail_toolbar"
                 android:layout_width="match_parent"
                 android:textAlignment="center"
                 app:layout_collapseMode="pin"
                 style="@style/CoffeeCompass.Toolbar"
-                android:layout_height="@dimen/toolbar_with_subtitle_height" />
+                android:layout_height="wrap_content" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
@@ -95,9 +95,9 @@
                 android:layout_margin="4dp"
                 android:enabled="true"
                 android:onClick="onCommentsButtonClick"
-                android:text="komentáře"
+                android:text="@string/comments_title"
                 android:visibility="visible"
-                style="@style/CoffeeCompass.Button.Compact" />
+                style="@style/CoffeeCompass.Button.CompactSecondary" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/mapButton"
                 android:layout_width="0dp"
@@ -105,9 +105,9 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="4dp"
                 android:onClick="onMapButtonClick"
-                android:text="Mapa"
+                android:text="@string/action_map"
                 android:visibility="visible"
-                style="@style/CoffeeCompass.Button.Compact" />
+                style="@style/CoffeeCompass.Button.CompactSecondary" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/navigationButton"
                 android:layout_width="0dp"
@@ -116,7 +116,7 @@
                 android:layout_margin="4dp"
                 android:enabled="true"
                 android:onClick="onNavigationButtonClick"
-                android:text="navigovat"
+                android:text="@string/action_navigate_to_site"
                 android:visibility="visible"
                 style="@style/CoffeeCompass.Button.Compact" />
 

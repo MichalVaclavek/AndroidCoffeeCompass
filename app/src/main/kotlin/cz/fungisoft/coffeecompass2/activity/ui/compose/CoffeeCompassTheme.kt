@@ -44,7 +44,7 @@ internal fun CoffeeCompassTheme(content: @Composable () -> Unit) {
                 fontFamily = FontFamily.SansSerif
             ),
             titleSmall = TextStyle(
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Normal,
                 fontSize = textSizeResource(R.dimen.toolbar_subtitle_text_size),
                 lineHeight = 20.sp,
                 letterSpacing = 0.sp,
@@ -65,10 +65,10 @@ internal fun CoffeeCompassTheme(content: @Composable () -> Unit) {
                 fontFamily = FontFamily.SansSerif
             ),
             labelLarge = TextStyle(
-                fontWeight = FontWeight.Normal,
+                fontWeight = FontWeight.Medium,
                 fontSize = textSizeResource(R.dimen.button_text_size),
                 lineHeight = 20.sp,
-                letterSpacing = 1.25.sp,
+                letterSpacing = 0.sp,
                 fontFamily = FontFamily.SansSerif
             )
         ),

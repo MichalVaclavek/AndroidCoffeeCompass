@@ -1,20 +1,11 @@
 <resources>
     <string name="app_name">Káva s sebou</string>
 
-    <string name="title_coffeesite_detail">CoffeeSite Detail</string>
-    <string name="main_button_search_espresso">"ESPRESSO"</string>
-    <string name="main_button_search_kafe">"KÁVA"</string>
-    <string name="main_button_search_nextline_start">"("</string>
-    <string name="main_button_search_nextline_end">" m)"</string>
 
     <string name="num_all_sites_label">Počet všech lokací: </string>
     <string name="num_all_sites7_label">Nové lokace za posledních 7 dnů: </string>
-    <string name="num_all_users_label">Počet všech uživatelů: </string>
     <string name="coffee_sites_today">Nové lokace dnes: </string>
-    <string name="no_espresso_found">Bohužel, žádné espresso poblíž.</string>
-    <string name="no_site_found">Bohužel, žádná káva poblíž.</string>
 
-    <string name="action_settings">Nastavení</string>
     <string name="action_about">O aplikaci</string>
     <string name="about_toolbar_title">O aplikaci</string>
     <string name="title_activity_maps">Map</string>
@@ -33,13 +24,7 @@
 <!--    <string name="about_sentence_widget">Součástí aplikace je i \'Nástroj na domovskou obrazovku\' (Widget), který zobrazuje nejbližší kávovou lokaci.</string>-->
     <string name="about_sentence_widget"></string>
     <string name="about_permissions_needed">Aplikace ke své činnosti potřebuje přístup k poloze vašeho zařízení (aby našla nejbližší lokace), přístup k foťáku (aby bylo možné udělat foto lokace) a přístup k internetu, aby bylo možné komunikovat se serverem  <b>coffeecompass.cz</b>, kde jsou uložena data o lokacích.</string>
-    <string name="about_coffeecompass_link">"<a href="https://www.coffeecompass.cz">coffeecompass.cz</a>"</string>
 
-    <string name="local_service_started">Location Service started</string>
-    <string name="local_service_stopped">Location service stoped.</string>
-    <string name="local_service_label">Location service</string>
-    <string name="local_service_connected">Connected to location service.</string>
-    <string name="local_service_disconnected">Disconnected from location service.</string>
 
     <string name="no_site_in_range">Žádná káva poblíž &#128533;</string>
     <string name="no_site_in_town">Káva ve městě %1$s neevidována.</string>
@@ -48,19 +33,15 @@
 
     <!-- Android Auto (projected) -->
     <string name="car_found_sites_title">Káva poblíž</string>
-    <string name="car_loading">Načítám…</string>
     <string name="car_no_sites">Žádná káva v okruhu 5 km</string>
     <string name="car_action_navigate">Navigovat</string>
-    <string name="car_action_comments">Komentáře</string>
     <string name="car_error_generic">Chyba načítání</string>
     <string name="car_label_rating">Hodnocení</string>
     <string name="car_label_opening_hours">Otevírací doba</string>
 
     <string name="title_activity_user_login">Káva s sebou</string>
     <string name="title_activity_login">Přihlášení</string>
-    <string name="prompt_email">Email</string>
     <string name="prompt_password">heslo</string>
-    <string name="action_sign_in">Přihlásit nebo registrovat</string>
     <string name="action_sign_in_short">Přihlásit</string>
     <string name="no_account">Nemáte účet?</string>
     <string name="action_no_account_signup">Vytvořit</string>
@@ -76,18 +57,13 @@
     <string name="logout_failure">Odhlášení selhalo.</string>
     <string name="delete_user_failure">Smazání uživatelského účtu selhalo.</string>
 
-    <string name="title_activity_user_signup">Káva s sebou</string>
     <string name="title_activity_signup">Registrace</string>
     <string name="prompt_signup_username">Uživatelské jméno</string>
     <string name="prompt_signup_email">Email (nepovinné)</string>
     <string name="prompt_signup_password">heslo</string>
-    <string name="action_signup">Přihlásit nebo registrovat</string>
     <string name="action_signup_short">Registrovat</string>
     <string name="signup_already_registered">Už máte účet?</string>
     <string name="action_already_signup_login">Přihlásit</string>
-    <string name="signup_invalid_username">Neplatné uživatelské jméno nebo heslo</string>
-    <string name="signup_invalid_password">Heslo musí mít alespoň 4 znaky</string>
-    <string name="action_signup_favorite">Registrovat</string>
     <string name="user_profile_label">Profil uživatele</string>
     <string name="user_profile_logout">Odhlásit</string>
     <string name="user_profile_username_label">Uživatelské jméno:</string>
@@ -102,17 +78,9 @@
     <string name="toast_new_login_needed">Je nutné nové přihlášení.</string>
     <string name="toast_no_internet_map_not_available">Mapa je k dispozici pouze online</string>
     <string name="toast_no_internet_no_offline_data">Internet ani offline data nejsou k dispozici.</string>
-    <string name="rest_public_user_url">https://coffeecompass.cz/rest/public/user/</string>
-    <string name="rest_secured_user_url">https://coffeecompass.cz/rest/secured/user/</string>
     <string name="cancel">Zrušit</string>
-    <string name="yes">Ano</string>
     <string name="delete_user_acount_quiestion">Smazat uživatelský účet?</string>
 
-    <string name="rating1">1</string>
-    <string name="rating2">2</string>
-    <string name="rating3">3</string>
-    <string name="rating4">4</string>
-    <string name="rating5">5</string>
     <string name="save">Ulož</string>
     <string name="new_comment">Nové hodnocení a komentář</string>
     <string name="comment_dialog_title">Hodnocení a komentář</string>
@@ -122,14 +90,12 @@
     <string name="comments_only_for_registered_user">Komentovat a hodnotit může jen přihlášený uživatel.</string>
     <string name="new_site_only_for_registered_user">Novou lokaci může vytvořit pouze přihlášený uživatel.</string>
     <string name="new_coffee_site">Nová coffee lokace</string>
-    <string name="title_activity_main2">Main2Activity</string>
     <string name="site_type">typ zdroje</string>
     <string name="location_type">typ lokality</string>
     <string name="price_range">cenový rozsah</string>
     <string name="espresso_coffee_type_chip">espresso</string>
     <string name="instant_coffee_type_chip">instantní</string>
     <string name="turek_coffee_type_chip">turek</string>
-    <string name="filtered_coffee_type_chip">překapávaná</string>
     <string name="zrnkova_coffee_type_chip">zrnková</string>
     <string name="tee_next_offer_chip">čaj</string>
     <string name="cokolada_next_offer_chip">čokoláda</string>
@@ -153,7 +119,6 @@
     <string name="my_coffeesites_load_failure">Seznam lokací se nepodařilo stáhnout.</string>
     <string name="coffeesite_activated_successfuly">Lokace úspěšně aktivována.</string>
     <string name="coffeesite_deactivated_successfuly">Lokace úspěšně deaktivována.</string>
-    <string name="coffeesite_created_and_activated_successfuly">Lokace vytvořena a aktivována.</string>
     <string name="coffeesite_edit_content_description">Upravit lokaci</string>
     <string name="coffeesite_delete_content_description">Smazat lokaci</string>
     <string name="cancel_coffeesite_dialog_question">Smazat tuto lokaci?</string>
@@ -179,7 +144,6 @@
     <string name="delete_image_dialog_question">Opravdu chcete smazat fotku pro tuto lokaci?</string>
     <string name="delete_image_dialog_confirm">SMAZAT</string>
     <string name="delete_image_dialog_cancel">Zrušit</string>
-    <string name="image_delete_ok">Fotka smazána.</string>
     <string name="image_delete_success">Fotka úspěšně smazána.</string>
     <string name="status_active">AKTIVNÍ</string>
     <string name="status_inactive">NEAKTIVNÍ</string>
@@ -211,7 +175,6 @@
     <string name="title_activity_select_location_map">Vybrat polohu</string>
     <string name="move_map_marker">Přidrž a přesuň na místo kávové lokace</string>
     <string name="initial_searching">VYHLEDÁVÁM …</string>
-    <string name="title_found_sites">Nalezené lokace</string>
     <string name="searching_will_start_after_move_message">Čekám na změnu polohy …</string>
     <string name="permissions_location_title">Přístup k poloze</string>
     <string name="permissions_location_request">Pro správné fungování aplikace je nutný přístup k poloze zařízení.</string>
@@ -221,9 +184,6 @@
     <string name="action_offline">Offline …</string>
     <string name="offline_seetings_description">Stažení dat o lokacích vám umožní vyhledávat kávové lokace i bez připojení k internetu.</string>
     <string name="offline_seetings_main_label"> OFFLINE režim</string>
-    <string name="offline_seetings_includes_photos"> včetně obrázků?</string>
-    <string name="offline_seetings_download_button"> Stáhnout</string>
-    <string name="map_available_online_only">Mapa je k dispozici pouze online.</string>
     <string name="data_download_success">Data stažena úspěšně.</string>
     <string name="data_download_failure">Chyba při stahování dat. Zkontrolujte připojení k internetu nebo zkuste později …</string>
     <string name="last_offline_data_download_status">Naposledy staženo: %1$s</string>
@@ -232,27 +192,14 @@
     <string name="offline_data_downloaded_comments">Komentáře: %1$s</string>
     <string name="offline_data_downloaded_images">Obrázky: %1$s</string>
 
-    <string name="appwidget_text">Káva s sebou</string>
-    <string name="add_widget">Add widget</string>
 
-    <string name="empty_view_text">Žádná lokace …</string>
-    <string name="toast_format_string">%1$s!</string>
-    <string name="item_format_string">%1$d\u00B0 on %2$s</string>
-    <string name="header_format_string">%1$d\u00B0 in %2$s</string>
 
     <string name="detail_rating_label">Hodnocení (%1$d):</string>
 
-    <string name="refresh">Refresh</string>
-    <string name="city_name">Káva s sebou</string>
-    <string name="widget_confirm_toast">Káva s sebou - obnoveno.</string>
     <string name="title_activity_widget_configuration">WidgetConfigurationActivity</string>
 
-    <string name="widget_notification_title">Hledání nejbližší kávy s sebou</string>
-    <string name="widget_notification_message">zjišťování polohy …</string>
-    <string name="widget_ticker_text">ticker_coffee_compass</string>
     <string name="widget_no_coffee">Žádná káva poblíž</string>
     <string name="widget_toast_searching_coffee">Hledám nejbližší kávu …</string>
-    <string name="widget_toast_searching_phone_location">Hledání polohy zařízení …</string>
 
     <string name="rating_dialog_label">Vaše hodnocení</string>
     <string name="rating_lowest">břečka</string>
@@ -270,17 +217,15 @@
     <string name="firebase_token_msg">"Firebase token: "</string>
 
     <string name="prompt_subscribe_town_name">Jméno města</string>
-    <string name="title_susbscription_for_news">Novinky</string>
     <string name="subscription_for_news_description">Zde si můžete objednat odběr novinek, tj. upozornění na nově zaevidované \'kávové lokace\'. Lze objednat upozornění na všechny nové lokace nebo jen na lokace ve vybraných městech. Lze zadat až 5 různých měst.</string>
-    <string name="action_subscribe_news">ODEBÍRAT</string>
+    <string name="action_subscribe_news">Odebírat</string>
+    <string name="action_navigate_to_site">Navigovat</string>
     <string name="invalid_townname">Chybné jméno města</string>
-    <string name="user_profile_notif_subscription">ODBĚR NOVINEK</string>
     <string name="all_towns">všechna města</string>
     <string name="all_towns_subtopic">all_towns</string>
     <string name="town_name_already_used">Již vybráno</string>
     <string name="news_subscribe_label">Novinky</string>
     <string name="subscription_call_succeeded">Notifikace objednány úspěšně</string>
-    <string name="action_unsubscribe_news">Zrušit odběr</string>
     <string name="cancel_subscription_call_succeeded">Zrušení odběru novinek úspěšné</string>
     <string name="subscription_call_failed">Objednání novinek selhalo, prosím zkuste později.</string>
     <string name="cancel_subscription_call_failed">Zrušení odběru selhalo, zkuste prosím později.</string>
@@ -289,7 +234,6 @@
     <string name="no_notifications_subscribed">Žádné notifikace.</string>
     <string name="cancel_subscriptions_dialog_question">Zrušit všechna upozornění?</string>
     <string name="cancel_subscriptions_confirm">Zrušit</string>
-    <string name="main_statistics_news_label">Přehled</string>
     <string name="coffeesite_saved_to_db">Lokace uložena do databáze telefonu.</string>
     <string name="data_for_offline_coffee_site_create_not_available">Data pro vytvoření lokace nejsou k dispozici. Pro úvodní synchronizaci je potřebný přístup k internetu.</string>
     <string name="action_upload_coffeesites">ulož na server</string>
@@ -309,7 +253,6 @@
 
     <string name="search_by_city_hint">hledat ve městě</string>
     <string name="found_coffeesite_activity_title">Nejbližší</string>
-    <string name="coffeesite_not_found_in_town">Káva s sebou neevidována.</string>
 
     <string name="all_data_to_download_size">(%1$s MB)</string>
     <string name="data_without_images_to_download_size">(%1$s MB)</string>
@@ -317,13 +260,9 @@
     <string name="moje_lokace">Moje lokace</string>
     <string name="novinky">Novinky</string>
 
-    <string name="searching_label_main_activity">VYHLEDAT</string>
 
-    <string name="main_act_search_button_kava_label">KÁVA</string>
-    <string name="main_act_search_button_kava_label_placeholder">KÁVA (%1$d)</string>
+    <string name="main_act_search_button_kava_label">Vyhledat kávu</string>
 
-    <string name="main_act_search_button_vyhledat_label_placeholder">VYHLEDAT<small><br>(%1$s)</br></small></string>
-    <string name="main_act_search_button_vyhledat_label">VYHLEDAT</string>
 
     <!-- CoffeeSiteImagesActivity - image management -->
     <string name="manage_images_title">Správa fotek</string>

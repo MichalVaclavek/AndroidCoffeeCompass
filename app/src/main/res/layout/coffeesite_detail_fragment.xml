@@ -37,7 +37,7 @@
 
             <ImageView
                 android:id="@+id/delete_coffeesite_detail_imageView"
-                style="@style/CoffeeCompass.IconAction"
+            style="@style/CoffeeCompass.IconAction.Destructive"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"

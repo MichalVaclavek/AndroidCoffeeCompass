@@ -569,9 +569,9 @@
             android:id="@+id/bottom_navigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/colorPrimary2"
-            app:itemIconTint="@color/card_backround"
-            app:itemTextColor="@color/text_color_create_site_menu"
+            android:background="@color/modern_surface"
+            app:itemIconTint="@color/modern_secondary_text"
+            app:itemTextColor="@color/modern_secondary_text"
             app:menu="@menu/menu_create_site">
 
         </com.google.android.material.bottomnavigation.BottomNavigationView>

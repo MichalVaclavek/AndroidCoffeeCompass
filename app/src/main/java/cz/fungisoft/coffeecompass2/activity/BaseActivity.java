@@ -28,9 +28,11 @@ public abstract class BaseActivity extends AppCompatActivity {
     private void applySystemBarsLayout() {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
 
-        final @ColorInt int systemBarColor = ContextCompat.getColor(this, R.color.colorPrimaryDark);
+        final @ColorInt int systemBarColor = ContextCompat.getColor(this, R.color.modern_surface);
         getWindow().setStatusBarColor(systemBarColor);
-        getWindow().setNavigationBarColor(systemBarColor);
+        // Dark navigation icons are supported from API 26.
+        getWindow().setNavigationBarColor(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? systemBarColor : ContextCompat.getColor(this, R.color.modern_on_surface));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             getWindow().setNavigationBarContrastEnforced(false);
         }

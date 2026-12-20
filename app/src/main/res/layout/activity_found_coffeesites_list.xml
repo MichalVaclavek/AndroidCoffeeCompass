@@ -11,13 +11,13 @@
         android:id="@+id/coffee_site_detail_app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/colorPrimary2"
-        android:theme="@style/AppTheme.AppBarOverlay">
+        android:background="@color/modern_surface"
+        android:theme="@style/AppTheme.AppBarOverlay" android:elevation="0dp" android:stateListAnimator="@null">
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/sitesListToolbar"
             android:layout_width="match_parent"
             style="@style/CoffeeCompass.Toolbar"
-            android:layout_height="?attr/actionBarSize" />
+            android:layout_height="wrap_content" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

@@ -115,32 +115,33 @@
 
                 <ImageButton
                     android:id="@+id/button_edit_coffeesite"
-                    style="?android:attr/borderlessButtonStyle"
-                    android:layout_width="wrap_content"
+                    style="@style/CoffeeCompass.IconAction"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:src="@drawable/ic_baseline_edit_32" />
 
                 <ImageButton
                     android:id="@+id/button_activate_coffeesite"
-                    style="?android:attr/borderlessButtonStyle"
-                    android:layout_width="wrap_content"
+                    style="@style/CoffeeCompass.IconAction"
+                    app:tint="@null"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:src="@drawable/ic_play_circle_outline_green_36" />
 
                 <ImageButton
                     android:id="@+id/button_cancel_coffeesite"
-                    style="?android:attr/borderlessButtonStyle"
-                    android:layout_width="wrap_content"
+                    style="@style/CoffeeCompass.IconAction.Destructive"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:src="@drawable/ic_baseline_delete_outline_36" />
 
                 <ImageButton
                     android:id="@+id/insert_creator_comment_ImageButton"
-                    style="@style/Widget.AppCompat.Button.Borderless"
-                    android:layout_width="wrap_content"
+                    style="@style/CoffeeCompass.IconAction"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom"
                     android:layout_weight="1"
@@ -148,8 +149,8 @@
 
                 <ImageButton
                     android:id="@+id/button_change_site_status"
-                    style="@style/Widget.AppCompat.Button.Borderless"
-                    android:layout_width="wrap_content"
+                    style="@style/CoffeeCompass.IconAction"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom"
                     android:layout_weight="1"
