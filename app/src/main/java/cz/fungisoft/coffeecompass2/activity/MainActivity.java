@@ -43,6 +43,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
+import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.Observer;
 
 import com.google.android.gms.maps.model.LatLng;
@@ -64,6 +65,7 @@ import cz.fungisoft.coffeecompass2.R;
 import cz.fungisoft.coffeecompass2.activity.data.DataForOfflineModePreferenceHelper;
 import cz.fungisoft.coffeecompass2.activity.data.NotificationSubscriptionPreferencesHelper;
 import cz.fungisoft.coffeecompass2.activity.data.SearchDistancePreferenceHelper;
+import cz.fungisoft.coffeecompass2.activity.data.StatisticsPrefencesHelper;
 import cz.fungisoft.coffeecompass2.activity.data.UserPreferencesHelper;
 import cz.fungisoft.coffeecompass2.activity.interfaces.coffeesite.CoffeeSiteEntitiesServiceOperationsListener;
 import cz.fungisoft.coffeecompass2.activity.interfaces.coffeesite.CoffeeSiteLoadServiceOperationsListener;
@@ -77,6 +79,8 @@ import cz.fungisoft.coffeecompass2.activity.ui.login.UserDataViewActivity;
 import cz.fungisoft.coffeecompass2.activity.ui.notification.NewsSubscriptionActivity;
 import cz.fungisoft.coffeecompass2.activity.ui.notification.StaticCoffeeSitesListActivity;
 import cz.fungisoft.coffeecompass2.activity.ui.notification.TownNamesArrayAdapter;
+import cz.fungisoft.coffeecompass2.asynctask.ReadStatsAsyncTask;
+import cz.fungisoft.coffeecompass2.entity.Statistics;
 import cz.fungisoft.coffeecompass2.services.CoffeeSiteEntitiesService;
 import cz.fungisoft.coffeecompass2.services.CoffeeSiteEntitiesServiceConnector;
 import cz.fungisoft.coffeecompass2.services.CoffeeSiteLoadOperationsService;
@@ -119,6 +123,7 @@ public class MainActivity extends ActivityWithLocationService
         CoffeeSitesInRangeServiceConnectionListener {
 
     private static final int LOCATION_REQUEST_CODE = 101;
+    private static final int DAYS_BACK_FOR_LOAD_STATISTICS = 7;
     private static final String TAG = "MainActivity";
 
     private static final long MAX_STARI_DAT = 1000 * 60 * 15; // pokud jsou posledni zname udaje o poloze starsi jako 1 minuta, zjistit nove (po spusteni app.)
@@ -167,6 +172,12 @@ public class MainActivity extends ActivityWithLocationService
     private UserPreferencesHelper userPreferencesHelper;
 
     private ProgressBar mainActivityProgressBar;
+
+    private StatisticsPrefencesHelper statisticsPreferencesHelper;
+    private MaterialCardView statisticsCard;
+    private ProgressBar statisticsProgressBar;
+    private boolean statisticsRequestInProgress;
+    private boolean openLatestSitesAfterStatisticsLoad;
 
     /**
      * Needed to decide if the menu icon for starting MyCoffeeSitesListActivity
@@ -236,6 +247,7 @@ public class MainActivity extends ActivityWithLocationService
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_main);
+        setupStatisticsCard();
 
         /*
          * If there are Extras, the Main activity was opened from notification tray
@@ -294,6 +306,11 @@ public class MainActivity extends ActivityWithLocationService
         searchKafeButton = (Button) findViewById(R.id.searchKafeButton);
 
         VerticalSeekBar searchDistanceSeekBar = (VerticalSeekBar) findViewById(R.id.searchDistanceSeekBar);
+        // Keep the distance slider responsive even when the main content needs to scroll.
+        searchDistanceSeekBar.setOnPressListener(FunctionalUtils.fromConsumer(progress ->
+                searchDistanceSeekBar.getParent().requestDisallowInterceptTouchEvent(true)));
+        searchDistanceSeekBar.setOnReleaseListener(FunctionalUtils.fromConsumer(progress ->
+                searchDistanceSeekBar.getParent().requestDisallowInterceptTouchEvent(false)));
 
         searchDistances = getResources().getStringArray(R.array.vzdalenosti);
         searchRanges = convertToIntList(searchDistances);
@@ -953,6 +970,117 @@ public class MainActivity extends ActivityWithLocationService
         this.startActivity(i);
     }
 
+    private void setupStatisticsCard() {
+        statisticsPreferencesHelper = new StatisticsPrefencesHelper(this);
+        statisticsCard = findViewById(R.id.statistics_news_card_view);
+        statisticsProgressBar = findViewById(R.id.statistics_progress_bar);
+        statisticsCard.setOnClickListener(this::onStatisticsClick);
+        if (statisticsPreferencesHelper.hasSavedStatistics()) {
+            try {
+                Statistics stats = statisticsPreferencesHelper.getSavedStatistics();
+                displayStatistics(stats, Integer.parseInt(stats.numOfSitesLastWeek));
+            } catch (NumberFormatException e) {
+                Log.e(TAG, "Invalid saved statistics", e);
+            }
+        }
+    }
+
+    /** Refresh the statistics on resume and when internet connectivity returns. */
+    public void startReadStatistics() {
+        if (isFinishing() || isDestroyed() || statisticsRequestInProgress) {
+            return;
+        }
+        if (!Utils.isOnline(getApplicationContext())) {
+            if (openLatestSitesAfterStatisticsLoad) {
+                onReadStatisticsFailed();
+            }
+            return;
+        }
+        statisticsRequestInProgress = true;
+        new ReadStatsAsyncTask(this).execute();
+    }
+
+    private void onStatisticsClick(View view) {
+        if (!Utils.isOnline(getApplicationContext())) {
+            Snackbar.make(view, R.string.toast_no_internet, Snackbar.LENGTH_LONG).show();
+            return;
+        }
+        openLatestSitesAfterStatisticsLoad = true;
+        statisticsProgressBar.setVisibility(VISIBLE);
+        startReadStatistics();
+    }
+
+    /** Display the returned counts, store them for offline use and open the new-site list on request. */
+    public void showAndSaveStatistics(Statistics stats) {
+        statisticsRequestInProgress = false;
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+
+        final int lastWeekCount;
+        try {
+            lastWeekCount = Integer.parseInt(stats.numOfSitesLastWeek);
+        } catch (NumberFormatException e) {
+            Log.e(TAG, "Invalid statistics received", e);
+            onReadStatisticsFailed();
+            return;
+        }
+        int previousCount = 0;
+        try {
+            previousCount = Integer.parseInt(statisticsPreferencesHelper.getNumOfSitesLastWeek());
+        } catch (NumberFormatException e) {
+            Log.e(TAG, "Invalid saved last-week statistics", e);
+        }
+        if (lastWeekCount > previousCount) {
+            statisticsPreferencesHelper.putNumOfSitesLastWeekChanged(true);
+        } else if (lastWeekCount == 0) {
+            statisticsPreferencesHelper.putNumOfSitesLastWeekChanged(false);
+        }
+        statisticsPreferencesHelper.saveStatistics(stats);
+        displayStatistics(stats, lastWeekCount);
+
+        boolean openLatestSites = openLatestSitesAfterStatisticsLoad;
+        openLatestSitesAfterStatisticsLoad = false;
+        statisticsProgressBar.setVisibility(GONE);
+        if (openLatestSites && lastWeekCount > 0
+                && getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) {
+            if (Utils.isOnline(getApplicationContext())) {
+                statisticsPreferencesHelper.putNumOfSitesLastWeekChanged(false);
+                statisticsCard.setCardBackgroundColor(getColor(R.color.modern_surface_lowest));
+                Intent intent = new Intent(this, StaticCoffeeSitesListActivity.class);
+                intent.putExtra("daysBack", DAYS_BACK_FOR_LOAD_STATISTICS);
+                startActivity(intent);
+            } else {
+                Snackbar.make(statisticsCard, R.string.toast_no_internet, Snackbar.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    private void displayStatistics(Statistics stats, int lastWeekCount) {
+        ((TextView) findViewById(R.id.all_sites_TextView)).setText(stats.numOfSites);
+        ((TextView) findViewById(R.id.TodaySitesTextView)).setText(stats.numOfSitesToday);
+        ((TextView) findViewById(R.id.AllSites7TextView)).setText(stats.numOfSitesLastWeek);
+        TextView lastWeekLabel = findViewById(R.id.last7DaysLabelTextView);
+        lastWeekLabel.setTextColor(getColor(lastWeekCount > 0
+                ? R.color.modern_primary : R.color.modern_on_surface));
+        statisticsCard.setCardBackgroundColor(getColor(statisticsPreferencesHelper.getNumOfSitesLastWeekChanged()
+                ? R.color.modern_secondary_container : R.color.modern_surface_lowest));
+    }
+
+    /** Keep the previous counts visible if the refresh fails. */
+    public void onReadStatisticsFailed() {
+        statisticsRequestInProgress = false;
+        final boolean clicked = openLatestSitesAfterStatisticsLoad;
+        openLatestSitesAfterStatisticsLoad = false;
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        statisticsProgressBar.setVisibility(GONE);
+        if (clicked && getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) {
+            Snackbar.make(statisticsCard, R.string.statistics_load_failed, Snackbar.LENGTH_LONG).show();
+        }
+    }
+
 //    private void setAccuracyTextColor(int barva) {
 //        accuracy.setTextColor(barva);
 //    }
@@ -1046,6 +1174,8 @@ public class MainActivity extends ActivityWithLocationService
     protected void onResume() {
         super.onResume();
 
+        startReadStatistics();
+
         // Read number of CoffeeSites created by current user to show/hide menu icon to open list of MyCoffeeSitesActivity
         startNumberOfCoffeeSitesFromUserCall();
 
@@ -1083,6 +1213,8 @@ public class MainActivity extends ActivityWithLocationService
     @Override
     protected void onPause() {
         super.onPause();
+        openLatestSitesAfterStatisticsLoad = false;
+        statisticsProgressBar.setVisibility(GONE);
         searchKafeButton.setEnabled(false);
         // Kontrola opravneni
         if (ActivityCompat.checkSelfPermission(this,

@@ -107,6 +107,10 @@ public class StatisticsPrefencesHelper {
         return statistics;
     }
 
+    public boolean hasSavedStatistics() {
+        return app_prefs.contains(NUM_OF_SITES_ACTIVE);
+    }
+
     /**
      * To deleteUser/remove saved user data, if user loged-out
      */

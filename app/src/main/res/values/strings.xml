@@ -5,6 +5,8 @@
     <string name="num_all_sites_label">Počet všech lokací: </string>
     <string name="num_all_sites7_label">Nové lokace za posledních 7 dnů: </string>
     <string name="coffee_sites_today">Nové lokace dnes: </string>
+    <string name="statistics_unavailable">—</string>
+    <string name="statistics_load_failed">Statistiky se nepodařilo načíst.</string>
 
     <string name="action_about">O aplikaci</string>
     <string name="about_toolbar_title">O aplikaci</string>
@@ -13,8 +15,8 @@
     <string name="currentPosition">Vaše poloha</string>
 
     <string name="about_author">Vytvořil: Michal Václavek</string>
-    <string name="about_version">v. 2.6.0</string>
-    <string name="about_datum">06.08. 2026</string>
+    <string name="about_version">v. 3.0.0</string>
+    <string name="about_datum">29.12. 2026</string>
 
     <string name="about_sentence1">Tato aplikace umožňuje vyhledat <b>"kávové lokace"</b>, které zadali zaregistrovaní uživatelé a to podle aktuální polohy zařízení.</string>
     <string name="about_sentence2">Kávové lokace jsou místa, která jsou veřejně přístupná a kde lze zakoupit kávu s sebou. Jde tedy např. o standardní <b>automaty na kávu, pekárny, bistra, občerstvení, trafiky, benzinky</b>, atp.</string>

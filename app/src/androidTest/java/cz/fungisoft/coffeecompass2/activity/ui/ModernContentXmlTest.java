@@ -2,10 +2,12 @@ package cz.fungisoft.coffeecompass2.activity.ui;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -72,6 +74,57 @@ public class ModernContentXmlTest {
                     .inflate(R.layout.coffeesite_list_emptycard_initial_search, null);
             assertEquals(context.getColor(R.color.modern_secondary_container),
                     searching.getCardBackgroundColor().getDefaultColor());
+        });
+    }
+
+    @Test
+    public void statisticsCardIsOnMainScreenAboveSearchControls() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context context = themedContext(true);
+            LayoutInflater inflater = LayoutInflater.from(context);
+            View main = inflater.inflate(R.layout.activity_main, null);
+            View about = inflater.inflate(R.layout.activity_about, null);
+            ScrollView scroll = main.findViewById(R.id.main_content_scroll);
+            MaterialCardView statistics = main.findViewById(R.id.statistics_news_card_view);
+            View search = main.findViewById(R.id.searchKafeButton);
+            View addSite = main.findViewById(R.id.add_site_floatingActionButton);
+
+            assertNotNull(statistics);
+            assertNull(about.findViewById(R.id.statistics_news_card_view));
+            assertTrue(statistics.isClickable());
+
+            int width = Math.round(320 * context.getResources().getDisplayMetrics().density);
+            int height = Math.round(480 * context.getResources().getDisplayMetrics().density);
+            main.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY));
+            main.layout(0, 0, width, height);
+
+            Rect statisticsBounds = new Rect();
+            statistics.getDrawingRect(statisticsBounds);
+            scroll.offsetDescendantRectToMyCoords(statistics, statisticsBounds);
+            Rect searchBounds = new Rect();
+            search.getDrawingRect(searchBounds);
+            scroll.offsetDescendantRectToMyCoords(search, searchBounds);
+            assertTrue(statisticsBounds.bottom <= searchBounds.top);
+            assertTrue(statistics.getHeight() > 0);
+            assertTrue(search.getHeight() > 0);
+
+            scroll.scrollTo(0, scroll.getChildAt(0).getHeight());
+            Rect addSiteBounds = new Rect();
+            addSite.getDrawingRect(addSiteBounds);
+            scroll.offsetDescendantRectToMyCoords(addSite, addSiteBounds);
+            assertTrue(addSite.getHeight() > 0);
+            assertTrue(addSiteBounds.bottom <= scroll.getScrollY() + scroll.getHeight());
+
+            int tallerHeight = Math.round(900 * context.getResources().getDisplayMetrics().density);
+            main.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(tallerHeight, View.MeasureSpec.EXACTLY));
+            main.layout(0, 0, width, tallerHeight);
+            View searchControls = main.findViewById(R.id.main_search_controls);
+            int gapAbove = statistics.getTop();
+            int gapBelow = searchControls.getTop() - statistics.getBottom();
+            assertTrue(gapAbove > 0);
+            assertEquals(gapAbove, gapBelow, 2);
         });
     }
 

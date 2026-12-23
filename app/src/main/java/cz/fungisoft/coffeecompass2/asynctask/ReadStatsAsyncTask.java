@@ -5,7 +5,7 @@ import android.util.Log;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 
-import cz.fungisoft.coffeecompass2.activity.AboutActivity;
+import cz.fungisoft.coffeecompass2.activity.MainActivity;
 import cz.fungisoft.coffeecompass2.activity.interfaces.stats.StatisticsRESTInterface;
 import cz.fungisoft.coffeecompass2.entity.Statistics;
 import cz.fungisoft.coffeecompass2.utils.RetrofitClientProvider;
@@ -16,16 +16,16 @@ import retrofit2.Retrofit;
 
 /**
  * AsyncTask to read basic statistics from coffeecompass.cz about saved CoffeeSites.
- * The task runs at the start of the AboutActivity.
+ * The task updates the statistics card in MainActivity.
  * Uses Retrofit for REST call and Gson for JSON deserialization.
  */
 public class ReadStatsAsyncTask {
 
     private static final String TAG = "ReadStatsAsyncTask";
 
-    private final WeakReference<AboutActivity> parentActivity;
+    private final WeakReference<MainActivity> parentActivity;
 
-    public ReadStatsAsyncTask(AboutActivity parentActivity) {
+    public ReadStatsAsyncTask(MainActivity parentActivity) {
         this.parentActivity = new WeakReference<>(parentActivity);
     }
 
@@ -42,12 +42,14 @@ public class ReadStatsAsyncTask {
         call.enqueue(new Callback<Statistics>() {
             @Override
             public void onResponse(Call<Statistics> call, Response<Statistics> response) {
+                final MainActivity activity = parentActivity.get();
                 if (response.isSuccessful()) {
                     if (response.body() != null) {
                         Log.i(TAG, "onResponse() success");
-                        if (parentActivity.get() != null) {
-                            parentActivity.get().showAndSaveStatistics(response.body());
+                        if (activity != null) {
+                            activity.showAndSaveStatistics(response.body());
                         }
+                        return;
                     } else {
                         Log.e(TAG, "Returned empty response for statistics request.");
                     }
@@ -59,11 +61,18 @@ public class ReadStatsAsyncTask {
                         Log.e(TAG, "Error reading statistics." + e.getMessage());
                     }
                 }
+                if (activity != null) {
+                    activity.onReadStatisticsFailed();
+                }
             }
 
             @Override
             public void onFailure(Call<Statistics> call, Throwable t) {
                 Log.e(TAG, "Error reading statistics REST request." + t.getMessage());
+                final MainActivity activity = parentActivity.get();
+                if (activity != null) {
+                    activity.onReadStatisticsFailed();
+                }
             }
         });
 
