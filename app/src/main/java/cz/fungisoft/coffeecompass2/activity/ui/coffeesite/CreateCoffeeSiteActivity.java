@@ -2553,11 +2553,9 @@ public class CreateCoffeeSiteActivity extends ActivityWithLocationService
     /**
      * Showing Alert Dialog with Settings option
      * Navigates user to app settings
-     * NOTE: Keep proper title and message depending on your app
      */
     private void showSettingsDialog() {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_CoffeeCompass_Dialog);
-        builder.setTitle(R.string.permissions_camera_storage_title);
         builder.setMessage(
                 R.string.permissions_camera_storage_request);
         builder.setPositiveButton(R.string.permissions_camera_storage_settings, (dialog, which) -> {

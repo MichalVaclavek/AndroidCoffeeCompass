@@ -173,7 +173,6 @@ public abstract class ActivityWithLocationService extends BaseActivity {
      */
     private void showSettingsDialog() {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_CoffeeCompass_Dialog);
-        builder.setTitle(R.string.permissions_location_title);
         builder.setMessage(
                 R.string.permissions_location_request);
         builder.setPositiveButton(R.string.permissions_location_settings, (dialog, which) -> {

@@ -51,8 +51,7 @@ public class SaveActivateCoffeeSiteDialogFragment extends DialogFragment {
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         // Use the Builder class for convenient dialog construction
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_CoffeeCompass_Dialog);
-        builder.setTitle(R.string.save_and_activate_dialog_title)
-                .setMessage(R.string.save_or_saveactivate_coffeesite_dialog_question)
+        builder.setMessage(R.string.save_or_saveactivate_coffeesite_dialog_question)
                 .setPositiveButton(R.string.save_and_activate_coffeesite_confirm, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         listener.onDialogPositiveClick(SaveActivateCoffeeSiteDialogFragment.this);

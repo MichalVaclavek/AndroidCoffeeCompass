@@ -94,7 +94,7 @@ public class CoffeeSiteDetailActivity extends ActivityWithLocationService
     private LoggedInUser currentUser;
 
     /**
-     * Shows current CoffeeSite distance under the details of the CoffeeSite
+     * Shows the current distance to the coffee site above the detail and photo tabs.
      */
     private DistanceChangeTextView distanceTextView;
 

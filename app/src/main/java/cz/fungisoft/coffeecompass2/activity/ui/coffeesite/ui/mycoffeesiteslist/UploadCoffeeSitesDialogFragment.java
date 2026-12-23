@@ -71,8 +71,6 @@ public class UploadCoffeeSitesDialogFragment extends DialogFragment {
         }
 
         builder.setView(dialogView)
-               .setTitle(R.string.upload_coffeesites_dialog_title)
-               //.setMessage(R.string.insert_author_comment_dialog_message)
                .setPositiveButton(R.string.insert_author_comment_dialog_confirm, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         listener.onDialogPositiveClick(UploadCoffeeSitesDialogFragment.this);

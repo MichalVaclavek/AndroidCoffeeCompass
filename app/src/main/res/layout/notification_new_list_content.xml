@@ -25,7 +25,7 @@
                 android:id="@+id/notification_cs_name_TextView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.CoffeeCompass.CardTitle"
+                android:textAppearance="@style/TextAppearance.CoffeeCompass.SiteName"
                 tools:text="Nová kávová lokace" />
 
             <LinearLayout

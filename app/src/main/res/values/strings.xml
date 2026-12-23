@@ -83,7 +83,6 @@
 
     <string name="save">Ulož</string>
     <string name="new_comment">Nové hodnocení a komentář</string>
-    <string name="comment_dialog_title">Hodnocení a komentář</string>
     <string name="delete_comment">SMAZAT</string>
     <string name="delete_comment_question">Smazat komentář?</string>
     <string name="user_delete_confirm">SMAZAT</string>
@@ -129,18 +128,15 @@
     <string name="cancel_coffeesite_save">Zrušit</string>
     <string name="save_only_coffeesite_confirm">Pouze uložit</string>
     <string name="coffeesite_save_menu_item">Uložit</string>
-    <string name="save_and_activate_dialog_title">Uložit a aktivovat</string>
     <string name="save_coffeesite_updated">Uložit</string>
     <string name="action_add_coffeesite">Vytvořit novou lokaci</string>
     <string name="coffee_site_activate_failure">Nepodařilo se aktivovat lokaci. Na tomto místě je pravděpodobně již jiná lokace aktivní.</string>
     <string name="invalid_locationType">Chybí typ lokality</string>
     <string name="invalid_coffeesite_type">Chybí typ zdroje</string>
-    <string name="permissions_camera_storage_title">Oprávnění</string>
     <string name="permissions_camera_storage_request">Pro provedení této operace je nutný souhlas s použitím fotoaparátu.</string>
     <string name="permissions_camera_storage_canel">Zrušit</string>
     <string name="permissions_camera_storage_settings">NASTAVENÍ</string>
     <string name="no_camera_available">V zařízení není dostupná aplikace fotoaparátu.</string>
-    <string name="delete_image_dialog_title">Mazání fotky</string>
     <string name="delete_image_dialog_question">Opravdu chcete smazat fotku pro tuto lokaci?</string>
     <string name="delete_image_dialog_confirm">SMAZAT</string>
     <string name="delete_image_dialog_cancel">Zrušit</string>
@@ -155,14 +151,12 @@
     <string name="comment_rating_accessibility">Hodnocení: %1$d z 5</string>
     <string name="coffee_site_no_photo_available">Foto není k dispozici</string>
 
-    <string name="insert_author_comment_dialog_message">Vložte komentář:</string>
+    <string name="insert_author_comment_dialog_message">Vložte komentář zakladatele:</string>
     <string name="insert_author_comment_dialog_confirm">Uložit</string>
     <string name="insert_author_comment_dialog_cancelation">Zrušit</string>
-    <string name="author_comment_dialog_title">Komentář zakladatele</string>
     <string name="author_comment_save_failure">Kometář zakladatele se nepodařilo uložit.</string>
     <string name="author_comment_save_success">Komentář uložen.</string>
     <string name="change_site_status">Změnit provozní status</string>
-    <string name="change_site_status_with_current">Změnit provozní status (%1$s)</string>
     <string name="change_site_status_confirm">Změnit</string>
     <string name="site_status_select_label">Nový provozní status:</string>
     <string name="site_status_valid_from_label">Platí od: </string>
@@ -176,7 +170,6 @@
     <string name="move_map_marker">Přidrž a přesuň na místo kávové lokace</string>
     <string name="initial_searching">VYHLEDÁVÁM …</string>
     <string name="searching_will_start_after_move_message">Čekám na změnu polohy …</string>
-    <string name="permissions_location_title">Přístup k poloze</string>
     <string name="permissions_location_request">Pro správné fungování aplikace je nutný přístup k poloze zařízení.</string>
     <string name="permissions_location_settings">NASTAVENÍ</string>
     <string name="permissions_location_cancel">Zrušit</string>
@@ -251,7 +244,6 @@
     <string name="my_sites_activity_toolbar_tosave_label">K uložení na server</string>
     <string name="upload_coffeesites_dialog_label">Uložit na server?</string>
     <string name="upload_dialog_number_of_new_coffeesites">nové nebo upravené lokace: %1$s</string>
-    <string name="upload_coffeesites_dialog_title">Uložení</string>
 
     <string name="search_by_city_hint">hledat ve městě</string>
     <string name="found_coffeesite_activity_title">Nejbližší</string>
@@ -270,7 +262,6 @@
     <string name="manage_images_title">Správa fotek</string>
     <string name="manage_images_add_photo">Přidat foto</string>
     <string name="manage_images_delete_image">Smazat obrázek</string>
-    <string name="manage_images_delete_confirm_title">Smazat fotku</string>
     <string name="manage_images_delete_confirm_message">Opravdu chcete smazat tuto fotku?</string>
     <string name="manage_images_count">Fotek: %1$d / %2$d</string>
     <string name="manage_images_upload_success">Fotka úspěšně nahrána.</string>

@@ -28,28 +28,11 @@
                 android:layout_width="match_parent"
                 android:textAlignment="center"
                 app:layout_collapseMode="pin"
+                app:subtitleTextAppearance="@style/Toolbar.SubTitleText.SiteName"
                 style="@style/CoffeeCompass.Toolbar"
                 android:layout_height="wrap_content" />
 
         </com.google.android.material.appbar.AppBarLayout>
-
-        <!--
-        <androidx.core.widget.NestedScrollView
-            android:id="@+id/coffeesite_detail_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
-        </androidx.core.widget.NestedScrollView>
-
-        -->
-
-        <FrameLayout
-            android:id="@+id/coffeesite_detail_container"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/activity_horizontal_margin"
-            android:layout_marginEnd="@dimen/activity_horizontal_margin" />
 
         <LinearLayout
             android:id="@+id/distance_detail_linear_layout"
@@ -80,6 +63,14 @@
                 android:textStyle="bold" />
 
         </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/coffeesite_detail_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/activity_horizontal_margin"
+            android:layout_marginEnd="@dimen/activity_horizontal_margin" />
 
 
         <LinearLayout

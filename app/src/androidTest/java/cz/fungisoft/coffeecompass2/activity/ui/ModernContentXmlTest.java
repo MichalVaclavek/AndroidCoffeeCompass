@@ -1,6 +1,7 @@
 package cz.fungisoft.coffeecompass2.activity.ui;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
@@ -14,6 +15,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.appcompat.view.ContextThemeWrapper;
+import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -74,6 +76,38 @@ public class ModernContentXmlTest {
     }
 
     @Test
+    public void coffeeSiteNamesAreBoldInListsAndDetailToolbar() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context context = themedContext(false);
+            LayoutInflater inflater = LayoutInflater.from(context);
+            int[][] rows = {
+                    {R.layout.coffeesite_list_content, R.id.csNameTextView},
+                    {R.layout.mycoffeesite_list_content, R.id.cs_name_TextView},
+                    {R.layout.notification_new_list_content, R.id.notification_cs_name_TextView}
+            };
+            for (int[] row : rows) {
+                TextView name = inflater.inflate(row[0], null).findViewById(row[1]);
+                assertTrue(name.getTypeface().isBold());
+            }
+
+            View detail = inflater.inflate(R.layout.activity_coffeesite_detail, null);
+            Toolbar toolbar = detail.findViewById(R.id.detail_toolbar);
+            String name = "Kávová lokace";
+            toolbar.setSubtitle(name);
+            TextView subtitle = null;
+            for (int i = 0; i < toolbar.getChildCount(); i++) {
+                if (toolbar.getChildAt(i) instanceof TextView textView
+                        && name.contentEquals(textView.getText())) {
+                    subtitle = textView;
+                    break;
+                }
+            }
+            assertNotNull(subtitle);
+            assertTrue(subtitle.getTypeface().isBold());
+        });
+    }
+
+    @Test
     public void ownSiteActionsRemainReachableWithLargeTextAndNarrowWidth() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             Context context = themedContext(true);
@@ -103,6 +137,9 @@ public class ModernContentXmlTest {
             Context context = themedContext(true);
             View detail = LayoutInflater.from(context).inflate(R.layout.activity_coffeesite_detail, null);
             View container = detail.findViewById(R.id.coffeesite_detail_container);
+            View appBar = detail.findViewById(R.id.coffee_site_detail_app_bar);
+            View distanceRow = detail.findViewById(R.id.distance_detail_linear_layout);
+            ((TextView) detail.findViewById(R.id.distanceTextView)).setText("1,4 km");
             ScrollView content = (ScrollView) LayoutInflater.from(context)
                     .inflate(R.layout.coffeesite_detail_fragment, null);
             ((TextView) content.findViewById(R.id.initialCommentTextView)).setText(
@@ -122,6 +159,8 @@ public class ModernContentXmlTest {
                     View.MeasureSpec.makeMeasureSpec(screenHeight, View.MeasureSpec.EXACTLY));
             detail.layout(0, 0, screenWidth, screenHeight);
             assertTrue(container.getHeight() > 0);
+            assertTrue(distanceRow.getTop() >= appBar.getBottom());
+            assertTrue(container.getTop() >= distanceRow.getBottom());
             View action = detail.findViewById(R.id.navigationButton);
             assertTrue(action.getHeight() >= context.getResources().getDimensionPixelSize(R.dimen.control_min_height));
             assertTrue(((View) action.getParent()).getBottom() <= screenHeight);

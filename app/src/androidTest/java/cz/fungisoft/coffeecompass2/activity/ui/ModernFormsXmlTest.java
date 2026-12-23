@@ -166,12 +166,13 @@ public class ModernFormsXmlTest {
                     int theme = destructive ? R.style.ThemeOverlay_CoffeeCompass_Dialog_Destructive
                             : R.style.ThemeOverlay_CoffeeCompass_Dialog;
                     AlertDialog dialog = new MaterialAlertDialogBuilder(activity, theme)
-                            .setTitle(R.string.comment_dialog_title)
                             .setMessage(R.string.manage_images_delete_confirm_message)
                             .setPositiveButton(R.string.save, (d, which) -> clicks.incrementAndGet())
                             .setNegativeButton(R.string.cancel, null)
                             .show();
                     try {
+                        View titlePanel = dialog.findViewById(androidx.appcompat.R.id.topPanel);
+                        assertTrue(titlePanel == null || titlePanel.getVisibility() == View.GONE);
                         assertEquals(activity.getColor(destructive ? R.color.modern_error : R.color.modern_primary),
                                 dialog.getButton(DialogInterface.BUTTON_POSITIVE).getCurrentTextColor());
                         assertEquals(activity.getColor(R.color.modern_on_surface_variant),
@@ -203,6 +204,35 @@ public class ModernFormsXmlTest {
     }
 
     @Test
+    public void inputDialogsDisplayTheirContentsWithoutTitlePanel() {
+        try (ActivityScenario<DesignProposalActivity> scenario =
+                     ActivityScenario.launch(DesignProposalActivity.class)) {
+            scenario.onActivity(activity -> {
+                for (int layout : new int[]{R.layout.comment_and_rating_dialog,
+                        R.layout.change_site_status_dialog, R.layout.author_comment_dialog,
+                        R.layout.confirm_upload_coffeesites_dialog}) {
+                    MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(
+                            activity, R.style.ThemeOverlay_CoffeeCompass_Dialog);
+                    View content = LayoutInflater.from(builder.getContext()).inflate(layout, null);
+                    AlertDialog dialog = builder.setView(content)
+                            .setPositiveButton(R.string.save, null)
+                            .setNegativeButton(R.string.cancel, null)
+                            .show();
+                    try {
+                        View titlePanel = dialog.findViewById(androidx.appcompat.R.id.topPanel);
+                        assertTrue(titlePanel == null || titlePanel.getVisibility() == View.GONE);
+                        assertTrue(content.isShown());
+                        assertTrue(dialog.getButton(DialogInterface.BUTTON_POSITIVE).isShown());
+                        assertTrue(dialog.getButton(DialogInterface.BUTTON_NEGATIVE).isShown());
+                    } finally {
+                        dialog.dismiss();
+                    }
+                }
+            });
+        }
+    }
+
+    @Test
     public void dialogChoiceRowsHaveReadableTextSize() {
         try (ActivityScenario<DesignProposalActivity> scenario =
                      ActivityScenario.launch(DesignProposalActivity.class)) {
@@ -211,6 +241,8 @@ public class ModernFormsXmlTest {
                         .setItems(new CharSequence[]{"Foto", "Vybrat z galerie", activity.getString(R.string.cancel)}, null)
                         .show();
                 try {
+                    View titlePanel = dialog.findViewById(androidx.appcompat.R.id.topPanel);
+                    assertTrue(titlePanel == null || titlePanel.getVisibility() == View.GONE);
                     ListView list = dialog.getListView();
                     assertNotNull(list);
                     TextView row = list.getAdapter().getView(0, null, list).findViewById(android.R.id.text1);

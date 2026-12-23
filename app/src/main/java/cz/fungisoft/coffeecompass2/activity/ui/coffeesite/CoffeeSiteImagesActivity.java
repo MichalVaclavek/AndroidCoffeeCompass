@@ -251,7 +251,6 @@ public class CoffeeSiteImagesActivity extends BaseActivity
     @Override
     public void onImageDeleteClick(ImageFile imageFile, int position) {
         new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_CoffeeCompass_Dialog_Destructive)
-                .setTitle(R.string.manage_images_delete_confirm_title)
                 .setMessage(R.string.manage_images_delete_confirm_message)
                 .setPositiveButton(R.string.delete_image_dialog_confirm, (dialog, which) -> {
                     deleteImage(imageFile, position);
@@ -310,7 +309,6 @@ public class CoffeeSiteImagesActivity extends BaseActivity
     private void selectImage() {
         final CharSequence[] items = {"Foto", "Vybrat z galerie", getString(R.string.cancel)};
         new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_CoffeeCompass_Dialog)
-                .setTitle(R.string.manage_images_add_photo)
                 .setItems(items, (dialog, which) -> {
                     if (items[which].equals("Foto")) {
                         requestStoragePermission(true);
@@ -422,7 +420,6 @@ public class CoffeeSiteImagesActivity extends BaseActivity
 
     private void showSettingsDialog() {
         new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_CoffeeCompass_Dialog)
-                .setTitle(R.string.permissions_camera_storage_title)
                 .setMessage(R.string.permissions_camera_storage_request)
                 .setPositiveButton(R.string.permissions_camera_storage_settings, (dialog, which) -> {
                     dialog.cancel();

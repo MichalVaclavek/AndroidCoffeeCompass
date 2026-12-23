@@ -102,7 +102,6 @@ public class ChangeSiteStatusDialogFragment extends DialogFragment {
         validFromText.setOnClickListener(v -> showDatePicker(validFromText));
 
         builder.setView(dialogView)
-                .setTitle(getDialogTitle())
                 .setPositiveButton(R.string.change_site_status_confirm, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int id) {
@@ -117,14 +116,6 @@ public class ChangeSiteStatusDialogFragment extends DialogFragment {
                 });
 
         return builder.create();
-    }
-
-    private String getDialogTitle() {
-        String currentStatusLabel = getCurrentStatusLabel();
-        if (currentStatusLabel.isEmpty()) {
-            return getString(R.string.change_site_status);
-        }
-        return getString(R.string.change_site_status_with_current, currentStatusLabel);
     }
 
     private void setupStatusSpinner(Spinner statusSpinner) {
@@ -167,16 +158,6 @@ public class ChangeSiteStatusDialogFragment extends DialogFragment {
             }
         }
         return 0;
-    }
-
-    private String getCurrentStatusLabel() {
-        String currentStatus = getArguments() != null ? getArguments().getString(ARG_CURRENT_STATUS, "") : "";
-        for (CoffeeSiteStatus status : statuses) {
-            if (isCurrentStatus(status, currentStatus)) {
-                return status.toString();
-            }
-        }
-        return currentStatus;
     }
 
     private boolean isCurrentStatus(CoffeeSiteStatus status, String currentStatus) {

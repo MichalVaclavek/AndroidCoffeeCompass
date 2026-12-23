@@ -44,6 +44,11 @@
         <item name="android:textColor">@color/modern_on_surface_variant</item>
     </style>
 
+    <style name="Toolbar.SubTitleText.SiteName" parent="Toolbar.SubTitleText">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="CoffeeCompass.Toolbar" parent="Widget.AppCompat.Toolbar">
         <item name="android:background">@color/modern_surface</item>
         <item name="android:theme">@style/AppTheme.AppBarOverlay</item>

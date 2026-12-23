@@ -44,6 +44,11 @@
         <item name="android:textSize">@dimen/card_title_text_size</item>
     </style>
 
+    <style name="TextAppearance.CoffeeCompass.SiteName" parent="TextAppearance.CoffeeCompass.CardTitle">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="TextAppearance.CoffeeCompass.SectionTitle" parent="TextAppearance.CoffeeCompass.CardTitle">
         <item name="android:textSize">@dimen/section_title_text_size</item>
     </style>

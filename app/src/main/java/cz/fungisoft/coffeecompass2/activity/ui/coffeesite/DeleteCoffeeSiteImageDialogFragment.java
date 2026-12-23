@@ -50,8 +50,7 @@ public class DeleteCoffeeSiteImageDialogFragment extends DialogFragment {
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         // Use the Builder class for convenient dialog construction
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireActivity(), R.style.ThemeOverlay_CoffeeCompass_Dialog_Destructive);
-        builder.setTitle(R.string.delete_image_dialog_title)
-                .setMessage(R.string.delete_image_dialog_question)
+        builder.setMessage(R.string.delete_image_dialog_question)
                 .setPositiveButton(R.string.delete_image_dialog_confirm, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
                         listener.onDialogPositiveClick(DeleteCoffeeSiteImageDialogFragment.this);
