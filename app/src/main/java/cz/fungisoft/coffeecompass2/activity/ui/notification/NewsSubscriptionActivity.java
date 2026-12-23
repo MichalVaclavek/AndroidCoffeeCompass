@@ -243,8 +243,8 @@ public class NewsSubscriptionActivity extends BaseActivity
                 notificationSubscriptionViewModel.townDataChanged(getApplicationContext(), townName, false, null);
                 townNameEditTextDropDown.clearListSelection();
                 townNameEditTextDropDown.setText("");
+                townNameEditTextDropDown.clearFocus();
                 hideKeyboardForTownNameInput();
-                subscribeButton.requestFocus();
             }
         });
 
@@ -257,7 +257,7 @@ public class NewsSubscriptionActivity extends BaseActivity
                     selectedTownsLayout.setVisibility(View.GONE);
                     townNameTextInputLayout.setEnabled(false);
                     townNameEditTextDropDown.setText("");
-                    subscribeButton.requestFocus();
+                    hideKeyboardForTownNameInput();
                     notificationSubscriptionViewModel.townDataChanged(getApplicationContext(), "", true, null);
                 } else {
                     selectedTownsLayout.setVisibility(View.VISIBLE);
@@ -466,18 +466,21 @@ public class NewsSubscriptionActivity extends BaseActivity
     @Override
     public void onNotificationSubscriptionFailure(NotificationSubscriptionRequestResult subscriptionRequestResult) {
         subscriptionProgressBar.setVisibility(View.GONE);
+        subscribeButton.setEnabled(true);
+        unSubscribeAllButton.setEnabled(true);
+        String message = getString(R.string.subscription_call_failed);
         if (subscriptionRequestResult.getError() != null) {
-            showSubscriptionFailed(subscriptionRequestResult.getError().getDetail());
-            if (subscriptionRequestResult.getError().getRestError() != null) {
-                RestError restError = subscriptionRequestResult.getError().getRestError();
-                String errorParameter = restError.getErrorParameter();
-                if (errorParameter != null) {
+            final RestError restError = subscriptionRequestResult.getError().getRestError();
+            if (restError != null) {
+                if (restError.getErrorParameter() != null) {
                     townNameTextInputLayout.setError(restError.getErrorParameterValue());
                 }
+                if (restError.getDetail() != null && !restError.getDetail().isEmpty()) {
+                    message = restError.getDetail();
+                }
             }
-            Toast.makeText(getApplicationContext(), getString(R.string.subscription_call_failed), Toast.LENGTH_SHORT).show();
-            subscribeButton.setEnabled(true);
         }
+        Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
     }
 
     /**

@@ -175,7 +175,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="18dp"
                             android:layout_marginBottom="24dp"
-                            android:focusableInTouchMode="true"
+                            android:focusableInTouchMode="false"
                             android:text="@string/action_subscribe_news"
                             style="@style/CoffeeCompass.Button.Primary" />
 

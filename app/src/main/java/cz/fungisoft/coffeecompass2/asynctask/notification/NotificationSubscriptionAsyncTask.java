@@ -3,9 +3,11 @@ package cz.fungisoft.coffeecompass2.asynctask.notification;
 import android.content.Context;
 import android.util.Log;
 
-import org.jetbrains.annotations.NotNull;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.io.IOException;
+import java.util.Locale;
 
 import cz.fungisoft.coffeecompass2.activity.data.Result;
 import cz.fungisoft.coffeecompass2.activity.data.model.rest.notification.NotificationSubscription;
@@ -16,7 +18,6 @@ import cz.fungisoft.coffeecompass2.activity.ui.notification.NotificationSubscrip
 import cz.fungisoft.coffeecompass2.activity.data.model.rest.user.TokenAuthenticator;
 import cz.fungisoft.coffeecompass2.utils.RetrofitClientProvider;
 import cz.fungisoft.coffeecompass2.utils.Utils;
-import okhttp3.Headers;
 import okhttp3.Interceptor;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -27,9 +28,9 @@ import retrofit2.Retrofit;
  * AsyncTask to call REST methods/interface performing notification subscription.
  * If user is not null, then it calls Secured API otherwise public API.
  */
-public class NotificationSubscriptionAsyncTask {
+public class NotificationSubscriptionAsyncTask implements Callback<String> {
 
-    static final String REQ_TAG = "NotifSubscriptionAsyncT";
+    private static final String REQ_TAG = "NotifSubscriptionAsyncT";
 
     private final NotificationSubscription notificationSubscription;
 
@@ -40,93 +41,77 @@ public class NotificationSubscriptionAsyncTask {
      */
     private final NotificationSubscriptionCallListener subscriptionActivity;
 
-
-    /**
-     * User can be null, then Public API endpoint is used to subscribe.
-     *
-     * @param notificationSubscription
-     * @param user
-     * @param subscriptionActivity
-     */
-    public NotificationSubscriptionAsyncTask(NotificationSubscription notificationSubscription, UserAccountActionsProvider userAccountService, NotificationSubscriptionCallListener subscriptionActivity) {
+    public NotificationSubscriptionAsyncTask(
+            @NonNull final NotificationSubscription notificationSubscription,
+            @Nullable final UserAccountActionsProvider userAccountService,
+            @NonNull final NotificationSubscriptionCallListener subscriptionActivity) {
         this.notificationSubscription = notificationSubscription;
         this.subscriptionActivity = subscriptionActivity;
         this.userAccountService = userAccountService;
     }
 
     public void execute() {
-        Log.d(REQ_TAG, "NotificationSubscriptionAsyncTask REST request initiated");
-        Retrofit retrofit;
-
-        if (userAccountService.getLoggedInUser() != null) {
-            // Inserts user authorization token to Authorization header
-            Interceptor headerAuthorizationInterceptor = chain -> {
-                okhttp3.Request request = chain.request();
-                Headers headers = request.headers().newBuilder().add("Authorization", userAccountService.getAccessTokenType() + " " + userAccountService.getAccessToken()).build();
-                request = request.newBuilder().headers(headers).build();
-                return chain.proceed(request);
-            };
-            retrofit = RetrofitClientProvider.getInstance()
-                    .getRetrofitWithAuth(NotificationSubscriptionRESTInterface.NOTIFICATION_SUBSCRIBE_URL, headerAuthorizationInterceptor, new TokenAuthenticator(userAccountService));
-        } else {
-            retrofit = RetrofitClientProvider.getInstance()
-                    .getRetrofit(NotificationSubscriptionRESTInterface.NOTIFICATION_SUBSCRIBE_PUBLIC_URL);
+        if (userAccountService == null) {
+            Log.e(REQ_TAG, "User account service is not connected");
+            fail(new Result.Error("User account service unavailable"));
+            return;
         }
 
-        Call<String> call = null;
         try {
-            NotificationSubscriptionRESTInterface api = retrofit.create(NotificationSubscriptionRESTInterface.class);
-            call = api.notificationSubscribe(this.notificationSubscription);
-        } catch (Exception ex) {
-            Log.e(REQ_TAG, "Error creating API request." + ex.getMessage());
+            final NotificationSubscriptionRESTInterface api = getRetrofit()
+                    .create(NotificationSubscriptionRESTInterface.class);
+            api.notificationSubscribe(notificationSubscription).enqueue(this);
+        } catch (RuntimeException e) {
+            Log.e(REQ_TAG, "Cannot start notification subscription request", e);
+            fail(new Result.Error(e));
         }
-
-        if (call != null) {
-            call.enqueue(new Callback<String>() {
-                @Override
-                public void onResponse(Call<String> call, Response<String> response) {
-                    if (response.isSuccessful()) {
-                        if (response.body() != null) {
-                            Log.i(REQ_TAG, "onResponse() success");
-                            if (subscriptionActivity != null) {
-                                if (response.body().contains("accepted")) {
-                                    NotificationSubscriptionRequestResult result = new NotificationSubscriptionRequestResult(true);
-                                    subscriptionActivity.onNotificationSubscriptionSuccess(result);
-                                }
-                            }
-                        } else {
-                            Log.i(REQ_TAG, "Returned empty response for notification subscription API request.");
-                            NotificationSubscriptionRequestResult result = new NotificationSubscriptionRequestResult(new Result.Error("Empty response"));
-                            subscriptionActivity.onNotificationSubscriptionFailure(result);
-                        }
-                    } else {
-                        try {
-                            String errorBody = response.errorBody().string();
-                            NotificationSubscriptionRequestResult result = new NotificationSubscriptionRequestResult(new Result.Error(Utils.getRestError(errorBody)));
-                            subscriptionActivity.onNotificationSubscriptionFailure(result);
-                        } catch (IOException e) {
-                            Log.e(REQ_TAG, "Error response for notification subscription API request." + e.getMessage());
-                            NotificationSubscriptionRequestResult result = new NotificationSubscriptionRequestResult(new Result.Error("Error notification subscription API."));
-                            subscriptionActivity.onNotificationSubscriptionFailure(result);
-                        }
-                    }
-                }
-
-                @Override
-                public void onFailure(@NotNull Call<String> call, Throwable t) {
-                    Log.e(REQ_TAG, "Error for notification subscription API request." + t.getMessage());
-                    Result.Error error = new Result.Error(new IOException("Error for notification subscription API request", t));
-                    NotificationSubscriptionRequestResult result = new NotificationSubscriptionRequestResult(error);
-                    subscriptionActivity.onNotificationSubscriptionFailure(result);
-                    if (t.getMessage().startsWith("Refreshing access token failed")) {
-                        userAccountService.clearLoggedInUser();
-                        // go to login activity
-                        Utils.openLoginActivityOnRefreshTokenFailed((Context) userAccountService);
-                    }
-                }
-            });
-        }
-
     }
 
+    private Retrofit getRetrofit() {
+        final RetrofitClientProvider provider = RetrofitClientProvider.getInstance();
+        if (userAccountService.getLoggedInUser() == null) {
+            return provider.getRetrofit(NotificationSubscriptionRESTInterface.NOTIFICATION_SUBSCRIBE_PUBLIC_URL);
+        }
+
+        final Interceptor authorization = chain -> chain.proceed(chain.request().newBuilder()
+                .header("Authorization", userAccountService.getAccessTokenType() + " " + userAccountService.getAccessToken())
+                .build());
+        return provider.getRetrofitWithAuth(NotificationSubscriptionRESTInterface.NOTIFICATION_SUBSCRIBE_URL,
+                authorization, new TokenAuthenticator(userAccountService));
+    }
+
+    @Override
+    public void onResponse(@NonNull final Call<String> call, @NonNull final Response<String> response) {
+        if (response.isSuccessful()) {
+            final String body = response.body();
+            if (body != null && body.toLowerCase(Locale.ROOT).contains("accepted")) {
+                subscriptionActivity.onNotificationSubscriptionSuccess(new NotificationSubscriptionRequestResult(true));
+            } else {
+                fail(new Result.Error("Missing subscription confirmation"));
+            }
+            return;
+        }
+
+        try {
+            fail(new Result.Error(Utils.getRestError(response.errorBody().string())));
+        } catch (IOException e) {
+            Log.e(REQ_TAG, "Cannot read notification subscription error", e);
+            fail(new Result.Error(e));
+        }
+    }
+
+    @Override
+    public void onFailure(@NonNull final Call<String> call, @NonNull final Throwable t) {
+        Log.e(REQ_TAG, "Notification subscription request failed", t);
+        fail(new Result.Error(new IOException("Notification subscription request failed", t)));
+        final String message = t.getMessage();
+        if (userAccountService != null && message != null && message.startsWith("Refreshing access token failed")) {
+            userAccountService.clearLoggedInUser();
+            Utils.openLoginActivityOnRefreshTokenFailed((Context) userAccountService);
+        }
+    }
+
+    private void fail(final Result.Error error) {
+        subscriptionActivity.onNotificationSubscriptionFailure(new NotificationSubscriptionRequestResult(error));
+    }
 }

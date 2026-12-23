@@ -1261,12 +1261,8 @@ public class MainActivity extends ActivityWithLocationService
                         return;
                     }
 
-                    // Get new FCM registration token
-                    String token = task.getResult();
-
-                    // Log and toast
-                    String msg = getString(R.string.firebase_token_msg) + token;
-                    Log.d(TAG, msg);
+                    // onNewToken is not called again for an existing registration.
+                    notificationSubscriptionPreferencesHelper.putFirebaseToken(task.getResult());
                 });
     }
 
