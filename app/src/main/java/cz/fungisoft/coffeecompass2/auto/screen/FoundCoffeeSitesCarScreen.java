@@ -1,7 +1,9 @@
 package cz.fungisoft.coffeecompass2.auto.screen;
 
+import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Handler;
 import android.os.Looper;
@@ -9,6 +11,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.car.app.CarContext;
 import androidx.car.app.Screen;
 import androidx.car.app.model.Action;
@@ -16,24 +19,27 @@ import androidx.car.app.model.CarColor;
 import androidx.car.app.model.CarIcon;
 import androidx.car.app.model.CarLocation;
 import androidx.car.app.model.ItemList;
+import androidx.car.app.model.MessageTemplate;
 import androidx.car.app.model.Metadata;
+import androidx.car.app.model.OnClickListener;
+import androidx.car.app.model.ParkedOnlyOnClickListener;
 import androidx.car.app.model.Place;
 import androidx.car.app.model.PlaceListMapTemplate;
 import androidx.car.app.model.PlaceMarker;
 import androidx.car.app.model.Row;
 import androidx.car.app.model.Template;
 import androidx.core.graphics.drawable.IconCompat;
+import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.Lifecycle;
+import androidx.lifecycle.LifecycleOwner;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-
-import androidx.lifecycle.DefaultLifecycleObserver;
-import androidx.lifecycle.LifecycleOwner;
 
 import cz.fungisoft.coffeecompass2.R;
 import cz.fungisoft.coffeecompass2.entity.CoffeeSiteMovable;
@@ -46,7 +52,7 @@ import cz.fungisoft.coffeecompass2.services.interfaces.CoffeeSitesInRangeService
 import cz.fungisoft.coffeecompass2.utils.Utils;
 
 /**
- * Default Android Auto screen: list of CoffeeSites in 10 km radius.
+ * Default Android Auto screen: list of CoffeeSites in a 5 km radius.
  */
 public final class FoundCoffeeSitesCarScreen extends Screen
         implements CoffeeSitesInRangeServiceConnectionListener,
@@ -56,6 +62,7 @@ public final class FoundCoffeeSitesCarScreen extends Screen
     private static final String TAG = "CarFoundSites";
 
     private static final int DEFAULT_RANGE_METERS = 5_000;
+    private static final long SEARCH_TIMEOUT_MS = 20_000L;
     // PlaceListMapTemplate has a hard content limit of 6 items.
     private static final int MAX_ITEMS = 6;
 
@@ -66,6 +73,8 @@ public final class FoundCoffeeSitesCarScreen extends Screen
     private boolean shouldUnbind;
 
     private boolean loading = true;
+    private boolean permissionDenied;
+    private boolean searchTimedOut;
     @Nullable
     private String lastError;
 
@@ -78,6 +87,14 @@ public final class FoundCoffeeSitesCarScreen extends Screen
     private CarIcon cupMarkerIcon;
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+
+    private final Runnable searchTimeout = () -> {
+        if (loading) {
+            loading = false;
+            searchTimedOut = true;
+            invalidate();
+        }
+    };
     private long lastInvalidateAtMs;
     private boolean invalidateScheduled;
     private static final long INVALIDATE_THROTTLE_MS = 1500;
@@ -105,7 +122,18 @@ public final class FoundCoffeeSitesCarScreen extends Screen
         getLifecycle().addObserver(new DefaultLifecycleObserver() {
             @Override
             public void onStart(@NonNull LifecycleOwner owner) {
-                bindFoundSitesService();
+                if (hasLocationPermission()) {
+                    bindFoundSitesService();
+                }
+            }
+
+            @Override
+            public void onResume(@NonNull LifecycleOwner owner) {
+                // Permission can also be granted from the phone's settings.
+                if (serviceConnector == null && hasLocationPermission()) {
+                    bindFoundSitesService();
+                    invalidate();
+                }
             }
 
             @Override
@@ -115,11 +143,64 @@ public final class FoundCoffeeSitesCarScreen extends Screen
         });
     }
 
+    private boolean hasLocationPermission() {
+        final CarContext context = getCarContext();
+        return context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED
+                || context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void requestLocationPermission() {
+        getCarContext().requestPermissions(
+                Collections.singletonList(Manifest.permission.ACCESS_COARSE_LOCATION),
+                (approved, rejected) -> {
+                    permissionDenied = !hasLocationPermission();
+                    if (!permissionDenied
+                            && getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
+                        bindFoundSitesService();
+                    }
+                    invalidate();
+                });
+    }
+
+    @NonNull
+    private MessageTemplate locationPermissionTemplate() {
+        final int message = permissionDenied ? R.string.car_location_denied : R.string.car_location_permission;
+        return messageWithAction(message, R.string.car_allow_location,
+                ParkedOnlyOnClickListener.create(this::requestLocationPermission));
+    }
+
+    @NonNull
+    private MessageTemplate messageWithAction(@StringRes int message, @StringRes int title,
+                                             @NonNull OnClickListener listener) {
+        final CarContext context = getCarContext();
+        return new MessageTemplate.Builder(context.getString(message))
+                .setTitle(context.getString(R.string.car_found_sites_title))
+                .setHeaderAction(Action.APP_ICON)
+                .addAction(new Action.Builder()
+                        .setTitle(context.getString(title))
+                        .setOnClickListener(listener)
+                        .build())
+                .build();
+    }
+
+    private void retrySearch() {
+        unbindFoundSitesService();
+        if (hasLocationPermission() && getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
+            bindFoundSitesService();
+        }
+        invalidate();
+    }
+
     private void bindFoundSitesService() {
         if (serviceConnector != null) {
             return;
         }
 
+        permissionDenied = false;
+        searchTimedOut = false;
+        onStartSearchingSites();
         serviceConnector = new CoffeeSitesInRangeUpdateServiceConnector(this);
         boolean ok = getCarContext().bindService(
                 new Intent(getCarContext(), CoffeeSitesFoundService.class),
@@ -127,6 +208,7 @@ public final class FoundCoffeeSitesCarScreen extends Screen
                 Context.BIND_AUTO_CREATE);
         shouldUnbind = ok;
         if (!ok) {
+            loading = false;
             lastError = getCarContext().getString(R.string.coffeesiteservice_error_message_not_available);
             Log.e(TAG, "Failed to bind CoffeeSitesFoundService");
             invalidate();
@@ -134,6 +216,7 @@ public final class FoundCoffeeSitesCarScreen extends Screen
     }
 
     private void unbindFoundSitesService() {
+        mainHandler.removeCallbacks(searchTimeout);
         if (!shouldUnbind || serviceConnector == null) {
             serviceConnector = null;
             foundSitesService = null;
@@ -141,11 +224,13 @@ public final class FoundCoffeeSitesCarScreen extends Screen
         }
 
         if (foundSitesService != null) {
+            foundSitesService.getFoundSites().removeObservers(this);
             foundSitesService.removeFoundSitesSearchOperationListener(this);
             foundSitesService.removeSitesFoundListener(this);
         }
 
         detachDistanceUpdates();
+        locationService = null;
 
         getCarContext().unbindService(serviceConnector);
         shouldUnbind = false;
@@ -160,6 +245,7 @@ public final class FoundCoffeeSitesCarScreen extends Screen
         }
         foundSitesService = serviceConnector.getSitesInRangeUpdateService();
         if (foundSitesService == null) {
+            loading = false;
             lastError = getCarContext().getString(R.string.coffeesiteservice_error_message_not_available);
             invalidate();
             return;
@@ -179,10 +265,10 @@ public final class FoundCoffeeSitesCarScreen extends Screen
                 Collections.sort(currentSites);
             }
 
-            // Only invalidate when we have real content to show. In the empty case, rely on
-            // onSearchingSitesFinished/onSearchingSitesError to switch out of the loading state.
-            if (!currentSites.isEmpty()) {
+            // Offline searches report even an empty result exclusively via LiveData.
+            if (!currentSites.isEmpty() || Utils.isOfflineModeOn(getCarContext())) {
                 attachDistanceUpdates(currentSites);
+                searchTimedOut = false;
                 loading = false;
                 invalidate();
             }
@@ -203,8 +289,11 @@ public final class FoundCoffeeSitesCarScreen extends Screen
 
         attachDistanceUpdates(currentSites);
 
+        searchTimedOut = false;
         loading = false;
-        lastError = null;
+        if (!currentSites.isEmpty()) {
+            lastError = null;
+        }
         invalidate();
     }
 
@@ -264,12 +353,17 @@ public final class FoundCoffeeSitesCarScreen extends Screen
 
     @Override
     public void onStartSearchingSites() {
-        loading = true;
+        loading = currentSites.isEmpty();
         lastError = null;
+        mainHandler.removeCallbacks(searchTimeout);
+        if (loading && !searchTimedOut) {
+            mainHandler.postDelayed(searchTimeout, SEARCH_TIMEOUT_MS);
+        }
     }
 
     @Override
     public void onSearchingSitesFinished(int numOfSitesInRanges) {
+        searchTimedOut = false;
         loading = false;
 
         // If no results arrived via LiveData, switch from loading to an empty/error row.
@@ -280,6 +374,7 @@ public final class FoundCoffeeSitesCarScreen extends Screen
 
     @Override
     public void onSearchingSitesError(String error) {
+        searchTimedOut = false;
         loading = false;
         lastError = (error != null && !error.trim().isEmpty())
                 ? error
@@ -306,6 +401,14 @@ public final class FoundCoffeeSitesCarScreen extends Screen
     @NonNull
     @Override
     public Template onGetTemplate() {
+        // Even a loading map can trigger a host request for location updates.
+        if (!hasLocationPermission()) {
+            return locationPermissionTemplate();
+        }
+        if (searchTimedOut) {
+            return messageWithAction(R.string.car_search_timeout, R.string.car_retry, this::retrySearch);
+        }
+
         PlaceListMapTemplate.Builder template = new PlaceListMapTemplate.Builder()
                 .setTitle(getCarContext().getString(R.string.car_found_sites_title))
                 .setHeaderAction(Action.APP_ICON)

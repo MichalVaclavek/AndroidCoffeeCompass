@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Káva DEBUG</string>
     <string name="preview_long_title">Nastavení vyhledávání oblíbených kaváren v okolí</string>
     <string name="preview_long_subtitle">Delší český podtitulek pro kontrolu zkrácení textu</string>
     <string name="preview_primary_action">Uložit nastavení vyhledávání kaváren v okolí</string>

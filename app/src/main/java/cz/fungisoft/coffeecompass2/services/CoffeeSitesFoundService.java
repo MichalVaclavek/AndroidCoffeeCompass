@@ -269,6 +269,12 @@ public class CoffeeSitesFoundService extends Service implements PropertyChangeLi
             locationService.addPropertyChangeListener(this);
             if (searchLocationOfCurrentSites == null) {
                 this.searchLocationOfCurrentSites = locationService.getCurrentLatLng();
+                // The car screen can request a search before the location service binds.
+                // A cached fix does not emit a property change when the listener is added.
+                if (searchLocationOfCurrentSites != null && searchSitesInRangeEnabled) {
+                    firstLocationDetection = false;
+                    startSearchingFromLocation(searchLocationOfCurrentSites);
+                }
             }
         }
     }

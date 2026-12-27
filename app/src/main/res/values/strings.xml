@@ -35,6 +35,11 @@
 
     <!-- Android Auto (projected) -->
     <string name="car_found_sites_title">Káva poblíž</string>
+    <string name="car_location_permission">Pro hledání kávy v okolí povol aplikaci přístup k poloze na telefonu. Stačí přibližná poloha.</string>
+    <string name="car_location_denied">Přístup k poloze není povolen. Po zaparkování ho povol v nastavení aplikace na telefonu.</string>
+    <string name="car_allow_location">Povolit polohu</string>
+    <string name="car_search_timeout">Hledání trvá příliš dlouho. Zkontroluj polohu a připojení telefonu.</string>
+    <string name="car_retry">Zkusit znovu</string>
     <string name="car_no_sites">Žádná káva v okruhu 5 km</string>
     <string name="car_action_navigate">Navigovat</string>
     <string name="car_error_generic">Chyba načítání</string>

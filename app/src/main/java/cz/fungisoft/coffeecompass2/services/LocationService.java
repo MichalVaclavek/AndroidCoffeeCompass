@@ -9,6 +9,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Binder;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.util.Log;
@@ -116,18 +117,22 @@ public class LocationService extends Service {
     }
 
     private void requestLocationUpdates() {
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-            && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        final boolean fine = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+        if (!fine && checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
             Log.w(TAG, "requestLocationUpdates(): missing location permission");
             return;
         }
 
         try {
-            if (locManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            // Older phones can reject GPS with coarse-only access before we reach NETWORK_PROVIDER.
+            if ((fine || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                    && locManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
                 locManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, POLLING, MIN_VZDALENOST, locListener);
                 Log.i(TAG, "GPS_PROVIDER updates requested");
             } else {
-                Log.w(TAG, "GPS_PROVIDER disabled");
+                Log.w(TAG, "GPS_PROVIDER disabled or unavailable");
             }
             if (locManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                 locManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, POLLING, MIN_VZDALENOST, locListener);
